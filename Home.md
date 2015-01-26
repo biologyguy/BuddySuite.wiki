@@ -1,2 +1,3 @@
-Welcome to the BuddySuite wiki!
-<img src="http://potherca.github.io/StackOverflow/question.13808020.include-an-svg-hosted-on-github-in-markdown/controllers_brief.svg">
+<p align="center"><img src="https://cdn.rawgit.com/biologyguy/BuddySuite/master/buddysuite.svg" /></p>
+___
+The BuddySuite is a Python3 project that is intended to provide easy to use command line functions for working with biological data files. These are early days, and SeqBuddy is the only program that is currently ready for use.

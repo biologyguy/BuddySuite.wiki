@@ -1,3 +1,5 @@
+## --clean_seq, -cs
+
 ### Description
 Remove all non-sequence characters from input. This will include any spaces, numbers, gap characters (e.g. '-'), stop characters (e.g. '*'), etc. Nucleotide and protein sequences are handled differently. 
 

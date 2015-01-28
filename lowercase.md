@@ -1,3 +1,4 @@
+## --lowercase, -lc
 ### Description
 Convert all sequences in a file to lowercase characters.
 

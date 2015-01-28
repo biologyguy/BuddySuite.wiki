@@ -1,3 +1,5 @@
+## --uppercase, -uc
+
 ### Description
 Convert all sequences in a file to uppercase characters.
 

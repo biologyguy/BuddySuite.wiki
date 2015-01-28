@@ -9,7 +9,7 @@ The only characters that will be retained are ATGCXNU.
 ### Protein sequences
 The only characters that will be retained are ACDEFGHIKLMNPQRSTVWXY
 
-### Examples
+### Example
 #### input file: sequences.fa
     >Mle-Panxα2 - ML25998a.
     1    MVLDLISGSLNGFLKIKSVSIDDQWDQINRTYLVMFCILSGTIMTFKQNLGSIIHCISDA

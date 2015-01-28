@@ -8,7 +8,7 @@
 ### Functions
 *Function* | *Flag* | *Parameters* | *Brief Description*
 ---------- | -------- | ---------- | ----------
-clean_seq | -cs | None | Strip out non-sequence characters, such as stops (*) and gaps (-)
+[clean_seq](https://github.com/biologyguy/BuddySuite/wiki/clean_seq) | -cs | None | Strip out non-sequence characters, such as stops (*) and gaps (-)
 uppercase | -uc | None | Convert all sequences to uppercase
 lowercase | -lc | None | Convert all sequences to lowercase
 delete_metadata | -dm | None | Remove meta-data from file (only id is retained)

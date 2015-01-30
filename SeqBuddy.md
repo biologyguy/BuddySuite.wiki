@@ -4,6 +4,7 @@
 -o --out_format | Specify the format you want the output returned in
 -i --in_place | Rewrites the input file in-place. Be careful!
 -p --params | Some functions can be uniquely modified by -p; see function for details
+-q --quiet | Suppress stderr messages
 
 ### Functions
 *Function* | *Flag* | *Parameters* | *Brief Description*

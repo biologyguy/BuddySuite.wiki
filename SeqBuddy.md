@@ -16,7 +16,7 @@
 [translate](https://github.com/biologyguy/BuddySuite/wiki/translate) | -tr | None | Convert coding sequences into amino acid sequences
 translate6frames | -tr6 | None | Translate nucleotide sequences into all six reading frames
 back_translate | -btr | None | Convert amino acid sequences into codons. Select mode with -p flag ['random', <others>]
-transcribe | -d2r | None | Convert DNA sequences to RNA
+[transcribe](https://github.com/biologyguy/BuddySuite/wiki/transcribe) | -d2r | None | Convert DNA sequences to RNA
 back_transcribe | -r2d | None | Convert RNA sequences to DNA
 complement | -cmp | None | Return complement of nucleotide sequence
 reverse_complement | -rcmp | None | Return reverse complement of nucleotide sequence

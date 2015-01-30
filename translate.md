@@ -94,6 +94,7 @@ Convert nucleotide sequences to amino acid sequences.
 #### Possible warnings
 Internally, --translate uses BioPython's translate() function with the cds=True argument set, which causes errors to be thrown if the sequence is not a standard coding sequence. These errors are captured by SeqBuddy and sent to stderr as warnings (see list below), so you can see if things are not going quite right with your translation. To turn off this feature, pass in the -q flag and warnings will be silenced.
 
+* `First codon is not a start codon`
 * `Final codon is not a stop codon`
 * `Codon is invalid`
 * `Extra in frame stop codon found`

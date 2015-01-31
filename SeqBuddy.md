@@ -15,6 +15,7 @@
 [delete_metadata](https://github.com/biologyguy/BuddySuite/wiki/delete_metadata) | -dm | None | Remove meta-data from file (only id is retained)
 [raw_seq](https://github.com/biologyguy/BuddySuite/wiki/raw_seq) | -rs | None | Return line break separated sequences
 [translate](https://github.com/biologyguy/BuddySuite/wiki/translate) | -tr | None | Convert coding sequences into amino acid sequences
+shift_frame | -sfr | \<frame (1, 2, or 3)\> | Change the reading from of sequences by deleting characters off of the front
 translate6frames | -tr6 | None | Translate nucleotide sequences into all six reading frames
 back_translate | -btr | None | Convert amino acid sequences into codons. Select mode with -p flag ['random', <others>]
 [transcribe](https://github.com/biologyguy/BuddySuite/wiki/transcribe) | -d2r | None | Convert DNA sequences to RNA

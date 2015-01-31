@@ -19,7 +19,7 @@ translate6frames | -tr6 | None | Translate nucleotide sequences into all six rea
 back_translate | -btr | None | Convert amino acid sequences into codons. Select mode with -p flag ['random', <others>]
 [transcribe](https://github.com/biologyguy/BuddySuite/wiki/transcribe) | -d2r | None | Convert DNA sequences to RNA
 [back_transcribe](https://github.com/biologyguy/BuddySuite/wiki/back_transcribe) | -r2d | None | Convert RNA sequences to DNA
-complement | -cmp | None | Return complement of nucleotide sequence
+[complement](https://github.com/biologyguy/BuddySuite/wiki/complement) | -cmp | None | Return complement of nucleotide sequence
 reverse_complement | -rcmp | None | Return reverse complement of nucleotide sequence
 list_ids | -li | None | Output all the sequence identifiers in a file. Use -p to specify # columns to write
 num_seqs | -ns | None | Counts how many sequences are present in an input file

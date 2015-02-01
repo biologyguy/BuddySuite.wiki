@@ -45,7 +45,7 @@ Reverse compliment sequences and features.
     //
 
 #### usage
-`$: sb sequences.fa -rc`
+`$: sb Mle-Panxα2.gb -rc`
 
 #### output
     LOCUS       Mle-Panxα2              1314 bp    DNA              UNA 02-JAN-2015

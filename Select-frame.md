@@ -5,7 +5,7 @@ Pick the frame you want the sequences in. Frame 1 is just the current frame, whi
 
 ### Example
 #### input file: Mle-Panxα9.gb
-LOCUS       Mle-Panxα9              1203 bp    DNA              UNA 02-JAN-2015
+    LOCUS       Mle-Panxα9              1203 bp    DNA              UNA 02-JAN-2015
     DEFINITION  cDNA - ML47742a.
     ACCESSION   Mle-Panxα9
     VERSION     Mle-Panxα9
@@ -48,7 +48,7 @@ LOCUS       Mle-Panxα9              1203 bp    DNA              UNA 02-JAN-2015
 `$: sb Mle-Panxα9.gb -sfr 2`
 
 #### output
-LOCUS       Mle-Panxα9              1202 bp    DNA              UNA 02-JAN-2015
+    LOCUS       Mle-Panxα9              1202 bp    DNA              UNA 02-JAN-2015
     DEFINITION  cDNA - ML47742a.
     ACCESSION   Mle-Panxα9
     VERSION     Mle-Panxα9

@@ -54,7 +54,7 @@ Convert nucleotide sequences to amino acid sequences.
     //
 
 #### usage
-`$: sb sequences.fa -tr`
+`$: sb Mle-Panxα2.gb -tr`
 
 #### output
     LOCUS       Mle-Panxα2               437 aa                     UNA 02-JAN-2015

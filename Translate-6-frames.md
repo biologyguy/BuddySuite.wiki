@@ -30,7 +30,7 @@ Translate nucleotide sequences into all six reading frames.
 `$: sb sequence.gb -tr6`
 
 #### output
-LOCUS       Unknown_EST              100 aa                     UNA 02-JAN-2015
+    LOCUS       Unknown_EST              100 aa                     UNA 02-JAN-2015
     DEFINITION  cDNA - ML47742a.
     ACCESSION   Unknown_EST_f1
     VERSION     Unknown_EST_f1

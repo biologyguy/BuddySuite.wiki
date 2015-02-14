@@ -25,7 +25,7 @@ back_translate | -btr | None | Convert amino acid sequences into codons. Select 
 [list_ids](https://github.com/biologyguy/BuddySuite/wiki/List-IDs) | -li | None | Output all the sequence identifiers in a file. Use -p to specify # columns to write
 [num_seqs](https://github.com/biologyguy/BuddySuite/wiki/Number-of-sequences) | -ns | None | Counts how many sequences are present in an input file
 [ave_seq_length](https://github.com/biologyguy/BuddySuite/wiki/Average-sequence-length) | -asl | None | Find the average length of all sequences in an input file
-concat_seqs | -cts | None | Concatenate a bunch of sequences into a single solid string
+[concat_seqs](https://github.com/biologyguy/BuddySuite/wiki/Concatinate-sequences) | -cts | None | Concatenate a bunch of sequences into a single solid string
 map_features_dna2prot | -fd2p | None | Take the features annotated onto cDNA sequences and map to protein sequences. Both a protein and cDNA file must be passed in
 map_features_prot2dna | -fp2d | None | Take the features annotated onto protein sequences and map to cDNA sequences. Both a protein and cDNA file must be passed in
 rename_ids | -ri | \<regex pattern\> \<subst string\> | Replace some pattern in ids with something else.

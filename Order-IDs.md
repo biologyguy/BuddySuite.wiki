@@ -1,4 +1,4 @@
-## --ave_seq_length, -asl
+## --order_ids, -oi
 
 ### Description
 Sort all sequences by ID in alpha-numeric order.

@@ -34,6 +34,7 @@ order_features_by_position | -ofp | None | Change the output order of sequence f
 order_features_alphabetically | -ofa | None | Change the output order of sequence features, based on sequence position
 screw_formats | -sf | \<new format\> | Change the file format to something else
 [shuffle](https://github.com/biologyguy/BuddySuite/wiki/Shuffle-sequences) | -sh | None | Randomly reorder the position of records in the file
+[order_ids](https://github.com/biologyguy/BuddySuite/wiki/Order-IDs) | -oi | None | Sort all sequences by id in alpha-numeric order. Use -p 'rev' for reverse order.
 hash_seq_ids | -hsi | None | Rename all the identifiers in a sequence list to a 10 character hash
 pull_records | -pr | \<regex pattern\> | Get all the records with ids containing a given string
 pull_record_ends | -pre | \<amount (int)\> \<'front'\|'rear'\> | Get the ends (front or rear) of all sequences in a file

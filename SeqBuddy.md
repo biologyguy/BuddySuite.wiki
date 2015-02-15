@@ -33,7 +33,7 @@ combine_features | -cf | None | Takes the features in two files and combines the
 order_features_by_position | -ofp | None | Change the output order of sequence features, based on sequence position
 order_features_alphabetically | -ofa | None | Change the output order of sequence features, based on sequence position
 screw_formats | -sf | \<new format\> | Change the file format to something else
-shuffle | -sh | None | Randomly reorder the position of records in the file
+[shuffle](https://github.com/biologyguy/BuddySuite/wiki/Shuffle-sequences) | -sh | None | Randomly reorder the position of records in the file
 hash_seq_ids | -hsi | None | Rename all the identifiers in a sequence list to a 10 character hash
 pull_records | -pr | \<regex pattern\> | Get all the records with ids containing a given string
 pull_record_ends | -pre | \<amount (int)\> \<'front'\|'rear'\> | Get the ends (front or rear) of all sequences in a file

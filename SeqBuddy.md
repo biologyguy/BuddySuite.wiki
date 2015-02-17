@@ -5,6 +5,7 @@
 -i --in_place | Rewrites the input file in-place. Be careful!
 -p --params | Some functions can be uniquely modified by -p; see function for details
 -q --quiet | Suppress stderr messages
+-f --format | Force read a [specific BioPython format](http://biopython.org/wiki/SeqIO#File_Formats). This may allow you to use some of the tools on some of formats not auto-read by SeqBuddy, but no promises.
 
 ### Functions
 *Function* | *Flag* | *Parameters* | *Brief Description*
@@ -17,7 +18,7 @@
 [translate](https://github.com/biologyguy/BuddySuite/wiki/Translate) | -tr | None | Convert coding sequences into amino acid sequences
 [select_frame](https://github.com/biologyguy/BuddySuite/wiki/Select-frame) | -sfr | \<frame (1, 2, or 3)\> | Change the reading from of sequences by deleting characters off of the front
 [translate6frames](https://github.com/biologyguy/BuddySuite/wiki/Translate-6-frames) | -tr6 | None | Translate nucleotide sequences into all six reading frames
-back_translate | -btr | None | Convert amino acid sequences into codons. Select mode/species with -p flag \['random', 'optimized'\] \['human', 'mouse', 'yeast', 'ecoli'\]
+[back_translate](https://github.com/biologyguy/BuddySuite/wiki/Back-translate) | -btr | None | Convert amino acid sequences into codons. Select mode/species with -p flag \['random', 'optimized'\] \['human', 'mouse', 'yeast', 'ecoli'\]
 [transcribe](https://github.com/biologyguy/BuddySuite/wiki/Transcribe) | -d2r | None | Convert DNA sequences to RNA
 [back_transcribe](https://github.com/biologyguy/BuddySuite/wiki/Back-transcribe) | -r2d | None | Convert RNA sequences to DNA
 [complement](https://github.com/biologyguy/BuddySuite/wiki/Complement) | -cmp | None | Return complement of nucleotide sequence

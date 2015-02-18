@@ -1,10 +1,10 @@
 ### Modifying flags
 *Flag* | *Brief Description*
 ------ | ----------
--o --out_format | Specify the format you want the output returned in
+-o --out_format | Specify the format you want the output returned in.
 -i --in_place | Rewrites the FIRST input file with the final output. Be careful!
--p --params | Some functions can be uniquely modified by -p; see function for details
--q --quiet | Suppress stderr messages
+-p --params | Some functions can be uniquely modified by -p; see function for details.
+-q --quiet | Suppress stderr messages (not fully implemented yet).
 -f --format | Force read a [specific BioPython format](http://biopython.org/wiki/SeqIO#File_Formats). This may allow you to use some of the tools on some of formats not auto-read by SeqBuddy, but no promises.
 
 ### Functions

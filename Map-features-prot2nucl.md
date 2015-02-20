@@ -1,11 +1,9 @@
-## --map_features_dna2prot, -fd2p
+## --map_features_prot2dna, -fp2d
 
 ### Description
-Transfer nucleotide feature annotations onto their corresponding protein sequences. The nucleotide and amino acid files
-must be separate. 
+Transfer protein feature annotations onto their corresponding nucleotide sequences. The nucleotide and amino acid files must be separate. 
 
-SeqBuddy will throw a warning if it finds sequences in either file that are not also present in the other, but this can 
-be silenced with the -q flag. 
+SeqBuddy will throw a warning if it finds sequences in either file that are not also present in the other, but this can be silenced with the -q flag. 
 
 The default output format is genbank, but this can be overridden with the -o flag.
 

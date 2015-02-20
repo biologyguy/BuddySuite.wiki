@@ -141,7 +141,7 @@ The default output format is genbank, but this can be overridden with the -o fla
     RIGTSGRVLLNIVAQNTNPIIFGAIMEKLTPSVIKHLRIGHVPGEYLTDPA*
 
 #### usage
-`$: sb N-terminal_pep.fa N-terminal_cds.gb -fd2p`
+`$: sb Mle-Panxα3.fa N-terminal_cds.gb -fd2p`
     
 #### output
     Warning: Mle-Panxα4 is in the cDNA file, but not in the protein file

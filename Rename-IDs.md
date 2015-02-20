@@ -10,7 +10,9 @@ A python readable [regular expression](https://docs.python.org/3.4/howto/regex.h
 #### Second
 The replacement string. Again, as a general rule use single 'quotes' around the string. If you are keeping a piece of the match, by enclosing it in parentheses, it can be included with a backslash-escaped integer (e.g., \1 for the set of parentheses, and \2 for the second). By default, every matched instance will be replaced. If you want to limit the number of replacements, pass in the -p flag with an integer.
 
-  
+### Modifiers
+#### --params/-p
+An integer can be passed in to specify the number of matches to be replaced in each ID.  
 
 ### Examples
 #### input file: Drosophila.nex

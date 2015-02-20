@@ -9,14 +9,67 @@ The default output format is genbank, but this can be overridden with the -o fla
 
 ### Examples
 #### Example 1
-#### input file 1: Mle-Panxα4_cds.gb
-    LOCUS       Mle-Panxα4              1275 bp    DNA              UNA 02-JAN-2015
+#### input file 1: Mle-Panxα4_pep.gb
+    LOCUS       Mle-Panxα4               425 aa                     UNA 02-JAN-2015
     DEFINITION  cDNA and genomic - ML129317a.
     ACCESSION   Mle-Panxα4
     VERSION     Mle-Panxα4
     KEYWORDS    .
     SOURCE
-      ORGANISM  . . .
+      ORGANISM  . . . .
+                .
+    FEATURES             Location/Qualifiers
+         TMD1            28..48
+         TMD2            131..151
+         TMD3            215..235
+         TMD4            305..335
+    ORIGIN
+            1 mviellagyk glspfkdatv ddswdqinrc yvfiamvvmg avttmrqysg tliacdgftk
+           61 fhpqfaedyc wsigmytvre aydlpssmva ypgvipwdmp acvprllkng trtkcgsekd
+          121 vmpsekiyhl wyqwasfyfw ivailyyapy imfkqlggge ykplikllcl asgspeqqmq
+          181 diqervvkwl ffrfktyifa kgyyawlrkn sfsiaigvtk lsyllitilv fyltgfmfey
+          241 gsntwyryga dwygtrfssy hetnnsitlt kdiifpkmva ceikrwgpsg ievetaqcvl
+          301 apnvlyqylf lftwylliav fftnliscfl hisemffsng tynrmidqgm lpdkpsyryv
+          361 fmnigaggre ivqiltdnsn pllfskifdd ltnllittsk nadvienlsk ldssvielgs
+          421 kdsi*
+    //
+    
+#### input file 2: Mle-Panxα4_cdna.fa
+    >Mle-Panxα4 cDNA and genomic - ML129317a.
+    ATGGTTATTGAGCTGCTAGCTGGATACAAAGGTCTGTCCCCGTTTAAAGACGCGACTGTT
+    GACGACTCATGGGACCAAATAAACCGATGTTACGTGTTCATCGCCATGGTGGTGATGGGT
+    GCTGTGACTACAATGAGGCAATACTCTGGAACATTGATTGCATGTGACGGGTTCACGAAG
+    TTCCACCCTCAGTTTGCAGAAGATTACTGCTGGAGCATAGGAATGTACACGGTACGCGAG
+    GCCTATGACTTGCCCAGCAGTATGGTTGCATACCCCGGAGTGATACCCTGGGATATGCCT
+    GCATGTGTTCCACGTCTCCTGAAGAACGGAACCAGGACCAAATGTGGCAGTGAGAAGGAC
+    GTTATGCCCTCAGAGAAAATCTACCACTTGTGGTACCAGTGGGCAAGTTTCTACTTCTGG
+    ATAGTGGCTATACTGTACTACGCGCCGTATATAATGTTCAAACAGTTGGGAGGGGGAGAG
+    TACAAGCCCCTGATCAAGCTACTTTGTCTTGCGTCTGGATCTCCTGAACAACAGATGCAG
+    GACATCCAGGAGCGTGTCGTCAAGTGGCTTTTCTTCAGGTTTAAGACCTACATATTCGCT
+    AAGGGTTACTACGCGTGGCTACGTAAAAACAGTTTCAGTATCGCTATCGGCGTGACAAAA
+    TTGTCCTATCTCCTGATAACTATCCTTGTGTTCTACTTAACAGGCTTCATGTTCGAATAT
+    GGCTCTAACACGTGGTACCGGTACGGTGCTGACTGGTACGGTACCAGATTCTCCTCGTAC
+    CACGAAACTAACAACTCAATCACACTCACAAAGGACATCATCTTCCCAAAGATGGTAGCG
+    TGTGAGATCAAGCGATGGGGTCCCTCAGGGATTGAGGTTGAGACCGCTCAGTGCGTACTT
+    GCCCCGAATGTGCTCTACCAGTACCTTTTCCTCTTTACTTGGTACCTCCTGATCGCGGTA
+    TTCTTCACTAACCTCATCAGTTGTTTCCTCCACATTTCTGAGATGTTCTTCTCTAACGGT
+    ACGTACAACAGGATGATAGATCAAGGAATGTTGCCAGACAAGCCCAGTTATCGGTACGTC
+    TTCATGAACATTGGCGCCGGTGGCAGAGAGATAGTCCAGATTCTAACAGACAATTCCAAC
+    CCCCTCTTGTTTAGCAAGATATTTGACGATCTTACCAATTTACTAATCACTACTTCCAAA
+    AACGCTGACGTCATTGAAAACCTGTCGAAGTTGGATTCCTCCGTAATTGAACTAGGCAGC
+    AAAGACTCAATCTAA
+
+#### usage
+`$: sb Mle-Panxα4_cds.fa Mle-Panxα4_pep.gb -fp2d`
+    
+#### output
+    LOCUS       Mle-Panxα4              1275 bp    DNA              UNK 01-JAN-1980
+    DEFINITION  Mle-Panxα4 cDNA and genomic - ML129317a.
+    ACCESSION   Mle-Panxα4
+    VERSION     Mle-Panxα4
+    KEYWORDS    .
+    SOURCE      .
+      ORGANISM  .
                 .
     FEATURES             Location/Qualifiers
          TMD1            82..144
@@ -48,103 +101,75 @@ The default output format is genbank, but this can be overridden with the -o fla
          1261 aaagactcaa tctaa
     //
 
-#### input file 2: Mle-Panxα4_pep.fa
-    >Mle-Panxα4 ML129317a.
-    MVIELLAGYKGLSPFKDATVDDSWDQINRCYVFIAMVVMGAVTTMRQYSGTLIACDGFTK
-    FHPQFAEDYCWSIGMYTVREAYDLPSSMVAYPGVIPWDMPACVPRLLKNGTRTKCGSEKD
-    VMPSEKIYHLWYQWASFYFWIVAILYYAPYIMFKQLGGGEYKPLIKLLCLASGSPEQQMQ
-    DIQERVVKWLFFRFKTYIFAKGYYAWLRKNSFSIAIGVTKLSYLLITILVFYLTGFMFEY
-    GSNTWYRYGADWYGTRFSSYHETNNSITLTKDIIFPKMVACEIKRWGPSGIEVETAQCVL
-    APNVLYQYLFLFTWYLLIAVFFTNLISCFLHISEMFFSNGTYNRMIDQGMLPDKPSYRYV
-    FMNIGAGGREIVQILTDNSNPLLFSKIFDDLTNLLITTSKNADVIENLSKLDSSVIELGS
-    KDSI*
-
-#### usage
-`$: sb Mle-Panxα4_cds.gb Mle-Panxα4_pep.fa -fd2p`
-    
-#### output
-    LOCUS       Mle-Panxα4               425 aa                     UNK 01-JAN-1980
-    DEFINITION  Mle-Panxα4 cDNA and genomic - ML129317a.
-    ACCESSION   Mle-Panxα4
-    VERSION     Mle-Panxα4
-    KEYWORDS    .
-    SOURCE      .
-      ORGANISM  .
-                .
-    FEATURES             Location/Qualifiers
-         TMD1            28..48
-         TMD2            131..151
-         TMD3            215..235
-         TMD4            305..335
-    ORIGIN
-            1 mviellagyk glspfkdatv ddswdqinrc yvfiamvvmg avttmrqysg tliacdgftk
-           61 fhpqfaedyc wsigmytvre aydlpssmva ypgvipwdmp acvprllkng trtkcgsekd
-          121 vmpsekiyhl wyqwasfyfw ivailyyapy imfkqlggge ykplikllcl asgspeqqmq
-          181 diqervvkwl ffrfktyifa kgyyawlrkn sfsiaigvtk lsyllitilv fyltgfmfey
-          241 gsntwyryga dwygtrfssy hetnnsitlt kdiifpkmva ceikrwgpsg ievetaqcvl
-          301 apnvlyqylf lftwylliav fftnliscfl hisemffsng tynrmidqgm lpdkpsyryv
-          361 fmnigaggre ivqiltdnsn pllfskifdd ltnllittsk nadvienlsk ldssvielgs
-          421 kdsi*
-    //
-
 #### Example 2
-#### input file 1: N-terminal_cds.gb
-    LOCUS       Mle-Panxα4               200 bp    DNA              UNA 02-JAN-2015
-    DEFINITION  cDNA and genomic - ML129317a.
-    ACCESSION   Mle-Panxα4
-    VERSION     Mle-Panxα4
-    KEYWORDS    .
-    SOURCE
-      ORGANISM  . . . .
-                .
-    FEATURES             Location/Qualifiers
-         N-Term          1..81
-         TMD1            82..144
-         ECL1            145..200
-    ORIGIN
-            1 atggttattg agctgctagc tggatacaaa ggtctgtccc cgtttaaaga cgcgactgtt
-           61 gacgactcat gggaccaaat aaaccgatgt tacgtgttca tcgccatggt ggtgatgggt
-          121 gctgtgacta caatgaggca atactctgga acattgattg catgtgacgg gttcacgaag
-          181 ttccaccctc agtttgcaga
-    //
-    LOCUS       Mle-Panxα3               200 bp    DNA              UNA 02-JAN-2015
+#### input file 1: N-terminal_pep.gb
+    LOCUS       Mle-Panxα3                66 aa                     UNA 02-JAN-2015
     DEFINITION  cDNA - ML036514a.
     ACCESSION   Mle-Panxα3
     VERSION     Mle-Panxα3
     KEYWORDS    .
     SOURCE
-      ORGANISM  . . . .
+      ORGANISM  . . . . .
                 .
     FEATURES             Location/Qualifiers
-         CDS             order(1..151,152..200)
-                         /label="ML036514a"
-         N-term          1..84
-         TMD1            85..147
-         ECL1            148..200
+         CDS             order(1..50,51..66)
+                         /modified_by="User"
+         N-term          1..28
+         TMD1            29..49
+         ECL1            50..66
     ORIGIN
-            1 atgttgttgc tcggctcact cggaacgatc aagaacttga gcatcttcaa agacctgtcc
-           61 ttggacgact ggctggatca gatgaacagg accttcatgt ttctactgct ctgtttcatg
-          121 ggaacaattg tcgccgttag tcagtacact ggtaaaaaca tatcttgcga tggctttacg
-          181 aagttcggag aagatttctc
+            1 mlllgslgti knlsifkdls lddwldqmnr tfmflllcfm gtivavsqyt gkniscdgft
+           61 kfgedf
+    
+    //
+    LOCUS       Mle-Panxα4                66 aa                     UNA 02-JAN-2015
+    DEFINITION  cDNA and genomic - ML129317a.
+    ACCESSION   Mle-Panxα4
+    VERSION     Mle-Panxα4
+    KEYWORDS    .
+    SOURCE
+      ORGANISM  . . . . .
+                .
+    FEATURES             Location/Qualifiers
+         N-Term          1..27
+         TMD1            28..48
+         ECL1            49..66
+    ORIGIN
+            1 mviellagyk glspfkdatv ddswdqinrc yvfiamvvmg avttmrqysg tliacdgftk
+           61 fhpqfa
     //
 
 #### input file 2: Mle-Panxα3.fa
-    >Mle-Panxα3 ML036514a.
-    MLLLGSLGTIKNLSIFKDLSLDDWLDQMNRTFMFLLLCFMGTIVAVSQYTGKNISCDGFT
-    KFGEDFSQDYCWTQGLYTIKEAYDLPESQIPYPGIIPENVPACREHALKNGGKIVCPPED
-    QVKPLTRARHLWYQWIPFYFWVIAPVFYLPYMFVKRMGLDRMKPLLKIMSDYYHCTTETP
-    SEEIIVKCADWVYNSIVDRLSEGSSWTSWRNRHGLGLAVLVSKFMYLGGSVLVMMMTTLM
-    FQVGDFKTYGIEWLRQFPNPENYSTSVKHKLFPKMVACEIKRWGTTGLEEENGMCVLAPN
-    VIYQYIFLIMWFALAITICTNFGNIFFYLFKLTATRYTYNKLVATGHFSHKHPGWKFMYY
-    RIGTSGRVLLNIVAQNTNPIIFGAIMEKLTPSVIKHLRIGHVPGEYLTDPA*
+    >Mle-Panxα3 cDNA - ML036514a.
+    ATGTTGTTGCTCGGCTCACTCGGAACGATCAAGAACTTGAGCATCTTCAAAGACCTGTCC
+    TTGGACGACTGGCTGGATCAGATGAACAGGACCTTCATGTTTCTACTGCTCTGTTTCATG
+    GGAACAATTGTCGCCGTTAGTCAGTACACTGGTAAAAACATATCTTGCGATGGCTTTACG
+    AAGTTCGGAGAAGATTTCTCGCAAGACTACTGCTGGACCCAGGGCTTGTACACGATTAAA
+    GAAGCGTACGACTTGCCCGAGTCCCAGATCCCGTATCCTGGGATTATCCCTGAAAACGTG
+    CCGGCATGTAGAGAGCACGCTCTGAAAAACGGAGGAAAGATAGTCTGCCCTCCTGAAGAT
+    CAAGTGAAGCCCCTGACCCGGGCTCGACATCTCTGGTACCAGTGGATACCTTTCTACTTC
+    TGGGTGATAGCTCCAGTCTTCTATCTCCCTTACATGTTTGTGAAAAGGATGGGACTTGAC
+    AGAATGAAACCTCTGTTGAAGATCATGAGCGACTACTACCACTGCACTACAGAGACACCT
+    TCAGAGGAGATAATAGTGAAGTGTGCAGACTGGGTATACAACAGTATAGTAGACAGGCTG
+    TCAGAGGGCAGCAGCTGGACAAGCTGGAGAAACAGACACGGTCTTGGTCTGGCTGTCTTG
+    GTCAGCAAGTTCATGTATCTCGGAGGTAGTGTCCTCGTCATGATGATGACCACTCTCATG
+    TTCCAGGTTGGTGATTTCAAGACGTACGGTATAGAGTGGTTGAGGCAGTTCCCTAATCCA
+    GAAAACTATTCGACCTCAGTTAAACACAAACTATTCCCCAAAATGGTAGCCTGTGAGATA
+    AAACGATGGGGCACTACCGGGCTAGAAGAGGAGAATGGAATGTGTGTCCTTGCCCCGAAT
+    GTCATCTACCAGTACATTTTTCTAATCATGTGGTTCGCTCTAGCCATCACCATATGCACC
+    AACTTCGGCAACATATTTTTCTATCTCTTCAAGCTGACAGCCACTAGATACACTTACAAC
+    AAATTGGTGGCCACAGGACATTTCTCCCACAAGCACCCAGGTTGGAAGTTCATGTACTAC
+    CGGATTGGGACGTCAGGTCGCGTTCTCCTGAACATTGTCGCTCAAAACACGAACCCTATC
+    ATTTTCGGGGCTATCATGGAAAAACTGACACCTTCAGTCATTAAGCATTTGAGGATAGGT
+    CACGTGCCCGGGGAGTATTTAACGGACCCAGCATAG
 
 #### usage
-`$: sb N-terminal_pep.fa N-terminal_cds.gb -fd2p`
+`$: sb Mle-Panxα3.fa N-terminal_pep.gb -fp2d`
     
 #### output
-    Warning: Mle-Panxα4 is in the cDNA file, but not in the protein file
-
-    LOCUS       Mle-Panxα3                66 aa                     UNK 01-JAN-1980
+    Warning: Mle-Panxα4 is in the protein file, but not in the cDNA file
+    
+    LOCUS       Mle-Panxα3              1236 bp    DNA              UNK 01-JAN-1980
     DEFINITION  Mle-Panxα3 cDNA - ML036514a.
     ACCESSION   Mle-Panxα3
     VERSION     Mle-Panxα3
@@ -153,17 +178,31 @@ The default output format is genbank, but this can be overridden with the -o fla
       ORGANISM  .
                 .
     FEATURES             Location/Qualifiers
-         CDS             order(1..50,51..66)
+         CDS             order(1..198,1..198)
                          /label="ML036514a"
-         N-term          1..28
-         TMD1            29..49
-         ECL1            50..66
+         N-term          1..84
+         TMD1            85..147
+         ECL1            148..198
     ORIGIN
-            1 mlllgslgti knlsifkdls lddwldqmnr tfmflllcfm gtivavsqyt gkniscdgft
-           61 kfgedfsqdy cwtqglytik eaydlpesqi pypgiipenv pacrehalkn ggkivcpped
-          121 qvkpltrarh lwyqwipfyf wviapvfylp ymfvkrmgld rmkpllkims dyyhcttetp
-          181 seeiivkcad wvynsivdrl segsswtswr nrhglglavl vskfmylggs vlvmmmttlm
-          241 fqvgdfktyg iewlrqfpnp enystsvkhk lfpkmvacei krwgttglee engmcvlapn
-          301 viyqyiflim wfalaitict nfgniffylf kltatrytyn klvatghfsh khpgwkfmyy
-          361 rigtsgrvll nivaqntnpi ifgaimeklt psvikhlrig hvpgeyltdp a*
+            1 atgttgttgc tcggctcact cggaacgatc aagaacttga gcatcttcaa agacctgtcc
+           61 ttggacgact ggctggatca gatgaacagg accttcatgt ttctactgct ctgtttcatg
+          121 ggaacaattg tcgccgttag tcagtacact ggtaaaaaca tatcttgcga tggctttacg
+          181 aagttcggag aagatttctc gcaagactac tgctggaccc agggcttgta cacgattaaa
+          241 gaagcgtacg acttgcccga gtcccagatc ccgtatcctg ggattatccc tgaaaacgtg
+          301 ccggcatgta gagagcacgc tctgaaaaac ggaggaaaga tagtctgccc tcctgaagat
+          361 caagtgaagc ccctgacccg ggctcgacat ctctggtacc agtggatacc tttctacttc
+          421 tgggtgatag ctccagtctt ctatctccct tacatgtttg tgaaaaggat gggacttgac
+          481 agaatgaaac ctctgttgaa gatcatgagc gactactacc actgcactac agagacacct
+          541 tcagaggaga taatagtgaa gtgtgcagac tgggtataca acagtatagt agacaggctg
+          601 tcagagggca gcagctggac aagctggaga aacagacacg gtcttggtct ggctgtcttg
+          661 gtcagcaagt tcatgtatct cggaggtagt gtcctcgtca tgatgatgac cactctcatg
+          721 ttccaggttg gtgatttcaa gacgtacggt atagagtggt tgaggcagtt ccctaatcca
+          781 gaaaactatt cgacctcagt taaacacaaa ctattcccca aaatggtagc ctgtgagata
+          841 aaacgatggg gcactaccgg gctagaagag gagaatggaa tgtgtgtcct tgccccgaat
+          901 gtcatctacc agtacatttt tctaatcatg tggttcgctc tagccatcac catatgcacc
+          961 aacttcggca acatattttt ctatctcttc aagctgacag ccactagata cacttacaac
+         1021 aaattggtgg ccacaggaca tttctcccac aagcacccag gttggaagtt catgtactac
+         1081 cggattggga cgtcaggtcg cgttctcctg aacattgtcg ctcaaaacac gaaccctatc
+         1141 attttcgggg ctatcatgga aaaactgaca ccttcagtca ttaagcattt gaggataggt
+         1201 cacgtgcccg gggagtattt aacggaccca gcatag
     //

@@ -33,7 +33,7 @@ An integer can be passed in to specify the number of matches to be replaced in e
     end;    
 
 #### usage example 1
-`$: sb Drosophila.nex -ri "Dme-Panxδ(.)" "Panx\1"`
+`$: sb Drosophila.nex -ri 'Dme-Panxδ(.)' 'Panx\1'`
 
 #### output 
     #NEXUS

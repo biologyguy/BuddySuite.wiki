@@ -8,7 +8,7 @@ Re-order all sequence features by their start position.
 Passing in the word 'rev' will reverse the sort order.
 
 ### Examples
-#### input file: 
+#### input file: Mle-Panxα3.gb
     LOCUS       Mle-Panxα3               412 aa                     UNA 02-JAN-2015
     DEFINITION  cDNA - ML036514a.
     ACCESSION   Mle-Panxα3
@@ -41,7 +41,7 @@ Passing in the word 'rev' will reverse the sort order.
         
 ####Example 1
 #### usage
-`$: sb Panx_TMDs.gb -ofp`
+`$: sb Mle-Panxα3.gb -ofp`
     
 #### output
     LOCUS       Mle-Panxα3               412 aa                     UNA 02-JAN-2015
@@ -76,7 +76,7 @@ Passing in the word 'rev' will reverse the sort order.
     
 ####Example 2
 #### usage
-`$: sb Panx_TMDs.gb -ofp -p 'rev'`
+`$: sb Mle-Panxα3.gb -ofp -p 'rev'`
 
 #### output
     LOCUS       Mle-Panxα3               412 aa                     UNA 02-JAN-2015

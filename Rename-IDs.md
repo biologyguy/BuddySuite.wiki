@@ -8,7 +8,7 @@ Rename the parts of any IDs matching a given regular expression.
 A python readable [regular expression](https://docs.python.org/3.4/howto/regex.html). As a general rule, enclose the regex in single 'quotes'; while many will work fine unquoted, you'll save yourself some grief when using special characters. If you want to retain part of the match, use parentheses around that/those particular part(s).
 
 #### Second
-The replacement string. Again, as a general rule use single 'quotes' around the string. If you are keeping a piece of the match, by enclosing it in parentheses, it can be included with a backslash-escaped integer (e.g., \1 for the set of parentheses, and \2 for the second). By default, every matched instance will be replaced. If you want to limit the number of replacements, pass in the -p flag with an integer.
+The replacement string. Again, as a general rule use single 'quotes' around the string. If you are keeping a piece of the match, by enclosing it in parentheses, it can be included with a backslash-escaped integer (e.g., \1 for the first set of parentheses, and \2 for the second). By default, every matched instance will be replaced. If you want to limit the number of replacements, pass in the -p flag with an integer.
 
 ### Modifiers
 #### --params/-p

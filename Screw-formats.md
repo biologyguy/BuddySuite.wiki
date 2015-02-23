@@ -26,7 +26,7 @@ Works the same as all other in place calls, except that the file will be given a
 `$: sb Drosophila.nex -sf fasta`
 
 #### output 
-        >Dme-Panxδ3
+    >Dme-Panxδ3
     -----GFI---K----IDNMVFRCHYRITAILFTC-CIIVTANNLIGDPISCI--IPMHV
     INTFCWITYTYTV---A--GPGLE-K--HSYYQWVPFVLFFQGLMFYVPHWVWKM-D-GK
     IRMITG--VDDRDRIL-KYFVNNT--HNGYSFYFFCELLNFINVIVNIFMVDKFLGGAFM

@@ -53,4 +53,4 @@ Works the same as all other in place calls, except that the file will be given a
 
 #### output 
     File over-written at:
-    /home/beako/Documents/BuddySuite/workshop/test_files/Drosophila.gb
+    /home/Documents/BuddySuite/workshop/test_files/Drosophila.gb

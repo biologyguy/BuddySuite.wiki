@@ -33,7 +33,7 @@
 [combine_features](https://github.com/biologyguy/BuddySuite/wiki/Combine-features) | -cf | None | Takes the features in two files and combines them for each sequence
 [order_features_by_position](https://github.com/biologyguy/BuddySuite/wiki/Order-features-by-position) | -ofp | None | Change the output order of sequence features, based on sequence position
 [order_features_alphabetically](https://github.com/biologyguy/BuddySuite/wiki/Order-features-alphabetically) | -ofa | None | Change the output order of sequence features, based on sequence position
-screw_formats | -sf | \<new format\> | Change the file format to something else
+[screw_formats](https://github.com/biologyguy/BuddySuite/wiki/Screw-formats) | -sf | \<new format\> | Change the file format to something else
 [shuffle](https://github.com/biologyguy/BuddySuite/wiki/Shuffle-sequences) | -sh | None | Randomly reorder the position of records in the file
 [order_ids](https://github.com/biologyguy/BuddySuite/wiki/Order-IDs) | -oi | None | Sort all sequences by id in alpha-numeric order. Use -p 'rev' for reverse order.
 hash_seq_ids | -hsi | None | Rename all the identifiers in a sequence list to a 10 character hash

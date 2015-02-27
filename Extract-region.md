@@ -5,10 +5,10 @@ Return a sub-sequence.
 
 ### Positional arguments
 #### First
-Integer value denoting the starting position of the returned sequence(s)
+Integer value denoting the starting position of the returned sequence(s). For the programmers out there, note that the index starts at 1, not 0.
 
 #### Second
-Integer value denoting the final position of the returned sequence(s)
+Integer value denoting the final position of the returned sequence(s) (inclusive).
 
 #### input file: Mle-Panxα12.gb
     LOCUS       Mle-Panxα12              403 aa                     UNA 02-JAN-2015

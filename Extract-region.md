@@ -39,7 +39,7 @@ Integer value denoting the final position of the returned sequence(s)
 
 
 #### usage example
-`$: sb Mle-Panxα12.gb -er 11 100
+`$: sb Mle-Panxα12.gb -er 11 100`
 
 #### output 
     LOCUS       Mle-Panxα12               90 aa                     UNA 02-JAN-2015

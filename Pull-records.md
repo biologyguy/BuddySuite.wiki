@@ -1,0 +1,49 @@
+## --pull_records, -pr
+
+### Description
+Return all sequences with IDs containing a regular expression pattern match.
+
+### Positional argument
+A simple string or [regular expression](https://docs.python.org/3.4/library/re.html#regular-expression-syntax). To avoid issues with special characters, make a habit of adding 'single quotes' around the search term.
+
+### Examples
+#### input file: C-terms.fa
+    >Dme-Panxδ1
+    YKLLGSLKSYLKWQIQTDNAVFRLHNSFTTVLLLTCSLIITATQYVGQPI
+    >Dme-Panxδ2
+    MDVFGSVKGLLKIDQVDNNVFRMHYKATVIILIAFSLLVTSRQYIGDPID
+    >Dme-Panxδ3
+    GFIKIDNMVFRCHYRITAILFTCCIIVTANNLIGDPISCIIPMHVINTFC
+    >Dme-Panxδ4
+    MAAVKPLSKYLQFKVHIYDAIFTLHSKVTVALLLACTFLLSSKQYFGDPI
+    >Mle-Panxα1 cDNA - ML078817.
+    MYWIFEICQEIKRAQSCRKFAIDGPFDWTNRIIMPTLMVICCFLQTFTFM
+    >Mle-Panxα5 cDNA - ML223536a.
+    MIYWVWAVFKRMAPFKVVTLDDRWDQMNRSFMMPLTMSFAYLIDYGIIAG
+    >Mle-Panxα6 cDNA - ML25993a.
+    MLLEILANFKGATPFKEIVLDDKWDQINRCYMFLLCVIFGTVVTFRQYTG
+    >Mle-Panxα9 cDNA - ML47742a.
+    MLDILSKFKGVTPFKGITIDDGWDQLNRSFMFVLLVVMGTTVTVRQYTGS
+#### usage example 1
+`$: sb C-terms.fa -pr 'Dme'`
+
+#### output 
+    >Dme-Panxδ1
+    YKLLGSLKSYLKWQIQTDNAVFRLHNSFTTVLLLTCSLIITATQYVGQPI
+    >Dme-Panxδ2
+    MDVFGSVKGLLKIDQVDNNVFRMHYKATVIILIAFSLLVTSRQYIGDPID
+    >Dme-Panxδ3
+    GFIKIDNMVFRCHYRITAILFTCCIIVTANNLIGDPISCIIPMHVINTFC
+    >Dme-Panxδ4
+    MAAVKPLSKYLQFKVHIYDAIFTLHSKVTVALLLACTFLLSSKQYFGDPI
+
+#### usage example 2
+`$: sb C-terms.fa -pr '.*Panx[αδ][1-2]'`
+
+#### output 
+    >Dme-Panxδ1
+    YKLLGSLKSYLKWQIQTDNAVFRLHNSFTTVLLLTCSLIITATQYVGQPI
+    >Dme-Panxδ2
+    MDVFGSVKGLLKIDQVDNNVFRMHYKATVIILIAFSLLVTSRQYIGDPID
+    >Mle-Panxα1 cDNA - ML078817.
+    MYWIFEICQEIKRAQSCRKFAIDGPFDWTNRIIMPTLMVICCFLQTFTFM

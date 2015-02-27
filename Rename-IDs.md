@@ -73,3 +73,4 @@ The word 'front' or 'rear', to denote which end of the sequence to return.
     >Mle-Panxα4 ML129317a.
     IELGSKDSI*
     >Mle-Panxα5 ML223536a.
+    QYNGHLKTS*

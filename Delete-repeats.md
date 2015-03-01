@@ -54,17 +54,17 @@ Do not return the list of deleted sequences to stderr
     EAS54_6_R1_2_1_413_324
     
     # Records with duplicate sequence deleted (first instance retained)
-    [EAS54_6_R1_2_1_443_351	EAS54_6_R1_2_1_443_350	EAS54_6_R1_2_1_443_348	EAS54_6_R1_2_1_443_349]
+    [EAS54_6_R1_2_1_443_348, EAS54_6_R1_2_1_443_351, EAS54_6_R1_2_1_443_349, EAS54_6_R1_2_1_443_350]
     # ################################################################ #
     
     @EAS54_6_R1_2_1_540_792
     TTGGCAGGCCAAGGCCGATGGATCA
     +
     ;;;;;;;;;;;7;;;;;-;;;3;83
-    @EAS54_6_R1_2_1_443_351
+    @EAS54_6_R1_2_1_443_348
     GTTGCTTCTGGCGTGGGTGGGGGGG
     +
-    ;;;;;3;;;;;;;3;;.7;393333
+    ;;;;;;;;;;;9;7;;.7;393333
     @EAS54_6_R1_2_1_413_324
     CCCTTCTTGTCTTCAGCGTTTCTCC
     +

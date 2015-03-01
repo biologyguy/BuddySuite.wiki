@@ -3,7 +3,9 @@
 ### Description
 Search through all sequences, and remove any duplicates. On the first pass, any sequences with duplicate IDs are identified; the first instance of the ID is saved and the remaining sequences are deleted. On the second pass, all duplicate *sequences* are identified, irrespective of their IDs, and again, the first is one found is retained, while the others are removed.
 
-The IDs of all deleted sequences is sent to stderr as a list. 
+The IDs of all deleted sequences is sent to stderr as a list (unless silenced with -q). 
+
+If no duplicates are found, nothing is returned except a message to stderr stating as much.
 
 ### Modifiers
 #### --params/-p

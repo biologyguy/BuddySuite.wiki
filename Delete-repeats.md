@@ -51,7 +51,6 @@ Do not return the list of deleted sequences to stderr
     # Records with duplicate ids deleted (first instance retained)
     EAS54_6_R1_2_1_413_324
     
-    
     # Records with duplicate sequence deleted (first instance retained)
     [EAS54_6_R1_2_1_443_351	EAS54_6_R1_2_1_443_350	EAS54_6_R1_2_1_443_348	EAS54_6_R1_2_1_443_349]
     # ################################################################ #

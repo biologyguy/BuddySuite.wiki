@@ -42,9 +42,8 @@ An integer can be passed in to specify how many columns the ids of deleted seque
 `$: sb short_reads.fastq -frp`
 
 #### output 
-    # Records with duplicate ids deleted (first instance retained)
+    #### Records with duplicate IDs: ####
     EAS54_6_R1_2_1_413_324
     
-    # Records with duplicate sequence deleted (first instance retained)
-    [EAS54_6_R1_2_1_443_351, EAS54_6_R1_2_1_443_350, EAS54_6_R1_2_1_443_348, EAS54_6_R1_2_1_443_349]
-    
+    #### Records with duplicate sequences: ####
+    [EAS54_6_R1_2_1_443_349, EAS54_6_R1_2_1_443_348, EAS54_6_R1_2_1_443_350, EAS54_6_R1_2_1_443_351]

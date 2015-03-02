@@ -4,7 +4,8 @@
 Query a local BLAST database with input sequences, and return the entire sequence of all hits. The BLAST databases must be made with the [NCBI C++ toolkit](http://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/) `makeblastdb` program, using the -parse_seqids option. The blastdb should consist of six files with the following extensions (the 'p' is for protein and 'n' is for nucleotide): .(p/n)hr, .(p/n)in, .(p/n)og, .(p/n)sd, .(p/n)si, .(p/n)sq. 
 
 The blastp and blastn binaries must be present on your system for this to work. SeqBuddy uses the following parameters when it calls the blast executable:
-    -num_threads 4 -evalue 0.01 -outfmt 6
+
+`-num_threads 4 -evalue 0.01 -outfmt 6`
 
 ### Positional argument
 Path to the desired blastdb. Any of the individual database files can be referenced, or use the database name without an extension.

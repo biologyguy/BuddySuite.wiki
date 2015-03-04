@@ -23,5 +23,5 @@ phylip, stockholm, fasta, genbank, fastq, and nexus.
     align.phy	        -->  phylip-relaxed
     fastq.txt	        -->  fastq
     stock.st	        -->  stockholm
-    temp.seqs	            -->  fasta
+    temp.seqs	        -->  fasta
     temp	            -->  gb

@@ -5,7 +5,7 @@
 -i --in_place | Rewrites the FIRST input file with the final output. Be careful!
 -p --params | Some functions can be uniquely modified by -p; see function for details.
 -q --quiet | Suppress stderr messages (not fully implemented yet).
--f --format | Force read a [specific BioPython format](http://biopython.org/wiki/SeqIO#File_Formats). This may allow you to use some of the tools on some of formats not auto-read by SeqBuddy, but no promises.
+-f --format | Force read a [specific BioPython format](http://biopython.org/wiki/SeqIO#File_Formats). This may allow you to use some of the tools on some formats not auto-read by SeqBuddy, but no promises.
 
 ### Functions
 *Function* | *Flag* | *Parameters* | *Brief Description*

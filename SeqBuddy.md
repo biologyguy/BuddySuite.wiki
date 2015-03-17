@@ -48,5 +48,5 @@
 [blast](https://github.com/biologyguy/BuddySuite/wiki/BLAST) | -bl | \<BLAST database\> | BLAST your sequence file using common blast settings, return the hits from blastdb
 bl2seq | -bl2s | None | All-by-all blast among sequences using bl2seq. Only Returns top hit from each search
 purge | -prg | \<Max BLAST score (int)\> | Delete sequences with high similarity
-guess_alphabet | -ga | None | Return the alphabet type found in the input file
+[guess_alphabet](https://github.com/biologyguy/BuddySuite/wiki/Guess-alphabet) | -ga | None | Return the alphabet type found in the input file
 [guess_format](https://github.com/biologyguy/BuddySuite/wiki/Guess-format) | -gf | None | Guess the flatfile format of the input file

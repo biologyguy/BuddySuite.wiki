@@ -3,7 +3,7 @@
 ### Description
 Minimize a set of sequences by replacing groups of highly similar sequences with a single representative (inspired by the [Purge tool from the MEME suite](http://meme.nbcr.net/meme/doc/purge.html)). The criteria used to determine similarity is [BLAST bit-score](http://www.ncbi.nlm.nih.gov/books/NBK21097/#_A614_), and a maximum threshold value is passed in as a parameter. For reference, recently duplicated paralogs will often have bit-scores around 400, while easily recognizable orthologs are often around 100-250. 
 
-The 'purged' sequence set is returned, as is a mapping of all sequences that have been removed (unless the -q flag is passed in). The mapping consists of each retained sequence ID, followed by all the deleted sequences with bit-scores above the indicated threshold.  
+The 'purged' sequence set is returned, as is a mapping of all sequences that have been removed (unless the -q flag is passed in). The mapping consists of each retained sequence ID, followed by the sequences that have been deleted because they match the retained sequence with a bit-score above the indicated threshold.  
 
 ### Positional argument
 An integer specifying the maximum bit score threshold for inclusion in the purged sequence set. Smaller values retain fewer sequences.

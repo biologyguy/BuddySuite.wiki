@@ -1,6 +1,6 @@
 ### Modifying flags
 *Flag* | *Brief Description*
--------------- | ----------
+------ | ----------
 -o --out_format | Specify the format you want the output returned in.
 -i --in_place | Rewrites the FIRST input file with the final output. Be careful!
 -p --params | Some functions can be uniquely modified by -p; see function for details.

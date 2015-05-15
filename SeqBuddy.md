@@ -1,3 +1,4 @@
+## Command line sequence manipulation tools
 ### Modifying flags
 *Flag* | *Brief Description*
 ------ | ----------

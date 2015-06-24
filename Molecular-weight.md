@@ -124,7 +124,7 @@ Calculates the molecular weight, in daltons, of all protein sequences (or transl
 ##### usage example 2
     `$: sb Mnemiopsis_cds.fa -mw`
 ##### output
-    ssDNA		dsDNA			ID
+    ssDNA		dsDNA		ID
     371260.62	743495.12	Mle-Panxα9
     579978.02	1158636.92	Mle-Panxα7A
     414477.22	828738.32	Mle-Panxα1

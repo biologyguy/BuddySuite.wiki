@@ -4,7 +4,8 @@
 Calculates the molecular weight, in daltons, of all protein sequences (or translated cds') in a given file.
 
 ### Examples
-#### input file: Mnemiopsis.fa
+#### Example 1
+##### input file: Mnemiopsis.fa
     >Mle-Panxα12 cDNA - ML25997a.
     MVIDILSGFKGITPFKGITLDDGWDQINRSFMFVLCVLMGTVVTVRQYAGGIISCDGFTK
     YSGSFSEDYCWTQGLYTIKEAYDLLTMNVPYPGVIPEDMPTCIERELINGGRVSCPDPET
@@ -29,10 +30,10 @@ Calculates the molecular weight, in daltons, of all protein sequences (or transl
     SGIEEEQGMCVLAPNVINQYLFLILWFCLVFVMFCNIVSIFASLIKLLFTYGSYRRLLST
     AFLRDDSAIKHMYFNVGSSGRLILHVLANNTAPRVFEDILLTLAPKLIQRKLRAKDYD*
 
-#### usage example 1
+##### usage example 1
 `$: sb Mnemiopsis.fa -mw`
 
-#### output 
+##### output 
     Protein     ID
     45692.99	Mle-Panxα12
     45619.81	Mle-Panxα9

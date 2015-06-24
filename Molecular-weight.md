@@ -33,6 +33,7 @@ Calculates the molecular weight, in daltons, of all protein sequences (or transl
 `$: sb Mnemiopsis.fa -mw`
 
 #### output 
+    Protein     ID
     45692.99	Mle-Panxα12
     45619.81	Mle-Panxα9
     40727.33	Mle-Panxα10B

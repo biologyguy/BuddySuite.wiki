@@ -1,7 +1,7 @@
 ## --molecular_weight, -mw
 
 ### Description
-Calculates the molecular weight of all of the nucleotide/protein sequences in a given file, in daltons.
+Calculates the molecular weight, in daltons, of all protein sequences (or translated cds') in a given file.
 
 ### Examples
 #### input file: Mnemiopsis.fa

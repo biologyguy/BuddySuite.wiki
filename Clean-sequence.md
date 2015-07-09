@@ -4,10 +4,10 @@
 Remove all non-sequence characters from input. This will include any spaces, numbers, gap characters (e.g. '-'), stop characters (e.g. '*'), etc. Passing in the word 'strict' will also remove any ambiguous characters from nucleotide sequences.
 
 ### Nucleotide sequences
-The only characters that will be retained are ATGCURYWSMKHBVDNX, unless 'strict' is specified, which will only retain ATGCXNU.
+The characters that will be retained are ATGCURYWSMKHBVDNX unless 'strict' is specified; then, only ATGCXNU will be retained.
 
 ### Protein sequences
-The only characters that will be retained are ACDEFGHIKLMNPQRSTVWXY. Using the 'strict' command has no effect.
+The characters that will be retained are ACDEFGHIKLMNPQRSTVWXY. Using the 'strict' command has no effect.
 
 ### Example
 #### input file: ambiguous_cds.fa

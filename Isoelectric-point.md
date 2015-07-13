@@ -1,7 +1,7 @@
 ## --isoelectric_point, -ip
 
 ### Description
-Calculates the isoelectric point of all protein sequences in a given file.
+Returns a list of isoelectric points for each protein sequence in the file.
 
 ### Examples
 #### Example 1

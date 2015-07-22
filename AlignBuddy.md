@@ -9,13 +9,13 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 ------ | ----------
 -o --out_format | Specify the format you want the output returned in.
 -i --in_place | Rewrites the FIRST input file with the final output. Be careful!
--p --params | Some functions can be uniquely modified by -p; see function for details.
--q --quiet | Suppress stderr messages (not fully implemented yet).
--f --format | Force read a [specific BioPython format](http://biopython.org/wiki/SeqIO#File_Formats). This may allow you to use some of the tools on some formats not auto-read by SeqBuddy, but no promises.
+-q --quiet | Suppress stderr messages.
+-f --format | Force read a [specific BioPython format](http://biopython.org/wiki/AlignIO#File_Formats). This may allow you to use some of the tools on some formats not auto-read by AlignBuddy, but no promises.
+-t --test | Run the function and return any stderr/stdout other than the alignment
 
 ### Functions
 *Function* | *Flag* | *Parameters* | *Brief Description*
 ---------- | -------- | ---------- | ----------
-[clean_seq](https://github.com/biologyguy/BuddySuite/wiki/Clean-sequence) | -cs | None | Strip out non-sequence characters, such as stops (*) and gaps (-)
-[uppercase](https://github.com/biologyguy/BuddySuite/wiki/Uppercase) | -uc | None | Convert all sequences to uppercase
-[lowercase](https://github.com/biologyguy/BuddySuite/wiki/Lowercase) | -lc | None | Convert all sequences to lowercase
+[clean_seq](https://github.com/biologyguy/BuddySuite/wiki/AlignBuddy/Clean-sequence) | -cs | None | Strip out non-sequence characters, such as stops (*) and gaps (-)
+[uppercase](https://github.com/biologyguy/BuddySuite/wiki/AlignBuddy/Uppercase) | -uc | None | Convert all sequences to uppercase
+[lowercase](https://github.com/biologyguy/BuddySuite/wiki/AlignBuddy/Lowercase) | -lc | None | Convert all sequences to lowercase

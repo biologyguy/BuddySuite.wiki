@@ -44,16 +44,20 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [order_ids](https://github.com/biologyguy/BuddySuite/wiki/Order-IDs) | -oi | None | Sort all sequences by id in alpha-numeric order. Use -p 'rev' for reverse order.
 [hash_seq_ids](https://github.com/biologyguy/BuddySuite/wiki/Hash-sequence-IDs) | -hsi | None | Rename all the identifiers in a sequence list to a 10 character hash
 [pull_records](https://github.com/biologyguy/BuddySuite/wiki/Pull-records) | -pr | \<regex pattern\> | Get all the records with ids containing a given string
+[pull_random_record](https://github.com/biologyguy/BuddySuite/wiki/Pull-random-record) | -prr | None | Extract random sequences. Use the -p flag to increase the number of sequences returned
 [pull_record_ends](https://github.com/biologyguy/BuddySuite/wiki/Rename-IDs) | -pre | \<amount (int)\> \<'front'\|'rear'\> | Get the ends (front or rear) of all sequences in a file
 [extract_region](https://github.com/biologyguy/BuddySuite/wiki/Extract-region) | -er | \<start (int)\> \<end (int)\> | Pull out sub-sequences
-[delete_records](https://github.com/biologyguy/BuddySuite/wiki/Delete-records) | -dr | \<regex pattern(s)\> | Remove reocrds from a file. The deleted IDs are sent to stderr
+[delete_records](https://github.com/biologyguy/BuddySuite/wiki/Delete-records) | -dr | \<regex pattern(s)\> | Remove records from a file. The deleted IDs are sent to stderr
 [delete_features](https://github.com/biologyguy/BuddySuite/wiki/Delete-features) | -df | \<regex pattern(s)\> | Remove specified features from all records
+[delete_large](https://github.com/biologyguy/BuddySuite/wiki/Delete-large) | -dsm | \<threshold (int)\> | Delete sequences with length below threshold
 [find_repeats](https://github.com/biologyguy/BuddySuite/wiki/Find-repeats) | -fr | None | Identify whether a file contains repeat sequences and/or sequence ids
+[delete_small](https://github.com/biologyguy/BuddySuite/wiki/Delete-small) | -dlg | \<threshold (int)\> | Delete sequences with length above threshold
+[find_repeats](https://github.com/biologyguy/BuddySuite/wiki/Find-repeats) | -frp | None | Identify whether a file contains repeat sequences and/or sequence ids
 [delete_repeats](https://github.com/biologyguy/BuddySuite/wiki/Delete-repeats) | -drp | None | Strip repeat records (ids and/or identical sequences)
 [merge](https://github.com/biologyguy/BuddySuite/wiki/Merge) | -mg | None | Group a bunch of seq files together
 [blast](https://github.com/biologyguy/BuddySuite/wiki/BLAST) | -bl | \<BLAST database\> | BLAST your sequence file using common blast settings, return the hits from blastdb
 [bl2seq](https://github.com/biologyguy/BuddySuite/wiki/Blast-2-seqs) | -bl2s | None | All-by-all blast among sequences using bl2seq. Only Returns top hit from each search
-[purge](https://github.com/biologyguy/BuddySuite/wiki/Purge) | -prg | \<Max BLAST score (int)\> | Delete sequences with high similarity
+[purge](https://github.com/biologyguy/BuddySuite/wiki/Purge) | -prg | \<Max BLAST bit-score (int)\> | Delete sequences with high similarity
 [guess_alphabet](https://github.com/biologyguy/BuddySuite/wiki/Guess-alphabet) | -ga | None | Return the alphabet type found in the input file
 [guess_format](https://github.com/biologyguy/BuddySuite/wiki/Guess-format) | -gf | None | Guess the flatfile format of the input file
 [molecular_weight](https://github.com/biologyguy/BuddySuite/wiki/Molecular-weight) | -mw | None | Computes the molecular weight of all of the sequences found in the input file.

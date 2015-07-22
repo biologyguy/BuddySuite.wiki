@@ -34,7 +34,7 @@ Returns a list of isoelectric points for each protein sequence in the file.
 `$: sb Mnemiopsis_pep.fa -ip`
 
 ##### output 
-    ID		pI
+    ID			   pI
     Mle-Panxα12	6.0117797852
     Mle-Panxα9		8.6860961914
     Mle-Panxα10B	8.2102661133

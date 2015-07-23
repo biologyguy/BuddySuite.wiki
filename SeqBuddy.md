@@ -29,7 +29,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [back_transcribe](https://github.com/biologyguy/BuddySuite/wiki/Back-transcribe) | -r2d | None | Convert RNA sequences to DNA
 [complement](https://github.com/biologyguy/BuddySuite/wiki/Complement) | -cmp | None | Return complement of nucleotide sequence
 [reverse_complement](https://github.com/biologyguy/BuddySuite/wiki/Reverse-complement) | -rc | None | Return reverse complement of nucleotide sequence
-[list_ids](https://github.com/biologyguy/BuddySuite/wiki/List-IDs) | -li | None | Output all the sequence identifiers in a file. Use -p to specify # columns to write
+[list_ids](https://github.com/biologyguy/BuddySuite/wiki/List-IDs) | -li | <columns(int)> optional | Output all the sequence identifiers in a file. Supply an integer value to organize IDs into that many columns.
 [num_seqs](https://github.com/biologyguy/BuddySuite/wiki/Number-of-sequences) | -ns | None | Counts how many sequences are present in an input file
 [ave_seq_length](https://github.com/biologyguy/BuddySuite/wiki/Average-sequence-length) | -asl | None | Find the average length of all sequences in an input file
 [concat_seqs](https://github.com/biologyguy/BuddySuite/wiki/Concatinate-sequences) | -cts | None | Concatenate a bunch of sequences into a single solid string

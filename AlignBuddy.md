@@ -16,6 +16,14 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 ### Functions
 *Function* | *Flag* | *Parameters* | *Brief Description*
 ---------- | -------- | ---------- | ----------
-[clean_seq](https://github.com/biologyguy/BuddySuite/wiki/AlignBuddy/Clean-sequence) | -cs | None | Strip out non-sequence characters, such as stops (*) and gaps (-)
-[uppercase](https://github.com/biologyguy/BuddySuite/wiki/AlignBuddy/Uppercase) | -uc | None | Convert all sequences to uppercase
-[lowercase](https://github.com/biologyguy/BuddySuite/wiki/AlignBuddy/Lowercase) | -lc | None | Convert all sequences to lowercase
+[clean_seq](https://github.com/biologyguy/BuddySuite/wiki/AB-Clean-sequence) | -cs | None | Strip out non-sequence characters, such as stops (*) and gaps (-)
+[uppercase](https://github.com/biologyguy/BuddySuite/wiki/AB-Uppercase) | -uc | None | Convert all sequences to uppercase
+[lowercase](https://github.com/biologyguy/BuddySuite/wiki/AB-Lowercase) | -lc | None | Convert all sequences to lowercase
+[translate](https://github.com/biologyguy/BuddySuite/wiki/AB-Translate) | -tr | None | Convert coding sequences into amino acids
+[list_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-List-IDs) | -li | \<columns (int)\> optional | Output all the sequence identifiers in a file. Supply an integer value to organize IDs into that many columns.
+[screw_formats](https://github.com/biologyguy/BuddySuite/wiki/AB-Screw-formats) | -sf | \<new format\> | Change the file format to something else
+[num_seqs](https://github.com/biologyguy/BuddySuite/wiki/AB-Number-of-sequences) | -ns | None | Counts how many sequences are present in each alignment
+[codon_alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Codon-Alignment) | -ca | None | Shift all gaps so that all sequences are organized by triplet 
+[delete_rows](https://github.com/biologyguy/BuddySuite/wiki/AB-Delete-Rows) | -dr | \<regex pattern(s)\> | Remove selected rows from alignments
+[pull_rows](https://github.com/biologyguy/BuddySuite/wiki/AB-Keep-Rows) | -pr | \<regex pattern(s)\> | Keep selected rows from alignments
+[trimal](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl) | -trm | \<Threshold (int or float) | "gappyout" | "strict" | "strictplus"\> | Trim away columns containing gaps (set a threshold, or use an automatic method)

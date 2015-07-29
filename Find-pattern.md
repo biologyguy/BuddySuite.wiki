@@ -35,7 +35,7 @@ Returns the start positions of all matches.
     YKDVMSEFQVP
 
 #### usage example 1
-`$: sb Drosophila.fa -fp "LLL"`
+`$: sb Drosophila.fa -fp "LLL" "LLY"`
 
 #### output 
     #### 5 matches found across 4 sequences for pattern 'LLL' ####
@@ -43,6 +43,12 @@ Returns the start positions of all matches.
     Dme-Panxδ2: 266
     Dme-Panxδ4: 31, 90, 154
     Dme-Panxδ1: 31
+    
+    #### 1 matches found across 4 sequences for pattern 'LLY' ####
+    Dme-Panxδ3:
+    Dme-Panxδ2: 287
+    Dme-Panxδ4:
+    Dme-Panxδ1:
 
 #### usage example 2
 `$: sb Drosophila.fa -fp "[LIY]{3}"`

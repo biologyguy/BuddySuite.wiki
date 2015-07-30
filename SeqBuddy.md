@@ -37,31 +37,34 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [map_features_prot2dna](https://github.com/biologyguy/BuddySuite/wiki/Map-features-prot2nucl) | -fp2d | None | Take the features annotated onto protein sequences and map to cDNA sequences. Both a protein and cDNA file must be passed in
 [rename_ids](https://github.com/biologyguy/BuddySuite/wiki/Rename-IDs) | -ri | \<regex pattern\> \<subst string\> | Replace some pattern in ids with something else.
 [combine_features](https://github.com/biologyguy/BuddySuite/wiki/Combine-features) | -cf | None | Takes the features in two files and combines them for each sequence
+[shuffle](https://github.com/biologyguy/BuddySuite/wiki/Shuffle-sequences) | -sh | None | Randomly reorder the position of records in the file
+[order_ids](https://github.com/biologyguy/BuddySuite/wiki/Order-IDs) | -oi | None | Sort all sequences by id in alpha-numeric order. Use -p 'rev' for reverse order.
 [order_features_by_position](https://github.com/biologyguy/BuddySuite/wiki/Order-features-by-position) | -ofp | None | Change the output order of sequence features, based on sequence position
 [order_features_alphabetically](https://github.com/biologyguy/BuddySuite/wiki/Order-features-alphabetically) | -ofa | None | Change the output order of sequence features, based on sequence position
 [screw_formats](https://github.com/biologyguy/BuddySuite/wiki/Screw-formats) | -sf | \<new format\> | Change the file format to something else
-[shuffle](https://github.com/biologyguy/BuddySuite/wiki/Shuffle-sequences) | -sh | None | Randomly reorder the position of records in the file
-[order_ids](https://github.com/biologyguy/BuddySuite/wiki/Order-IDs) | -oi | None | Sort all sequences by id in alpha-numeric order. Use -p 'rev' for reverse order.
 [hash_seq_ids](https://github.com/biologyguy/BuddySuite/wiki/Hash-sequence-IDs) | -hsi | None | Rename all the identifiers in a sequence list to a 10 character hash
 [pull_records](https://github.com/biologyguy/BuddySuite/wiki/Pull-records) | -pr | \<regex pattern\> | Get all the records with ids containing a given string
 [pull_random_record](https://github.com/biologyguy/BuddySuite/wiki/Pull-random-record) | -prr | None | Extract random sequences. Use the -p flag to increase the number of sequences returned
 [pull_record_ends](https://github.com/biologyguy/BuddySuite/wiki/Rename-IDs) | -pre | \<amount (int)\> \<'front'\|'rear'\> | Get the ends (front or rear) of all sequences in a file
 [extract_region](https://github.com/biologyguy/BuddySuite/wiki/Extract-region) | -er | \<start (int)\> \<end (int)\> | Pull out sub-sequences
 [delete_records](https://github.com/biologyguy/BuddySuite/wiki/Delete-records) | -dr | \<regex pattern(s)\> | Remove records from a file. The deleted IDs are sent to stderr
-[delete_features](https://github.com/biologyguy/BuddySuite/wiki/Delete-features) | -df | \<regex pattern(s)\> | Remove specified features from all records
-[delete_large](https://github.com/biologyguy/BuddySuite/wiki/Delete-large) | -dsm | \<threshold (int)\> | Delete sequences with length below threshold
-[find_repeats](https://github.com/biologyguy/BuddySuite/wiki/Find-repeats) | -fr | None | Identify whether a file contains repeat sequences and/or sequence ids
 [delete_small](https://github.com/biologyguy/BuddySuite/wiki/Delete-small) | -dlg | \<threshold (int)\> | Delete sequences with length above threshold
-[find_repeats](https://github.com/biologyguy/BuddySuite/wiki/Find-repeats) | -frp | None | Identify whether a file contains repeat sequences and/or sequence ids
+[delete_large](https://github.com/biologyguy/BuddySuite/wiki/Delete-large) | -dsm | \<threshold (int)\> | Delete sequences with length below threshold
+[delete_features](https://github.com/biologyguy/BuddySuite/wiki/Delete-features) | -df | \<regex pattern(s)\> | Remove specified features from all records
 [delete_repeats](https://github.com/biologyguy/BuddySuite/wiki/Delete-repeats) | -drp | None | Strip repeat records (ids and/or identical sequences)
+[find_repeats](https://github.com/biologyguy/BuddySuite/wiki/Find-repeats) | -frp | None | Identify whether a file contains repeat sequences and/or sequence ids
 [merge](https://github.com/biologyguy/BuddySuite/wiki/Merge) | -mg | None | Group a bunch of seq files together
 [blast](https://github.com/biologyguy/BuddySuite/wiki/BLAST) | -bl | \<BLAST database\> | BLAST your sequence file using common blast settings, return the hits from blastdb
 [bl2seq](https://github.com/biologyguy/BuddySuite/wiki/Blast-2-seqs) | -bl2s | None | All-by-all blast among sequences using bl2seq. Only Returns top hit from each search
 [purge](https://github.com/biologyguy/BuddySuite/wiki/Purge) | -prg | \<Max BLAST bit-score (int)\> | Delete sequences with high similarity
+[split_by_taxa](https://github.com/biologyguy/BuddySuite/wiki/Split-by-taxa) | -sbt | \<split char (s)\>, \<out dir (s)\> | Removes all sequences that do not contain a specific taxa in their ID.
+[find_restriction_sites](https://github.com/biologyguy/BuddySuite/wiki/Find-restriction-sites) | -sbt | \<commercial (s)\>, \<num_cuts (int)\>| Returns a dictionary of all of the restriction sites and their indices for each sequence in the file. 
+[find_pattern](https://github.com/biologyguy/BuddySuite/wiki/Find-pattern) | -fp | \<regex pattern(s)\> | Search for subsequences. Returns the start positions of all matches.  
+[molecular_weight](https://github.com/biologyguy/BuddySuite/wiki/Molecular-weight) | -mw | None | Computes the molecular weight of all of the sequences found in the input file.
+[isoelectric_point](https://github.com/biologyguy/BuddySuite/wiki/Isoelectric-point) | -ip | None | Returns a list of isoelectric points for each protein sequence in the file.
+[find_CpG](https://github.com/biologyguy/BuddySuite/wiki/Find-CpG) | -fcpg | None | Predict regions under strong purifying selection based on high CpG content.
+[count_residues](https://github.com/biologyguy/BuddySuite/wiki/Count-residues) | -cr | None | Generate a table of sequence compositions.
+[split_to_file](https://github.com/biologyguy/BuddySuite/wiki/Split-to-file) | -cr | None | Generate a table of sequence compositions.
 [guess_alphabet](https://github.com/biologyguy/BuddySuite/wiki/Guess-alphabet) | -ga | None | Return the alphabet type found in the input file
 [guess_format](https://github.com/biologyguy/BuddySuite/wiki/Guess-format) | -gf | None | Guess the flatfile format of the input file
-[molecular_weight](https://github.com/biologyguy/BuddySuite/wiki/Molecular-weight) | -mw | None | Computes the molecular weight of all of the sequences found in the input file.
-[split_by_taxa](https://github.com/biologyguy/BuddySuite/wiki/Split-by-taxa) | -sbt | \<split char (s)\>, \<out dir (s)\> | Removes all sequences that do not contain a specific taxa in their ID.
-[isoelectric_point](https://github.com/biologyguy/BuddySuite/wiki/Isoelectric-point) | -ip | None | Returns a list of isoelectric points for each protein sequence in the file.
-[count_residues](https://github.com/biologyguy/BuddySuite/wiki/Count-residues) | -cr | None | Returns a list of residues and their frequencies for each sequence in the file.
-[find_restriction_sites](https://github.com/biologyguy/BuddySuite/wiki/Find-restriction-sites) | -sbt | \<commercial (s)\>, \<num_cuts (int)\>| Returns a dictionary of all of the restriction sites and their indices for each sequence in the file. 
+

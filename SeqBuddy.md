@@ -45,7 +45,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [hash_seq_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Hash-sequence-IDs) | -hsi | None | Rename all the identifiers in a sequence list to a 10 character hash
 [pull_records](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-records) | -pr | \<regex pattern\> | Get all the records with ids containing a given string
 [pull_random_record](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-random-record) | -prr | None | Extract random sequences. Use the -p flag to increase the number of sequences returned
-[pull_record_ends](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs) | -pre | \<amount (int)\> \<'front'\|'rear'\> | Get the ends (front or rear) of all sequences in a file
+[pull_record_ends](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-record-ends) | -pre | \<amount (int)\> \<'front'\|'rear'\> | Get the ends (front or rear) of all sequences in a file
 [extract_region](https://github.com/biologyguy/BuddySuite/wiki/SB-Extract-region) | -er | \<start (int)\> \<end (int)\> | Pull out sub-sequences
 [delete_records](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-records) | -dr | \<regex pattern(s)\> | Remove records from a file. The deleted IDs are sent to stderr
 [delete_small](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-small) | -dlg | \<threshold (int)\> | Delete sequences with length above threshold

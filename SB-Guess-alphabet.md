@@ -16,10 +16,10 @@ Auto-detect and return the sequence type from each input file. DNA, RNA, and pro
     Mnemiopsis_cds.gb	-->	dna
     Mnemiopsis_cds.fa	-->	dna
     Mnemiopsis_pep.gb	-->	prot
-    Dre.nex	-->	prot
-    N-terms.gb	-->	dna
+    Dre.nex		-->	prot
+    N-terms.gb		-->	dna
     N-terms_pep.fa	-->	prot
-    align.st	-->	rna
-    fastq.txt	-->	dna
-    temp.fa	-->	prot
-    temp.gb	-->	rna
+    align.st		-->	rna
+    fastq.txt		-->	dna
+    temp.fa		-->	prot
+    temp.gb		-->	rna

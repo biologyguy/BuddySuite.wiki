@@ -3,6 +3,13 @@
 ### Description
 Returns a dictionary of all of the restriction sites and their indices for each sequence in the file.
 
+### Positional arguments
+#### First
+Enzymes to be used
+
+#### Second
+Number of cuts to make
+
 ### Examples
 #### Example 1 - Commercial enzymes
 ##### input file: Mnemiopsis_cds.fa

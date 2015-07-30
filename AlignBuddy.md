@@ -27,3 +27,4 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 [delete_rows](https://github.com/biologyguy/BuddySuite/wiki/AB-Delete-Rows) | -dr | \<regex pattern(s)\> | Remove selected rows from alignments
 [pull_rows](https://github.com/biologyguy/BuddySuite/wiki/AB-Keep-Rows) | -pr | \<regex pattern(s)\> | Keep selected rows from alignments
 [trimal](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl) | -trm | \<Threshold (int or float) \| "all" \| "clean" \| "gappyout" \| "strict" \| "strictplus"\> | Trim away columns containing gaps (set a threshold, or use an automatic method)
+[concat_alignments](https://github.com/biologyguy/BuddySuite/wiki/AB-Concatenate-Alignments) | -cta | \<regex pattern\>) | Concatenates two or more alignments by splitting and matching the sequence identifiers.

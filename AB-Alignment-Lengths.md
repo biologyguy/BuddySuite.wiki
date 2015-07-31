@@ -25,5 +25,5 @@ Returns a list of alignment lengths.
 `$: alb Drosophila.nex -al`
 
 #### output 
-`# Alignment 1
-316`
+`# Alignment 1`
+`316`

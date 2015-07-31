@@ -102,18 +102,75 @@ Convert DNA alignments to RNA.
 `$: sb Drosophila.nex -oi -p rev`
 
 #### output
-    #NEXUS
-    begin data;
-        dimensions ntax=8 nchar=316;
-        format datatype=protein missing=? gap=-;
-    matrix
-    'Dme-Panxδ8' LDIFRGLKNLVKVSVKTDSIVFRLHYSITVMILMSFSLIITTRQYVGNPIDCVTDIP-DVLNTYCWIQSTYTLKSLVSVYPGIGNKKHYKYYQWVCFCLFFQAILFYTPRWLWKSWEGGKIHALIDLDISEKKKLLLDYLWENLRYHNWW-AYYVCELLALINVIGQMFLMNRFFDGEFITFGLKVIDYMETDQEDRMDPMIYIFPRMTKCTFFKYGSSGEVEKHDAICILPLNVVNEKIYIFLWFWFILLTFLTLLTLIYRVIIFPRMRVYLFRMRFRVRRDIEIKMGDWFLLYLLGENIDTVIFRDVVQDLRL-
-    'Dme-Panxδ7' --L--SV----R-Q-RIDNIVFKLHYRWTVILLVA-TLLITSRQYIGEHIQCL--VVSPVINTFCFFTPTF-VD--P---PGI--D-RHAYYQWVPFVLFFQALCFYIPHALWKW-EGGRIKALVK--LG-MERVKD---IRDM--RLNWG-HVFAEVLNLINLLLQITWTNRFLGGQFLTLG------HALKN-RSDEVV---FPKITKCKFHKFGDSGSIQMHDALCVMALNIMNEKIYIILWFWYAFLLIVTVLGLLWRLCF---VR-WSL----------P-LASNWMFLFFLRSNLS-----E-L----DN
-    'Dme-Panxδ6' MAAVKPLSNYLRLKVRIYDPIFTLHSKCTIVILLTCTFLLSAKQYFGEPILCL-S-SERQADSYCWTMGTYWNEQSIAE--GVETRMYLRYYQWVFMILLFQSLLFYFPSFLWKVWEGQRMEQLCEVDRTRQM--LTRYFPIHWC----YSIYAFCELLNVFISILNFWLMDVVFNGFWYKYIHALW-------NLWM-RV---FPKVAKCEFVY-GPSGTPNIMDILCVLPLNILNEKIFAVLYVWFL-FALLAIMNILYRLLICCPLRLQLLNPKSHVREVLSAGYGDWFVLMCVSINVNPTLFRELLEQL--D
-    'Dme-Panxδ5' MSAVKPLSKYLQFKIRIYDSVFTIHSRCTVVILLTCSLLLSARQYFGDPIQCI-S-EEKNIESYCWTMGTYYNEASIAE--GVEIRQYLRYYQWVIILLLFQSFVFYFPSCLWKVWEGRRLKQLCEVDNTRRM--LVKYFDMHFC----YMAYVFCEVLNFLISVVNIIVLEVFLNGFWSKYLRALW-------DRWV-SV---FPKIAKCELKF-GGSGTANVMDNLCILPLNILNEKIFVFLWAWFL-LALMSGLNLLCRLAICSRLREQMIRTKRHVKRALDLTIGDWFLMMKVSVNVNPMLFRDLMQEL---
-    'Dme-Panxδ4' MAAVKPLSKYLQFKVHIYDAIFTLHSKVTVALLLACTFLLSSKQYFGDPIQCF-G-D-KDMDAFCWIYGAYL-QCAVSK--VVEN--YITYYQWVVLVLLLESFVFYMPAFLWKIWEGGRLKHLCDFKRTHRV--LVNYFETHFR----YFVYVFCEILNLSISILNFLLLDVFFGGFWGRYRNALY-------NQWI-AV---FPKCAKCEYKG-GPSGSSNIYDYLCLLPLNILNEKIFAFLWIWFI-LAMLISLKFLYRLAVLYPMRLQLLRPKKHLQVALNCSFGDWFVLMRVGNNISPELFRKLLEEL---
-    'Dme-Panxδ3' -----GFI---K----IDNMVFRCHYRITAILFTC-CIIVTANNLIGDPISCI--IPMHVINTFCWITYTYTV---A--GPGLE-K--HSYYQWVPFVLFFQGLMFYVPHWVWKM-D-GKIRMITG--VDDRDRIL-KYFVNNT--HNGYSFYFFCELLNFINVIVNIFMVDKFLGGAFMSYGTDVLKFSNMDQ-DRFDPMIEIFPRLTKCTFHKFGPSGSVQKHDTLCVLALNILNEKIYIFLWFWFIILATISGVAVLYSVVI---TR-TIR----------K--EGDFLILHFLSQNLSTRSYSDML-Q----
-    'Dme-Panxδ2' MDVFGSVKGLLKIDQV-DNNVFRMHYKATVIILIAFSLLVTSRQYIGDPIDCIVEIPLGVMDTYCWIYSTFTVPEGRDVQP--GSEKYHKYYQWVCFVLFFQAILFYVPRYLWKSWEGGRLKMLVDLSVNDKDRKIVDYFG-NLNRHNFYAFFFVCEALNFVNVIGQIYFVDFFLDGEFSTYGSDVLKFTELEPDERIDPMARVFPKVTKCTFHKYGPSGSVQTHDGLCVLPLNIVNEKIYVFLWFWFIILSIMSI-SLIYRIAVAPKLRHLLLRARSRAESEVEVAIGDWFLLYQLGKNIDPLIYKEVISDLEMG
-    'Dme-Panxδ1' YKLLGSLKSYLKWQIQTDNAVFRLHNSFTTVLLLTCSLIITATQYVGQPISCIVGVP-HVVNTFCWIHSTFTMPDRREVHPGVDF-KYYTYYQWVCFVLFFQAMACYTPKFLWNKFEGGLMRMIVGLNITRKRDALLDYLIKHVKRHKLY-AYWACEFLCCINIIVQMYLMNRFFDGEFLSYGTNIMKLSDVPQEQRVDPMVYVFPRVTKCTFHKYGPSGSLQKHDSLCILPLNIVNEKTYVFIWFWFWILLVLLGL--VFRCIIFPKFRPRLLNASNRIPMECRLDIGDWWLIYMLGRNLDPVIYKDVMSEFQVP
-    ;
-    end;
+     8 100
+    Mle-Panxα9  ---------a uguuaga--- ---------- ---------- ----------
+    Mle-Panxα1  auguacugga uauuuga--- ---------- ---------- ----------
+    Mle-Panxα3  aug---uugu ugcucgg--- ---------- ---------- ----------
+    Mle-Panxα4  aug------g uuauuga--- ---------- ---------- ----------
+    Mle-Panxα8  aug------g ugcugga--- ---------- ---------- ----------
+    Mle-Panxα6  aug------u uauugga--- ---------- ---------- ----------
+    Mle-Panxα5  aug------a ucuacug--- ---------- ---------- ----------
+    Mle-Panxα2  aug------g uauugga--- ---------- ---------- -------ucu
+    
+                cauacuuuca aaguuuaaag gaguuacucc uuuuaaaggu auaacgauag
+                gauuugucaa gagauaaagc gagcucaauc cugccgaaag uucgcgauag
+                cucacucgga acgaucaaga acuugagcau cuucaaagac cuguccuugg
+                gcugcuagcu ggauacaaag gucugucccc guuuaaagac gcgacuguug
+                agugcucgcu cucuuccccc ggcuagcccc cuucaaagug auaacucugg
+                gauauuagcg aacuucaaag gagcgacacc uuucaaagaa auaguucuag
+                ggugugggcg guguuuaaac ggauggcacc uuucaaggug gucacucuug
+                cauuucugga agcuugaaug gcuuuuuaaa gaucaaguca guuagcaucg
+    
+                
+                
+                
+                
+                
+                
+                
+                
+     21 100
+    Ael_PanxβA___CDS  ---------- ---------- ---------- ---------- ----------
+    Ael_PanxβB___CDS  ---------- ---------- ---------- ---------- ----------
+    Ael_PanxβC___CDS  AUGCCCAACA ACAUAUACCC AAACAGACUA UUCGUGAAGA CUAAUGAUAU
+    Ael_PanxβD___CDS  ---------- ---------- ---------- ---------- ----------
+    Ael_PanxβE___CDS  ---------- ---------- ---------- ---------- ----------
+    Ael_PanxβG___CDS  ---------- ---------- ---------- ---------- ----------
+    Ael_PanxβF___CDS  ---------- ---------- ---------- ---------- ----------
+    Ael_PanxβK___CDS  AUG------- ---------- ---------- ---------- ----------
+    Ael_PanxβM___CDS  ---------- ---------- ---------- ---------- ----------
+    Ael_PanxβN___CDS  ---------- ---------- ---------- ---------- ----------
+    Ael_PanxβO___CDS  ---------- ---------- ---------- ---------- ----------
+    Ael_PanxβP___CDS  ---------- ---------- ---------- ---------- ----------
+    Ael_PanxβQ___CDS  ---------- ---------- ---------- ---------- ----------
+    Ael_PanxβR___CDS  ---------- ---------- ---------- ---------- ----------
+    Ael_PanxβS___CDS  ---------- ---------- ---------- ---------- ----------
+    Ael_PanxβT___CDS  AUG------- ---------- ---------- ---------- ----------
+    Ael_PanxβU___CDS  AUG------- ---------- ---------- ---------- ----------
+    Ael_PanxβH___CDS  ---------- ---------- ---------- ---------- ----------
+    Ael_PanxβI___CDS  ---------- ---------- ---------- ---------- ----------
+    Ael_PanxβJ___CDS  ---------- ---------- ---------- ---------- ----------
+    Ael_PanxβL___CDS  ---------- ---------- ---------- ---------- ----------
+    
+                      ---------- ---------- ---------- -------AUG GUAGUCAUUC
+                      ---------- ---------- ---------- -------AUG GUUGUCAUAC
+                      CCCGGAAAAA UUAAACACUC CGUGGUCAUA CGAAAAAAUG GUUGUAGUGC
+                      ---------- ---------- ---------- ---------- ------AUGG
+                      ---------- ---------- ---------- ---------- AUGAUCGGAG
+                      ---------- ---------- ---------- ----AUGGCU UUAUUAACAG
+                      ---------- ---------- ---------- ----AUGGGU CCGUUUGAAG
+                      ---------- ---------- ---------- ----GGGACU CUAAUUACCG
+                      ---------- ---------- ---------- -------AUG GGUAUAACGG
+                      ---------- ---------- ---------- ----AUGGGU UCUGCUACCG
+                      ---------- ---------- ---------- -------AUG GCAGUCACAG
+                      ---------- ---------- ---------- ---------- AUGAUCACGG
+                      ---------- ---------- ---------- ---------- ----------
+                      ---------- ---------- ---------- ----AUGGCG UUCAUAGCAA
+                      ---------- ---------- ---------- ----AUGUCG UUCAUAGCAA
+                      ---------- ---------- ---------- ----GCGUCG AAAGUAGCGA
+                      ---------- ---------- ---------- ----GCGGGA AUGAUUGCAG
+                      ---------- ---------- ---------- ----AUGUCC GGCGUUACAG
+                      ---------- ---------- ---------- ----AUGUCG GGGCUUACUG
+                      ---------- ---------- ---------- ----AUGUCU GGACAAAUUG
+                      ---------- ---------- ---------- ---------- AUGGGUCCUC
+    

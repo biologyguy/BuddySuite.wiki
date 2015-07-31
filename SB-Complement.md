@@ -1,7 +1,7 @@
 ## --complement, -cmp
 
 ### Description
-Return the comlement of DNA or RNA sequence
+Return the complement of DNA or RNA sequence
 
 ### Example
 #### input file: sequence.fa

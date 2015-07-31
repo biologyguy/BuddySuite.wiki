@@ -109,7 +109,7 @@ Convert DNA alignments to RNA.
                 
                 
                 
-              21 100
+     21 100
     Ael_PanxβA___CDS  ---------- ---------- ---------- ---------- ----------
     Ael_PanxβB___CDS  ---------- ---------- ---------- ---------- ----------
     Ael_PanxβC___CDS  AUGCCCAACA ACAUAUACCC AAACAGACUA UUCGUGAAGA CUAAUGAUAU

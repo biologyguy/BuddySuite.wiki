@@ -1,7 +1,7 @@
 ## --rename_ids, -ri
 
 ### Description
-"Replace some pattern in ids with something else. Limit number of replacements with -p."
+Replace some pattern in ids with something else. Limit number of replacements with -p.
 
 ### Examples
 #### input file: Drosophila.nex

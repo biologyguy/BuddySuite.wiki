@@ -4,7 +4,7 @@
 "Pull out sub-alignments in a given range."
 
 ### Examples
-#### input file: Alignments_rna.phyr
+#### input file: Mnemiopsis.phyr
      8 500
     Mle-Panxα9  ---------a tgttaga--- ---------- ---------- ----------
     Mle-Panxα1  atgtactgga tatttga--- ---------- ---------- ----------
@@ -97,7 +97,7 @@
                 aacccccatc cagtgcccgg acgagaaaga tctgaaaccc ttcacaacgg
     
 #### usage example 1
-`$: alb Alignments_rna.phyr -r2d`
+`$: alb Mnemiopsis.phyr -er`
 
 #### output
      8 100

@@ -26,5 +26,4 @@ Returns a list of alignment lengths.
 
 #### output 
 `# Alignment 1
-
 316`

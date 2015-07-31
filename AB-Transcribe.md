@@ -32,7 +32,7 @@ Convert DNA alignments to RNA.
                 
                 
                 
-     21 100
+              21 100
     Ael_PanxβA___CDS  ---------- ---------- ---------- ---------- ----------
     Ael_PanxβB___CDS  ---------- ---------- ---------- ---------- ----------
     Ael_PanxβC___CDS  ATGCCCAACA ACATATACCC AAACAGACTA TTCGTGAAGA CTAATGATAT
@@ -102,7 +102,7 @@ Convert DNA alignments to RNA.
 `$: sb Drosophila.nex -oi -p rev`
 
 #### output
-     8 100
+         8 100
     Mle-Panxα9  ---------a uguuaga--- ---------- ---------- ----------
     Mle-Panxα1  auguacugga uauuuga--- ---------- ---------- ----------
     Mle-Panxα3  aug---uugu ugcucgg--- ---------- ---------- ----------
@@ -129,7 +129,7 @@ Convert DNA alignments to RNA.
                 
                 
                 
-     21 100
+              21 100
     Ael_PanxβA___CDS  ---------- ---------- ---------- ---------- ----------
     Ael_PanxβB___CDS  ---------- ---------- ---------- ---------- ----------
     Ael_PanxβC___CDS  AUGCCCAACA ACAUAUACCC AAACAGACUA UUCGUGAAGA CUAAUGAUAU

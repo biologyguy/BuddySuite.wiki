@@ -4,7 +4,7 @@
 Convert DNA alignments to RNA.
 
 ### Examples
-#### input file: Mnemiopsis.phyr
+#### input file: Alignments.phyr
      8 100
     Mle-Panxα9  ---------a tgttaga--- ---------- ---------- ----------
     Mle-Panxα1  atgtactgga tatttga--- ---------- ---------- ----------

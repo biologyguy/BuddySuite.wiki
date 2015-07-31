@@ -79,7 +79,7 @@ Convert DNA alignments to RNA.
     
 
 #### usage example 1
-`$: sb Drosophila.nex -oi`
+`$: alb Alignments.phyr -d2r`
 
 #### output 
     #NEXUS

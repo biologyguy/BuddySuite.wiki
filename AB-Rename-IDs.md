@@ -1,7 +1,7 @@
-## --shuffle, -sh
+## --rename_ids, -ri
 
 ### Description
-Randomly change the relative order of sequences. 
+"Replace some pattern in ids with something else. Limit number of replacements with -p."
 
 ### Examples
 #### input file: Drosophila.nex

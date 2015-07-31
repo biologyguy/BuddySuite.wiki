@@ -28,3 +28,9 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 [pull_rows](https://github.com/biologyguy/BuddySuite/wiki/AB-Keep-Rows) | -pr | \<regex pattern(s)\> | Keep selected rows from alignments
 [trimal](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl) | -trm | \<Threshold (int or float) \| "all" \| "clean" \| "gappyout" \| "strict" \| "strictplus"\> | Trim away columns containing gaps (set a threshold, or use an automatic method)
 [concat_alignments](https://github.com/biologyguy/BuddySuite/wiki/AB-Concatenate-Alignments) | -cta | \<regex pattern\>) | Concatenates two or more alignments by splitting and matching the sequence identifiers.
+[rename_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-Rename-IDs) | -ri | \<regex pattern\> \<subst string\> | Replace some pattern in ids with something else.
+[alignment_lengths](https://github.com/biologyguy/BuddySuite/wiki/AB-Alignment-Lengths) | -al | None | Returns a list of alignment lengths.
+[order_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-Order-IDs) | -oi | None | Sort all sequences by id in alpha-numeric order. Use -p 'rev' for reverse order.
+[transcribe](https://github.com/biologyguy/BuddySuite/wiki/AB-Transcribe) | -d2r | None | Convert DNA alignments to RNA
+[back_transcribe](https://github.com/biologyguy/BuddySuite/wiki/AB-Back-transcribe) | -r2d | None | Convert RNA alignments to DNA
+[extract_range](https://github.com/biologyguy/BuddySuite/wiki/AB-Extract-range) | -er | \<start (int)\> \<end (int)\> | Pull out sub-sequences

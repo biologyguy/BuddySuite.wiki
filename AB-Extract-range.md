@@ -97,7 +97,7 @@
                 aacccccatc cagtgcccgg acgagaaaga tctgaaaccc ttcacaacgg
     
 #### usage example 1
-`$: alb Mnemiopsis.phyr -er`
+`$: alb Mnemiopsis.phyr -er 1 100`
 
 #### output
      8 100

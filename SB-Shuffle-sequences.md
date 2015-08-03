@@ -1,6 +1,6 @@
-## --lowercase, -lc
+## --shuffle_seqs, -ss
 ### Description
-Convert all sequences in a file to lowercase characters.
+Shuffles the letters in all the sequences.
 
 ### Example
 #### input file: sequences.fa

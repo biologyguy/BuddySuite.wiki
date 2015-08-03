@@ -1,4 +1,4 @@
-## --shuffle, -sh
+## --order_ids_randomly, -oir
 
 ### Description
 Randomly change the relative order of sequences. 

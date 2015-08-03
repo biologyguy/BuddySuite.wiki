@@ -1,7 +1,7 @@
-## --extract_range, -er
+## --split_to_files, -stf
 
 ### Description
-Write individual files for each alignment
+Write individual files for each alignment.
 
 ### Examples
 #### usage example 1

@@ -22,7 +22,7 @@ Randomly change the relative order of sequences.
     end;   
 
 #### usage example 1
-`$: sb Drosophila.nex -sh`
+`$: sb Drosophila.nex -oir`
 
 #### output 
     #NEXUS

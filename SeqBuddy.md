@@ -37,7 +37,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [map_features_prot2dna](https://github.com/biologyguy/BuddySuite/wiki/SB-Map-features-prot2nucl) | -fp2d | None | Take the features annotated onto protein sequences and map to cDNA sequences. Both a protein and cDNA file must be passed in
 [rename_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs) | -ri | \<regex pattern\> \<subst string\> | Replace some pattern in ids with something else.
 [combine_features](https://github.com/biologyguy/BuddySuite/wiki/SB-Combine-features) | -cf | None | Takes the features in two files and combines them for each sequence
-[shuffle](https://github.com/biologyguy/BuddySuite/wiki/SB-Shuffle-sequences) | -sh | None | Randomly reorder the position of records in the file
+[order_ids_randomly](https://github.com/biologyguy/BuddySuite/wiki/SB-Order-IDs-randomly) | -oir | None | Randomly reorder the position of records in the file
 [order_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Order-IDs) | -oi | None | Sort all sequences by id in alpha-numeric order. Use -p 'rev' for reverse order.
 [order_features_by_position](https://github.com/biologyguy/BuddySuite/wiki/SB-Order-features-by-position) | -ofp | None | Change the output order of sequence features, based on sequence position
 [order_features_alphabetically](https://github.com/biologyguy/BuddySuite/wiki/SB-Order-features-alphabetically) | -ofa | None | Change the output order of sequence features, based on sequence position

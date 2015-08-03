@@ -57,7 +57,7 @@ Insert a sequence at the desired location.
     KGHSRAEGVGTKGRHGLSFVDSTV*
 
 #### usage example 4
-`$: sb sequences.fa -is AAAAAAA end-25`
+`$: sb sequences.fa -is AAAAAAA -25`
 
 #### output
     >Mle-Panxα2 cDNA - ML25998a.

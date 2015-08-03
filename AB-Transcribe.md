@@ -24,14 +24,8 @@ Convert DNA alignments to RNA.
                 ggtgtgggcg gtgtttaaac ggatggcacc tttcaaggtg gtcactcttg
                 catttctgga agcttgaatg gctttttaaa gatcaagtca gttagcatcg
     
-                
-                
-                
-                
-                
-                
-                
-                
+
+
      21 100
     Ael_PanxβA___CDS  ---------- ---------- ---------- ---------- ----------
     Ael_PanxβB___CDS  ---------- ---------- ---------- ---------- ----------

@@ -1,7 +1,7 @@
 ## --extract_range, -er
 
 ### Description
-"Pull out sub-alignments in a given range."
+Write individual files for each alignment
 
 ### Examples
 #### usage example 1

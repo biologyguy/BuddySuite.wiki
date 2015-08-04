@@ -66,7 +66,8 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [shuffle_seqs](https://github.com/biologyguy/BuddySuite/wiki/SB-Shuffle-sequences) | -ss | None | Shuffles the letters in all the sequences.
 [insert_seq](https://github.com/biologyguy/BuddySuite/wiki/SB-Insert-sequence) | -is | \<sequence\> \<location (start, end, int index)\> | Insert a sequence at the desired location.
 [count_residues](https://github.com/biologyguy/BuddySuite/wiki/SB-Count-residues) | -cr | None | Generate a table of sequence compositions.
-[split_to_file](https://github.com/biologyguy/BuddySuite/wiki/SB-Split-to-file) | -cr | None | Generate a table of sequence compositions.
+[count_codons](https://github.com/biologyguy/BuddySuite/wiki/SB-Count-codons) | -cc | None | Return codon frequency statistics.
+[split_to_file](https://github.com/biologyguy/BuddySuite/wiki/SB-Split-to-file) | -stf | None | Generate a table of sequence compositions.
 [guess_alphabet](https://github.com/biologyguy/BuddySuite/wiki/SB-Guess-alphabet) | -ga | None | Return the alphabet type found in the input file
 [guess_format](https://github.com/biologyguy/BuddySuite/wiki/SB-Guess-format) | -gf | None | Guess the flatfile format of the input file
 

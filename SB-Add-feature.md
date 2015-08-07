@@ -16,7 +16,7 @@ The parameters are as follows:
 **Pattern** (regex string)
 
 
-The Name and Location parameters are required, but the rest are optional. However, the arguments must still be inputted in the right order.
+The Name and Location parameters are required, but the rest are optional. However, the arguments must still be inputted in the right order (this is a software limitation we cannot fix).
 
 The default output format is genbank, but this can be overridden with the -o flag.
 

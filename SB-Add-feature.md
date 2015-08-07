@@ -7,13 +7,13 @@ The parameters are as follows:
 
 **Name** (string)
 
-**Location** (string, "s1-e1,s2-e2...")
+**Location** (string, "s1-e1,s2-e2...") - Specifies where the feature is located. (Multiple locations makes a CompoundLocation) 
 
-**Strand** (string, +/-)
+**Strand** (string, +/-) - Specifies which strand the annotation applies to (none if omitted)
 
-**Qualifiers** (string, "foo=bar,hello=world...)
+**Qualifiers** (string, "foo=bar,hello=world...) - Adds qualifiers to the annotation (none if omitted)
 
-**Pattern** (regex string)
+**Pattern** (regex string) - Specifies which sequences to annotate (all if omitted)
 
 
 The Name and Location parameters are required, but the rest are optional. However, the arguments must still be inputted in the right order (this is a software limitation we cannot fix).

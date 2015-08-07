@@ -4,11 +4,17 @@
 Add a feature (annotation) to selected sequences.
 
 The parameters are as follows:
+
 **Name** (string)
+
 **Location** (string, "s1-e1,s2-e2...")
+
 **Strand** (string, +/-)
+
 **Qualifiers** (string, "foo=bar,hello=world...)
+
 **Pattern** (regex string)
+
 
 The Name and Location parameters are required, but the rest are optional. However, the arguments must still be inputted in the right order.
 

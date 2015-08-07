@@ -5,18 +5,18 @@ Add a feature (annotation) to selected sequences.
 
 The parameters are as follows:
 
-**Name** (string)
+**Type** (string): Specifies what kind of feature is being added.
 
-**Location** (string, "s1-e1,s2-e2...") - Specifies where the feature is located. (Multiple locations makes a CompoundLocation) 
+**Location** (string, "s1-e1,s2-e2..."): Specifies where the feature is located. (Multiple locations makes a CompoundLocation) 
 
-**Strand** (string, +/-) - Specifies which strand the annotation applies to (none if omitted)
+**Strand** (string, +/-): Specifies which strand the annotation applies to (none if omitted)
 
-**Qualifiers** (string, "foo=bar,hello=world...) - Adds qualifiers to the annotation (none if omitted)
+**Qualifiers** (string, "foo=bar,hello=world...): Adds qualifiers to the annotation (none if omitted)
 
-**Pattern** (regex string) - Specifies which sequences to annotate (all if omitted)
+**Pattern** (regex string): Specifies which sequences to annotate (all if omitted)
 
 
-The Name and Location parameters are required, but the rest are optional. However, the arguments must still be inputted in the right order (this is a software limitation we cannot fix).
+The Type and Location parameters are required, but the rest are optional. However, the arguments must still be inputted in the right order (this is a software limitation we cannot fix).
 
 The default output format is genbank, but this can be overridden with the -o flag.
 

@@ -78,7 +78,7 @@ The default output format is genbank, but this can be overridden with the -o fla
          TMD2            391..453
          TMD3            643..705
          TMD4            913..1005
-         test            complement(order(21..30,2..10))
+         test            complement(order(2..10,21..30))
                          /foo="bar"
                          /hello="world"
     ORIGIN

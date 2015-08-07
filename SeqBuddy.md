@@ -68,7 +68,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [count_residues](https://github.com/biologyguy/BuddySuite/wiki/SB-Count-residues) | -cr | None | Generate a table of sequence compositions.
 [count_codons](https://github.com/biologyguy/BuddySuite/wiki/SB-Count-codons) | -cc | None | Return codon frequency statistics.
 [list_features](https://github.com/biologyguy/BuddySuite/wiki/SB-List-feature) | -lf | None | Return a dictionary mapping sequence IDs to features.
-[add_feature](https://github.com/biologyguy/BuddySuite/wiki/SB-Add-feature) | -af | <name>, \<location (start1-end1,start2-end2...)\>, \<strand (+|-)\>, \<qualifiers (foo=bar,hello=world...)\>, \<regex_pattern\> | Add a feature (annotation) to selected sequences.
+[add_feature](https://github.com/biologyguy/BuddySuite/wiki/SB-Add-feature) | -af | <name>, \<location (start1-end1,start2-end2...)\> \<strand (+|-)\> \<qualifiers (foo=bar,hello=world...)\> \<regex_pattern\> | Add a feature (annotation) to selected sequences.
 [split_to_file](https://github.com/biologyguy/BuddySuite/wiki/SB-Split-to-file) | -stf | None | Generate a table of sequence compositions.
 [guess_alphabet](https://github.com/biologyguy/BuddySuite/wiki/SB-Guess-alphabet) | -ga | None | Return the alphabet type found in the input file
 [guess_format](https://github.com/biologyguy/BuddySuite/wiki/SB-Guess-format) | -gf | None | Guess the flatfile format of the input file

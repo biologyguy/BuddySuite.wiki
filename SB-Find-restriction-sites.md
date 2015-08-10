@@ -43,7 +43,7 @@ Order to be returned in
     TAG
 
 ##### usage example 1
-`$: sb Mnemiopsis_cds.fa -frs 1 1 commercial alpha`
+`$: sb Mnemiopsis_cds.fa -frs commercial 1 1 alpha`
 
 ##### output 
     Mle-Panxα9
@@ -139,7 +139,7 @@ Order to be returned in
 
 #### Example 2 - All enzymes
 ##### usage example 2
-    `$: sb Mnemiopsis_cds.fa -frs 1 1 all alpha`
+    `$: sb Mnemiopsis_cds.fa -frs all 1 1 alpha`
 ##### output
     Mle-Panxα9
     Acc65I:	390

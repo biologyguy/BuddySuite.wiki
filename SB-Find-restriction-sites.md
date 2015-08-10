@@ -8,7 +8,13 @@ Returns a dictionary of all of the restriction sites and their indices for each 
 Enzymes to be used
 
 #### Second
-Number of cuts to make
+Minimum number of cuts to be made
+
+#### Third
+Maximum number of cuts to be made
+
+#### Fourth
+Order to be returned in
 
 ### Examples
 #### Example 1 - Commercial enzymes

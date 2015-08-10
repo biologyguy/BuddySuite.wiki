@@ -1,4 +1,4 @@
-# --map_features_dna2prot, -fd2p
+# --add_feature, -af
 
 ### Description
 Add a feature (annotation) to selected sequences.

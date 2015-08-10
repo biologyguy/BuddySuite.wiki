@@ -8,10 +8,10 @@ Returns a dictionary of all of the restriction sites and their indices for each 
 Enzymes to be used
 
 #### Second
-Minimum number of cuts to be made
+Minimum number if cuts threshold (or if maximum is omitted, only enzymes with this number of cuts will be returned.)
 
 #### Third
-Maximum number of cuts to be made
+Maximum number of cuts threshold
 
 #### Fourth
 Order to be returned in

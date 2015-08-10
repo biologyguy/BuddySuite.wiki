@@ -268,5 +268,5 @@ Number of cuts to make
 ##### usage example 3
     `$: sb Mnemiopsis_cds.fa -frs HindIII EcoRI alpha`
 ##### output
-Mle-Panxα9
+    Mle-Panxα9
     HindIII:	1194

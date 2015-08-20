@@ -45,3 +45,27 @@ Calculation method:
     tree_2	tree_3	21.0
     tree_2	tree_4	31.0
     tree_3	tree_4	14.0
+
+#### usage example 2
+`$: sb fir.nex -cd 'uwrf'`
+
+#### output
+    Tree 1	Tree 2	Value
+    tree_1	tree_2	9
+    tree_1	tree_3	1
+    tree_1	tree_4	3
+    tree_2	tree_3	10
+    tree_2	tree_4	12
+    tree_3	tree_4	4
+
+#### usage example 3
+`$: sb fir.nex -cd 'ed'`
+
+#### output
+    Tree 1	Tree 2	Value
+    tree_1	tree_2	6.48074069840786
+    tree_1	tree_3	2.6457513110645907
+    tree_1	tree_4	7.0
+    tree_2	tree_3	6.244997998398398
+    tree_2	tree_4	9.1104335791443
+    tree_3	tree_4	7.483314773547883

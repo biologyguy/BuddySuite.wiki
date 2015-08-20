@@ -21,4 +21,4 @@ ___
 [print_trees](https://github.com/biologyguy/BuddySuite/wiki/PB-Print-trees) | -ptr | None | Prints an ASCII representation of each tree.
 [list_ids](https://github.com/biologyguy/BuddySuite/wiki/PB-List-IDs) | -li | \<columns (int)\> optional | Output all the taxa/leaf identifiers in a file. Supply an integer value to organize IDs into that many columns.
 [display_trees](https://github.com/biologyguy/BuddySuite/wiki/PB-Display-trees) | -dt | None | Opens the trees in a GUI window.
-[calculate_distance](https://github.com/biologyguy/BuddySuite/wiki/PB-Calculate-distance) | -cd | \<regex pattern\> | Remove taxa with matching IDs.
+[calculate_distance](https://github.com/biologyguy/BuddySuite/wiki/PB-Calculate-distance) | -cd | \<comparison method\> | Calculates tree distance using weighted/unweighted Robinson-Foulds, or euclidean distance.

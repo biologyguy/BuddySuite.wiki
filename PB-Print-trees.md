@@ -27,12 +27,6 @@ Output an ascii representation of each tree
 `$: sb fir.nex -ptr`
 
 #### output 
-    
-
-#### usage example 2
-`$: sb Drosophila.nex -li -p 3`
-
-#### output 
     #### fir1 ####
                                                         /----------------- firSA25b
     /---------------------------------------------------+                          

@@ -4,7 +4,6 @@
 Output all taxa/leaf identifiers
 
 ### Modifiers
-#### --params/-p
 An integer can be passed in to specify how many columns the ids should be arranged in. 
 
 ### Examples

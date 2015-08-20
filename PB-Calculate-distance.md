@@ -11,7 +11,7 @@ Calculation method:
 
 ### Examples
 #### input file: fir.nex
-#NEXUS
+    #NEXUS
     
     BEGIN TAXA;
         DIMENSIONS NTAX=8;

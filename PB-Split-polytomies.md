@@ -1,4 +1,4 @@
-## --prune_taxa, -pt
+## --split_polys, -sp
 
 ### Description
 Randomly resolve polytomies in the trees.

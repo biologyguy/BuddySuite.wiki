@@ -5,7 +5,7 @@ Randomly resolve polytomies in the trees.
 
 ### Examples
 #### input file: polytomy.newick
-    `(A,(B,C,D));`
+    `(A:1.0,(B:1.0,C:1.0,D:1.0):1.0):1.0;`
 
 #### input tree
     #### tree_1 ####

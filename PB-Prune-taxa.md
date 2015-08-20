@@ -1,7 +1,10 @@
-## --print_trees, -ptr
+## --prune_taxa, -pt
 
 ### Description
-Output an ascii representation of each tree
+Remove taxa with IDs matching specified regex pattern(s).
+
+### Arguments
+One or more regex patterns.
 
 ### Examples
 #### input file: fir.nex

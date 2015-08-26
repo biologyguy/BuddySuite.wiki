@@ -7,7 +7,7 @@ Generate a phylogenetic tree using the provided alignments and tool. Use the '-p
 Binaries not included. Tools must be in $PATH so that 'which [toolname]' returns something.
 * [RAxML](http://sco.h-its.org/exelixis/web/software/raxml/index.html)
 * [PHYML](http://www.atgc-montpellier.fr/phyml/versions.php)
-* [FastTree](http://www.microbesonline.org/fasttree/#Install) - NOTE: Doesn't seem to work with protein sequences at the moment.
+* [FastTree](http://www.microbesonline.org/fasttree/#Install) - NOTE: Doesn't seem to be working with protein sequences at the moment.
 
 ### Examples
 #### input file: Mnemiopsis.nex

@@ -5,12 +5,12 @@ Builds an alignment. Use the '-p' flag to include additional parameters to pass 
 
 ### Supported Tools 
 ##### Binaries not included. Tools must be in $PATH so that 'which [toolname]' returns something.
-* MAFFT - (http://mafft.cbrc.jp/alignment/software/)
-* PRANK - (http://wasabiapp.org/software/prank/prank_installation/)
-* PAGAN - (http://wasabiapp.org/software/pagan/pagan_installation/)
-* MUSCLE - (http://www.drive5.com/muscle/downloads.htm)
-* ClustalW2 - (http://www.clustal.org/clustal2/#Download)
-* ClustalOmega - (http://www.clustal.org/omega/#Download) 
+* MAFFT - http://mafft.cbrc.jp/alignment/software/
+* PRANK - http://wasabiapp.org/software/prank/prank_installation/
+* PAGAN - http://wasabiapp.org/software/pagan/pagan_installation/
+* MUSCLE - http://www.drive5.com/muscle/downloads.htm
+* ClustalW2 - http://www.clustal.org/clustal2/#Download
+* ClustalOmega - http://www.clustal.org/omega/#Download
 
 ### Examples
 #### input file: Mnemiopsis.fa

@@ -22,4 +22,4 @@ ___
 [list_ids](https://github.com/biologyguy/BuddySuite/wiki/PB-List-IDs) | -li | \<columns (int)\> optional | Output all the taxa/leaf identifiers in a file. Supply an integer value to organize IDs into that many columns.
 [display_trees](https://github.com/biologyguy/BuddySuite/wiki/PB-Display-trees) | -dt | None | Opens the trees in a GUI window.
 [calculate_distance](https://github.com/biologyguy/BuddySuite/wiki/PB-Calculate-distance) | -cd | \<comparison method\> | Calculates tree distance using weighted/unweighted Robinson-Foulds, or euclidean distance.
-[generate_tree](https://github.com/biologyguy/BuddySuite/wiki/GT-Generate-alignment) | -gt | \<tree_tool\> -p\<params\> | Generate a phylogenetic tree using the provided sequences.
+[generate_tree](https://github.com/biologyguy/BuddySuite/wiki/PB-Generate-tree) | -gt | \<tree_tool\> -p\<params\> | Generate a phylogenetic tree using the provided sequences.

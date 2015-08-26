@@ -36,5 +36,4 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 [back_transcribe](https://github.com/biologyguy/BuddySuite/wiki/AB-Back-transcribe) | -r2d | None | Convert RNA alignments to DNA
 [extract_range](https://github.com/biologyguy/BuddySuite/wiki/AB-Extract-range) | -er | \<start (int)\> \<end (int)\> | Pull out sub-sequences
 [split_to_files](https://github.com/biologyguy/BuddySuite/wiki/AB-Split-to-files) | -stf | \<out_dir\> \<out file\> | Put each alignment into its own file.
-[generate_alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Generate-alignment) | -ga | \<align_tool\>  
--p \<params\> | Generate an alignment using the provided sequences.
+[generate_alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Generate-alignment) | -ga | \<align_tool\> -p\<params\> | Generate an alignment using the provided sequences.

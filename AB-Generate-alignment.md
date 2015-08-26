@@ -1,7 +1,7 @@
 ## --generate_alignment, -ga
 
 ### Description
-Builds an alignment. Use the '-p' flag to include additional parameters to pass to the program.
+Generate a multiple sequence alignment using the provided sequences and tool. Use the '-p' flag to include additional parameters to pass to the program. Use the '-k' flag followed by a directory name to save any additional files created by the alignment tool.
 
 ### Supported Tools 
 Binaries not included. Tools must be in $PATH so that 'which [toolname]' returns something.
@@ -100,3 +100,44 @@ Binaries not included. Tools must be in $PATH so that 'which [toolname]' returns
     Mle-Panxα3                          cctgggattatccctgaaaacgtg------
     Mle-Panxα2                          ------------------------------
                                                                       
+
+#### usage example 2
+`$: alb Mnemiopsis.fa -ga mafft`
+
+#### output 
+    > Mle-Panxα6 cDNA - ML25993a.
+    ---atgttattggagatattagc---gaacttcaaaggagcgacacctttcaaagaaata
+    gttctagatgacaagtgggaccagattaaccgatgttacatgttcctgctgtgtgtgatt
+    ttcggaactgtcgtgacattcagacagtataccgg--tggtatcattgcttgtgacggtc
+    tgacaaagt----------------------tctcagctgcctttgcggaggactattgc
+    tggacgcagggtctttataccataaaggaggcgtatgacatagtggataattccttacct
+    tacccaggactgctaccggaagatgcgcct---
+    > Mle-Panxα9 cDNA - ML47742a.
+    ------atgttagacatactttc---aaagtttaaaggagttactccttttaaaggtata
+    acgatagatgacgggtgggatcaactcaatcggagttttatgttcgtcctgctcgttgtc
+    atgggaacgactgtcactgtccggcaatacaccgg--cagtgtcatcagttgtgacggct
+    tcaaaaagt----------------------ttggatccacttttgcggaggattactgt
+    tggacccagggactgtacacagttttagaaggatatgaccaacccagccaaaatatccct
+    tacccaggcctccttccagacgaggcaccaccc
+    > Mle-Panxα11 cDNA - ML25999a.
+    atgctgatctcgagcttagttc------agttcagcaggttatctccttttaaggagata
+    actatagatgacgggtgggaccaacttaacaggagtttcatgttcgttctgatggttatc
+    tgtggaactatcgtcactgtccgacaacatacagg--taacatcatctcgtgtaacggtt
+    tcacaaaat----------------------acgacggatccttctccgaggactactgc
+    tggacgcagggactctacacgatcagggaggcgtaccacgtgagcgacgtcaacgtccct
+    tatcccggagttatcccggaggagatccca---
+    > Mle-Panxα3 cDNA - ML036514a.
+    atgttgttgctcggctcactcgg---aacgatcaagaacttgagcatcttcaaagacctg
+    tccttggacgactggctggatcagatgaacaggaccttcatgtttctactgctctgtttc
+    atgggaacaattgtcgccgttagtcagtacactgg--taaaaacatatcttgcgatggct
+    ttacgaagt----------------------tcggagaagatttctcgcaagactactgc
+    tggacccagggcttgtacacgattaaagaagcgtacgacttgcccgagtcccagatcccg
+    tatcctgggattatccctgaaaacgtg------
+    > Mle-Panxα2 cDNA - ML25998a.
+    ---atggtattggatctcatttctggaagcttgaatggctttttaaagatcaagtcagtt
+    agcatcgacgatcagtgggaccagattaacagaacctatttggtcatgttttgtatttta
+    tctggtacaatcatgacctttaaacagaatttaggatcaataatacactgtatatcggat
+    gcaagaggcgacgacagttcgtttgcggatgctcatgcgacatttgtgcaagactattgt
+    gctgctcaagggctgtacactttaaaagaagtgtatgacaag---------------tct
+    tggccagatgaaattcct---------------
+    

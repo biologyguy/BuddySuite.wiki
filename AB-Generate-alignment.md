@@ -1,7 +1,15 @@
 ## --generate_alignment, -ga
 
 ### Description
-Returns a list of alignment lengths.
+Builds an alignment. Use the '-p' flag to include additional parameters to pass to the program.
+
+### Supported Tools (Binaries not included, tools must be in path so that 'which [toolname]' returns something)
+* MAFFT (http://mafft.cbrc.jp/alignment/software/)
+* PRANK (http://wasabiapp.org/software/prank/prank_installation/)
+* PAGAN (http://wasabiapp.org/software/pagan/pagan_installation/)
+* MUSCLE (http://www.drive5.com/muscle/downloads.htm)
+* ClustalW2 (http://www.clustal.org/clustal2/#Download)
+* ClustalOmega (http://www.clustal.org/omega/#Download) 
 
 ### Examples
 #### input file: Mnemiopsis.fa

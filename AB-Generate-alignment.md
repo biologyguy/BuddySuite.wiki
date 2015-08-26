@@ -46,6 +46,46 @@ Binaries not included. Tools must be in $PATH so that 'which [toolname]' returns
     gctcaagggctgtacactttaaaagaagtgtatgacaagtcttggccagatgaaattcct
 
 #### usage example 1
+`$: alb Mnemiopsis.fa -ga mafft`
+
+#### output 
+    > Mle-Panxα6 cDNA - ML25993a.
+    ---atgttattggagatattagc---gaacttcaaaggagcgacacctttcaaagaaata
+    gttctagatgacaagtgggaccagattaaccgatgttacatgttcctgctgtgtgtgatt
+    ttcggaactgtcgtgacattcagacagtataccgg--tggtatcattgcttgtgacggtc
+    tgacaaagt----------------------tctcagctgcctttgcggaggactattgc
+    tggacgcagggtctttataccataaaggaggcgtatgacatagtggataattccttacct
+    tacccaggactgctaccggaagatgcgcct---
+    > Mle-Panxα9 cDNA - ML47742a.
+    ------atgttagacatactttc---aaagtttaaaggagttactccttttaaaggtata
+    acgatagatgacgggtgggatcaactcaatcggagttttatgttcgtcctgctcgttgtc
+    atgggaacgactgtcactgtccggcaatacaccgg--cagtgtcatcagttgtgacggct
+    tcaaaaagt----------------------ttggatccacttttgcggaggattactgt
+    tggacccagggactgtacacagttttagaaggatatgaccaacccagccaaaatatccct
+    tacccaggcctccttccagacgaggcaccaccc
+    > Mle-Panxα11 cDNA - ML25999a.
+    atgctgatctcgagcttagttc------agttcagcaggttatctccttttaaggagata
+    actatagatgacgggtgggaccaacttaacaggagtttcatgttcgttctgatggttatc
+    tgtggaactatcgtcactgtccgacaacatacagg--taacatcatctcgtgtaacggtt
+    tcacaaaat----------------------acgacggatccttctccgaggactactgc
+    tggacgcagggactctacacgatcagggaggcgtaccacgtgagcgacgtcaacgtccct
+    tatcccggagttatcccggaggagatccca---
+    > Mle-Panxα3 cDNA - ML036514a.
+    atgttgttgctcggctcactcgg---aacgatcaagaacttgagcatcttcaaagacctg
+    tccttggacgactggctggatcagatgaacaggaccttcatgtttctactgctctgtttc
+    atgggaacaattgtcgccgttagtcagtacactgg--taaaaacatatcttgcgatggct
+    ttacgaagt----------------------tcggagaagatttctcgcaagactactgc
+    tggacccagggcttgtacacgattaaagaagcgtacgacttgcccgagtcccagatcccg
+    tatcctgggattatccctgaaaacgtg------
+    > Mle-Panxα2 cDNA - ML25998a.
+    ---atggtattggatctcatttctggaagcttgaatggctttttaaagatcaagtcagtt
+    agcatcgacgatcagtgggaccagattaacagaacctatttggtcatgttttgtatttta
+    tctggtacaatcatgacctttaaacagaatttaggatcaataatacactgtatatcggat
+    gcaagaggcgacgacagttcgtttgcggatgctcatgcgacatttgtgcaagactattgt
+    gctgctcaagggctgtacactttaaaagaagtgtatgacaag---------------tct
+    tggccagatgaaattcct---------------
+    
+#### usage example 2
 `$: alb Mnemiopsis.fa -ga clustalomega -p '--outfmt=clustal --iter=2'`
 
 #### output 
@@ -100,44 +140,3 @@ Binaries not included. Tools must be in $PATH so that 'which [toolname]' returns
     Mle-Panxα3                          cctgggattatccctgaaaacgtg------
     Mle-Panxα2                          ------------------------------
                                                                       
-
-#### usage example 2
-`$: alb Mnemiopsis.fa -ga mafft`
-
-#### output 
-    > Mle-Panxα6 cDNA - ML25993a.
-    ---atgttattggagatattagc---gaacttcaaaggagcgacacctttcaaagaaata
-    gttctagatgacaagtgggaccagattaaccgatgttacatgttcctgctgtgtgtgatt
-    ttcggaactgtcgtgacattcagacagtataccgg--tggtatcattgcttgtgacggtc
-    tgacaaagt----------------------tctcagctgcctttgcggaggactattgc
-    tggacgcagggtctttataccataaaggaggcgtatgacatagtggataattccttacct
-    tacccaggactgctaccggaagatgcgcct---
-    > Mle-Panxα9 cDNA - ML47742a.
-    ------atgttagacatactttc---aaagtttaaaggagttactccttttaaaggtata
-    acgatagatgacgggtgggatcaactcaatcggagttttatgttcgtcctgctcgttgtc
-    atgggaacgactgtcactgtccggcaatacaccgg--cagtgtcatcagttgtgacggct
-    tcaaaaagt----------------------ttggatccacttttgcggaggattactgt
-    tggacccagggactgtacacagttttagaaggatatgaccaacccagccaaaatatccct
-    tacccaggcctccttccagacgaggcaccaccc
-    > Mle-Panxα11 cDNA - ML25999a.
-    atgctgatctcgagcttagttc------agttcagcaggttatctccttttaaggagata
-    actatagatgacgggtgggaccaacttaacaggagtttcatgttcgttctgatggttatc
-    tgtggaactatcgtcactgtccgacaacatacagg--taacatcatctcgtgtaacggtt
-    tcacaaaat----------------------acgacggatccttctccgaggactactgc
-    tggacgcagggactctacacgatcagggaggcgtaccacgtgagcgacgtcaacgtccct
-    tatcccggagttatcccggaggagatccca---
-    > Mle-Panxα3 cDNA - ML036514a.
-    atgttgttgctcggctcactcgg---aacgatcaagaacttgagcatcttcaaagacctg
-    tccttggacgactggctggatcagatgaacaggaccttcatgtttctactgctctgtttc
-    atgggaacaattgtcgccgttagtcagtacactgg--taaaaacatatcttgcgatggct
-    ttacgaagt----------------------tcggagaagatttctcgcaagactactgc
-    tggacccagggcttgtacacgattaaagaagcgtacgacttgcccgagtcccagatcccg
-    tatcctgggattatccctgaaaacgtg------
-    > Mle-Panxα2 cDNA - ML25998a.
-    ---atggtattggatctcatttctggaagcttgaatggctttttaaagatcaagtcagtt
-    agcatcgacgatcagtgggaccagattaacagaacctatttggtcatgttttgtatttta
-    tctggtacaatcatgacctttaaacagaatttaggatcaataatacactgtatatcggat
-    gcaagaggcgacgacagttcgtttgcggatgctcatgcgacatttgtgcaagactattgt
-    gctgctcaagggctgtacactttaaaagaagtgtatgacaag---------------tct
-    tggccagatgaaattcct---------------
-    

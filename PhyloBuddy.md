@@ -12,6 +12,8 @@ ___
 -q --quiet | Suppress stderr messages.
 -f --format | Force read a [specific BioPython format](http://biopython.org/wiki/AlignIO#File_Formats). This may allow you to use some of the tools on some formats not auto-read by AlignBuddy, but no promises.
 -t --test | Run the function and return any stderr/stdout other than the alignment
+-p --params | Specify additional parameters (for generate_tree) as a string containing flags
+-k --keep_temp | Specify a directory to store files produced by a tree-building tool (for generate_tree)
 
 ### Functions
 *Function* | *Flag* | *Parameters* | *Brief Description*

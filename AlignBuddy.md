@@ -13,6 +13,7 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 -f --format | Force read a [specific BioPython format](http://biopython.org/wiki/AlignIO#File_Formats). This may allow you to use some of the tools on some formats not auto-read by AlignBuddy, but no promises.
 -t --test | Run the function and return any stderr/stdout other than the alignment
 -p --params | Specify additional parameters (for generate_alignment) as a string containing flags
+-k --keep_temp | Specify a directory to store files produced by an alignment tool (for generate_alignment)
 
 ### Functions
 *Function* | *Flag* | *Parameters* | *Brief Description*

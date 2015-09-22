@@ -1,3 +1,5 @@
+_BuddySuite Module Section_
+
 Each import section is sub-divided into three components:
 - Standard library
 - Third party

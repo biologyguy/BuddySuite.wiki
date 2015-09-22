@@ -1,3 +1,5 @@
+_BuddySuite Module Section_
+
 The change log is cleared on each new version, and populated as new features are added or bugs are fixed. Anything added to this section will be included in the release notes when the new version is officially released.
 
 Example:

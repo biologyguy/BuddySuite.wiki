@@ -11,20 +11,22 @@ While we would prefer it if developers cover all five of these requirements for 
 ## Structure of BuddySuite modules
 With the exception of DatabaseBuddy, all BuddySuite modules are sub-divided into the following sections
 
-- Header information
-- Imports
+- [Header information](https://github.com/biologyguy/BuddySuite/wiki/Header-info)
+- [Imports](https://github.com/biologyguy/BuddySuite/wiki/Imports)
     - Standard library packages
     - Third party packages
     - BuddySuite specific packages
-- Wish list
-- Change log
-- Globals
-- Core buddy class
-- Helper functions
-- Main API functions
-- Command line UI
+- [Wish list](https://github.com/biologyguy/BuddySuite/wiki/Wish-list)
+- [Change log](https://github.com/biologyguy/BuddySuite/wiki/Change-log)
+- [Globals](https://github.com/biologyguy/BuddySuite/wiki/Globals)
+- [Core buddy class](https://github.com/biologyguy/BuddySuite/wiki/Buddy-classes)
+- [Helper functions](https://github.com/biologyguy/BuddySuite/wiki/Helper-functions)
+- [Main API functions](https://github.com/biologyguy/BuddySuite/wiki/API-functions)
+- [Command line UI](https://github.com/biologyguy/BuddySuite/wiki/Command-line-UI)
     - Internal functions
     - Command line logic
+
+
 
 #### List of SeqBuddy dependencies
 

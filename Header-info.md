@@ -1,3 +1,5 @@
+_BuddySuite Module Section_
+
 The following are present at the top of each BuddySuite module.
 
 - Hashbang line, pointing to Python3

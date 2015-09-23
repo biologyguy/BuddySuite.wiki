@@ -20,19 +20,29 @@ write(_file_path) | Write all records to file using out_format
 
 ##### examples:
 ```python
+# File path
 sb_obj = SeqBuddy('/path/to/seq_file.gb')
 ```
 
 ```python
+# File handle
 with open('seq_file.fa', 'r') as ifile:
     sb_obj = SeqBuddy(ifile)
 ```
 
 ```python
-sb_obj = SeqBuddy("ATGTCGCTGATGCTAGCTAGATAGCT", 'raw')
+# Plain text 
+sb_obj1 = SeqBuddy("ATGTCGCTGATGCTAGCTAGATAGCT", 'raw')
+sb_obj2 = SeqBuddy('''\
+>cds1
+ATGCGCTTAGTCGTAGCTGATCGT
+>cds2
+ATGCCGCTCGCTCGCTAGCTGCTG
+''')
 ```
 
 ```python
+# List of biopython SeqIO records
 with open('seq_file.fa', 'r') as ifile:
     seq_recs = list(Bio.SeqIO.parse(ifile, "fasta"))
     sb_obj = SeqBuddy(seq_recs)

@@ -9,7 +9,7 @@ The core Buddy classes (SeqBuddy(), AlignBuddy(), PhyloBuddy(), and DatabaseBudd
 ----------- | -------------
 alpha | An IUPAC object from Bio.Alphabet (one of: IUPAC.protein, IUPAC.ambiguous_dna, or IUPAC.ambiguous_rna). Plain text representatives of each (e.g., 'dna', 'prot', 'protein', 'r') will be understood by the SeqBuddy \__init\__() method, or the alphabet will be guessed if not explicitly set.
 in_format | The [flat file format](http://biopython.org/wiki/SeqIO#File_Formats) sequences are read from. If explicitly set, SeqBuddy will only attempt to read the file in the given format (returning no sequences if the wrong format is specified), otherwise it will guess the format.
-out_format | Controls the format used when SeqBuddy objects are written. By default, this will be the same as in_format.
+out_format | Controls the format used when SeqBuddy objects are written. By default this will be the same as in_format.
 records | The list of Bio.SeqRecord objects derived from your input data.
  
 *Method* | *Description*
@@ -81,20 +81,20 @@ write(_file_path) | Write all trees to file using out_format
 #### DbBuddy
     dbb_obj = DbBuddy(_input, _database=None, _out_format="summary")
 
-Note: The core of DbBuddy is still under very active development, so expect weirdness or total inoperability.
-
 *Attribute* | *Description*
 ----------- | -------------
 search_terms | List of search terms used to query public databases
-records | Dictionary of Record objects (not BioPython records!), using accession numbers as keys.
-recycle_bin | Also a dictionary of records, but which have been filtered out of the main records dict (i.e., will not be output by print())
+records | Dictionary of Record objects (careful, there are not BioPython records!), using accession numbers as keys.
+trash_bin | Also a dictionary of records, but which have been filtered out of the main records dict (i.e., will not be output by print())
 out_format | Controls the format used when DbBuddy objects are written. Valid formats include "summary", "full_summary", "ids", "accessions", and any of the supported [BioPython SeqIO](http://biopython.org/wiki/SeqIO#File_Formats) formats.
-failures | A list of Failure objects. The Failure class is used to track issues encountered while communicating with the public databases.
-databases | A list of databases that DbBuddy will query. Valid options include "all", "uniprot", "ensemble", "gb", and "refseq".
- 
+failures | A dictionary of Failure objects, with the key being the hash of the failure. The Failure class is used to track issues encountered while communicating with the public databases.
+databases | A list of databases that DbBuddy will query. Valid options include "all", "uniprot", "ensemble", "ncbi".
+server_clients | List of server client objects 
+
 *Method* | *Description*
 -------- | -------------
+filter_records(regex, mode) | Move data between 'records' and 'trash_bin' based on 'regex'. Valid 'mode's are 'keep' and 'remove' to move records to the trash_bin, and 'restore' to bring records back from the trash_bin.
 record_breakdown() | Return a dictionary with counts for 'full', 'partial', and 'accession' only records.
-filter_records(regex) | Send any records not matched by 'regex' to 'recycle_bin'
-restore_records(regex) | Send any records matching 'regex' from 'recycle_bin' back to 'records'
-print(_num=0, quiet=False, columns=None, destination=None) | Write records to stdout or a path (set with \_destination). The number of records and the columns displayed can be set with their respective arguments.
+server(\_server) | Instantiate a server client object and append to the 'server_clients' list. Valid '\_server' values are 'ensembl', ncbi', and 'uniprot'
+trash_breakdown() | Same as 'record_breakdown()', except that the data comes from the trash_bin
+print(_num=0, quiet=False, columns=None, destination=None, group='records') | Write 'group' ('records' or 'trash_bin') to stdout or a path (set with \_destination). The number of records and the columns displayed can be set with their respective arguments.

@@ -6,7 +6,9 @@ The Buddy tools are structured so they can be used as importable modules as well
 4. Unit tests, written for py.test, that cover both the main API function and the command line logic.
 5. A wiki page describing the command line component and including at least one use case
 
-While we would prefer it if developers cover all five of these requirements for any new feature they create, we're definitely not going to turn people away! Don't be shy about asking for help if you need it. Each topic is fleshed out further below.
+While we would prefer it if developers cover all five of these requirements for any new feature they create, we're definitely not going to turn people away! Don't be shy about asking for help if you need it. 
+
+**Please follow the [PEP8 style guide](https://www.python.org/dev/peps/pep-0008/) as closely as possible.**
 
 ## Structure of BuddySuite modules
 With the exception of DatabaseBuddy, all BuddySuite modules are sub-divided into the following sections

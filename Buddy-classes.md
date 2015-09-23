@@ -83,13 +83,13 @@ write(_file_path) | Write all trees to file using out_format
 
 *Attribute* | *Description*
 ----------- | -------------
-search_terms | List of search terms used to query public databases
-records | Dictionary of Record objects (careful, there are not BioPython records!), using accession numbers as keys.
-trash_bin | Also a dictionary of records, but which have been filtered out of the main records dict (i.e., will not be output by print())
-out_format | Controls the format used when DbBuddy objects are written. Valid formats include "summary", "full_summary", "ids", "accessions", and any of the supported [BioPython SeqIO](http://biopython.org/wiki/SeqIO#File_Formats) formats.
-failures | A dictionary of Failure objects, with the key being the hash of the failure. The Failure class is used to track issues encountered while communicating with the public databases.
 databases | A list of databases that DbBuddy will query. Valid options include "all", "uniprot", "ensemble", "ncbi".
+failures | A dictionary of Failure objects, with the key being the hash of the failure. The Failure class is used to track issues encountered while communicating with the public databases.
+out_format | Controls the format used when DbBuddy objects are written. Valid formats include "summary", "full_summary", "ids", "accessions", and any of the supported [BioPython SeqIO](http://biopython.org/wiki/SeqIO#File_Formats) formats.
+records | Dictionary of Record objects (careful, there are not BioPython records!), using accession numbers as keys.
+search_terms | List of search terms used to query public databases
 server_clients | List of server client objects 
+trash_bin | Also a dictionary of records, but which have been filtered out of the main records dict (i.e., will not be output by print())
 
 *Method* | *Description*
 -------- | -------------

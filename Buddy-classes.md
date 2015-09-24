@@ -1,4 +1,4 @@
-_BuddySuite Module Section_
+[_BuddySuite Module Section_](https://github.com/biologyguy/BuddySuite/wiki/Developers#structure-of-buddysuite-modules)
 
 The core Buddy classes (SeqBuddy(), AlignBuddy(), PhyloBuddy(), and DatabaseBuddy()) handle all preprocessing of input data, including format detection, parsing, and organizing into useful data structures; they also contain a number of methods (see below) for transforming and outputting the data. Objects instantiated from these classes are the standardized input/output for all functions in the Suite, which allows 'daisy-chaining' (i.e., data can be passed easily from function to function). File handles, file paths, stdin, lists of the base data type (e.g., SeqRecords, alignments, or trees), or even plain text can all be used as input for the Buddy classes. Examples are only provided for SeqBuddy below, but the same syntax can be used for all Buddy classes.
 

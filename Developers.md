@@ -10,6 +10,41 @@ While we would prefer it if developers cover all five of these requirements for 
 
 **Please follow the [PEP8 style guide](https://www.python.org/dev/peps/pep-0008/) as closely as possible.**
 
+##Dependencies
+If you are cloning the repository directly, you will not be getting all of the necessary dependencies to run the BuddySuite. Without exception, you must have access to [BioPython](http://biopython.org/wiki/Main_Page) in your python PATH. While the most current stable release of BioPython (16.5) will suffice for running BuddySuite tools, it has some issues when dealing with SeqRecord features that will cause unit tests to break. We highly recommend grabbing the [development version of BioPython from GitHub](https://github.com/biopython/biopython). All other dependencies are module specific (listed below), so you can pick and choose depending on which module you are developing.
+
+####SeqBuddy
+Select BLAST binaries (blastcmd, blastp, and blastn) from the [NCBI C++ tool kit](http://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/) are required for several tools in SeqBuddy. Copies of these are are included in the BuddySuite repo, so just copy them from /workshop/build_dir/blast_binaries to somewhere in your PATH.
+
+####AlignBuddy
+AlignBuddy wraps the following third party alignment programs: 
+
+- [PAGAN](http://wasabiapp.org/software/pagan/)
+- [PRANK](http://wasabiapp.org/software/prank/)
+- [mafft](http://mafft.cbrc.jp/alignment/software/)
+- [clustalw2](http://www.clustal.org/clustal2/)
+- [clustal omega](http://www.clustal.org/omega/)
+- [muscle](http://www.drive5.com/muscle/)
+
+To run the full alignbuddy_test.py script, current versions all of these programs must be operational on your system. Alternatively, exclude the alignment tests completely:
+
+```bash
+$: py.test alignbuddy_test.py -m "not generate_alignments"
+```
+
+####PhyloBuddy
+PhyloBuddy depends on the third party python packages [DendroPy](https://pythonhosted.org/DendroPy/) and [ETE3](https://github.com/jhcepas/ete/tree/3.0), and also wraps the following phylogenetic inference packages.
+
+- [RAxML](http://sco.h-its.org/exelixis/web/software/raxml/index.html)
+- [PhyML](http://www.atgc-montpellier.fr/phyml/binaries.php)
+- [FastTree](http://www.microbesonline.org/fasttree/)
+
+Similar to AlignBuddy, the phylogenetics software is optional. Exclude them from the unit tests as follows:
+
+```bash
+$: py.test phylobuddy_test.py -m "not generate_trees"
+```
+
 ## Structure of BuddySuite modules
 With the exception of DatabaseBuddy, all BuddySuite modules are sub-divided into the following sections
 
@@ -30,27 +65,3 @@ With the exception of DatabaseBuddy, all BuddySuite modules are sub-divided into
 
 ##Unit tests
 While not quite there yet, the goal is to cover over 90% of the BuddySuite code base. We have selected [pytest](http://pytest.org/latest/) as our testing suite, and have implemented an output hashing paradigm to compare test runs against expected results. Hashes were chosen instead of full string comparisons to keep the amount of test data to manageable levels; the other options were many hundreds of individual files or many thousands of lines within the actual test scripts. The unfortunate tradeoff with our hashing system is a less informative error message when tests fail, but there are workarounds. See the [Unit Test page](https://github.com/biologyguy/BuddySuite/wiki/Unit-tests) for details.
-
-
-#### List of SeqBuddy dependencies
-
-- blastcmd
-- blastp
-- blastn
-
-#### List of AlignBuddy dependencies
-
-- PAGAN
-- PRANK
-- mafft
-- clustalw2
-- clustal omega
-- muscle
-
-#### List of PhyloBuddy dependencies
-
-- raxml
-- phyml
-- fasttree
-- ETE version 3
-- dendropy

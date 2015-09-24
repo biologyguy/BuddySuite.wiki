@@ -1,4 +1,4 @@
-_BuddySuite Module Section_
+[_BuddySuite Module Section_](https://github.com/biologyguy/BuddySuite/wiki/Developers#structure-of-buddysuite-modules)
 
 Each import section is sub-divided into three components:
 - Standard library

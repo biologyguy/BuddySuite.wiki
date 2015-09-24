@@ -123,7 +123,7 @@ def test_complement(seqbuddy, next_hash):
 4) Copy the contents of that file to Diff Checker and see what's different
 
 ##Testing code in the command line UI
-Command line tests are structured a bit differently because we need to emulate a command line call and capture the output. Pytest includes a object called 'capsys' that does the heavy lifting for us if we pass it into the test function as an argument:
+Command line tests are structured a bit differently because we need to emulate a command line call and capture the output. Pytest includes an object called '[capsys](https://pytest.org/latest/capture.html#accessing-captured-output-from-a-test-function)' that does the heavy lifting for us if we pass it into the test function as an argument:
 
 ```python
 def test_num_seqs_ui(capsys):

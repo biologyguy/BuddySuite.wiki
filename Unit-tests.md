@@ -121,3 +121,29 @@ def test_complement(seqbuddy, next_hash):
         assert seqs_to_hash(tester) == next_hash
 ```
 4) Copy the contents of that file to Diff Checker and see what's different
+
+##Testing code in the command line UI
+Command line tests are structured a bit differently because we need to emulate a command line call and capture the output. Pytest includes a object called 'capsys' that does the heavy lifting for us if we pass it into the test function as an argument:
+
+```python
+def test_num_seqs_ui(capsys):
+    in_args.num_seqs = True
+    Sb.command_line_ui(in_args, sb_objects[0], skip_exit=True)
+    in_args.num_seqs = False
+    out, err = capsys.readouterr()
+    assert out == '13\n'
+```
+
+Notice that we have manually set and then unset the appropriate in_args parameter (the exact values used will depend on how your tool is implemented in argparse), and then called the appropriate command_line_ui() function with the skip_exit parameter set to `True` (this is required to keep the script going).
+
+If the output is a new or modified buddy object, then hashes are once again necessary:
+
+```python
+def test_order_features_alphabetically_ui(capsys):
+    in_args.order_features_alphabetically = [True]
+    Sb.command_line_ui(in_args, Sb._make_copy(sb_objects[0]), True)
+    in_args.order_features_alphabetically = False
+    out, err = capsys.readouterr()
+    tester = Sb.SeqBuddy(out)
+    assert seqs_to_hash(tester) == 'b831e901d8b6b1ba52bad797bad92d14'
+```

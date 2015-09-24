@@ -79,6 +79,14 @@ short() | Returns a string with the version number (e.g., 2.1)
 
 
 ####Functions
+#####def config_values()
+
+#####def error_report()
+
+#####def flags()
+
+#####def send_traceback()
+
 
 
 ####Flags dictionaries

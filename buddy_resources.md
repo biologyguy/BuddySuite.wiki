@@ -1,6 +1,6 @@
 The buddy_resources.py module is home to classes and functions that are shared among all the main BuddySuite modules, as well as the flags dictionaries used to populate argparse.
 
-####Classes
+##Classes
 #####class Contributor
 `__init__(first, last, commits=None, github=None)`
 
@@ -78,15 +78,41 @@ short() | Returns a string with the version number (e.g., 2.1)
 \__str\__() | Return a full version blurb, including license and contributors 
 
 
-####Functions
+##Functions
 #####def config_values()
+Reads in the .buddysuite/config.ini and returns key parameters (install_path, email, diagnostics, and user_hash)
 
-#####def error_report()
+#####def error_report(error_msg)
+Sends an error report to the server via FTP. The message itself must be fed in as an argument, and it should be informative. The send_traceback() function calls error_report(), and should be used when possible.
 
-#####def flags()
+```python
+error_msg = "Program crashed due to ValueError..."
+send_error(error_msg)
+```
 
-#####def send_traceback()
+#####def flags(parser, \_positional=None, \_flags=None, \_modifier=None, version=None)
+Directly modifies an argparse parser by converting dictionaries of attributes (positional, flags, and modifiers) into [argument groups](https://docs.python.org/3.5/library/argparse.html#argument-groups). The 'version' parameter accepts a Version object.
 
+See CustomHelpFormatter for a usage example.
 
+#####def send_traceback(tool, e)
+Prepares a clean traceback, stripped of personally identifiable information, to be uploaded to the server using error_report() if the user agrees.
+tool: A string, indicating which BuddySuite tool caused the crash
+e: The error object caught
 
-####Flags dictionaries
+##Flags dictionaries
+All new tools added to the BuddySuite must have a record added to the appropriate flags dictionary. The full tool name is used as the key, and another dictionary of argparse options is provided as the value.
+
+Example:
+```python
+sb_flags = {"add_feature": {"flag": "af",
+                            "nargs": "*",
+                            "help": "Add a feature (annotation) to selected sequences Args: <name>, <location (start1-end1,start2-end2...)>, <strand (+|-)>, <qualifiers (foo=bar,hello=world...)>, <regex_pattern>"},
+            "ave_seq_length": {"flag": "asl",
+                               "action": "append",
+                               "nargs": "?",
+                               "help": "Return the average length of all sequences. Pass in the word 'clean' to remove gaps etc from the sequences before counting."},
+            "back_transcribe": {"flag": "r2d",
+                                "action": "store_true",
+                                "help": "Convert RNA sequences to DNA"}, ... }
+```

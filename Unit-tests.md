@@ -1,3 +1,5 @@
+The goal is to cover over 90% of the BuddySuite code base. We have selected [pytest](http://pytest.org/latest/) as our testing suite, and have implemented an output hashing paradigm to compare test runs against expected results. Hashes were chosen instead of full string comparisons to keep the amount of test data to manageable levels; the other options were many hundreds of individual files or many thousands of lines within the actual test scripts. The unfortunate tradeoff with our hashing system is a less informative error message when tests fail, but there are workarounds (see below). 
+
 ##General structure of test scripts
 - Headers: Hashbang, encoding lines, and any notes 
 - Imports
@@ -11,14 +13,14 @@
 
 Tests are arranged in alphabetical order where appropriate.
 
-####Getting the full file path of a unit test resource file with `resource()`
+##Getting the full file path of a unit test resource file with `resource()`
 Every developer will clone the BuddySuite repo in a different location on their system, so a small function has been written to get the appropriate file paths of resource files.
 
 ```python
 seqbuddy_obj = Sb.SeqBuddy(resource('Mnemiopsis_cds.fa'))
 ```
 
-####Writing a single unit test
+##Writing a single unit test
 Pytest looks for and executes all functions prepended with 'test_', depending on `assert` statements as the basis of testing.
 
 ```python
@@ -26,7 +28,7 @@ def test_instantiate_seqbuddy_from_file():
     assert type(Sb.SeqBuddy(resource('Mnemiopsis_cds.fa')) == Sb.SeqBuddy 
 ```
 
-####Creating hashes
+##Creating hashes
 If the output of a BuddySuite tool is a new/modified buddy object, then the contents of that object must be converted to an md5 hash before doing an assert comparison. Each test script has its own 'to_hash()' function (e.g., `seqs_to_hash()` in SeqBuddy, and `alignment_to_hash()` in AlignBuddy) which will converting the output of a printed buddy object to an md5 hash string. 
 
 ```python
@@ -44,7 +46,7 @@ $: sb Mnemiopsis_cds.fa --my_new_tool | md5
 
 This ensures that the actual output of your tool jives with what's in the buddy object. Getting he proper hash can be a bit more involved depending on the expected output of your tool; if you run into any trouble let the core developers know so they can help you out.
 
-####Using shared buddy objects
+##Using shared buddy objects
 The list of buddy objects created after the instantiation tests should be used whenever possible, but always make copies first if doing anything that will modify the objects! If you don't, it's going to cause tests lower down in the script to fail.
 
 ```python
@@ -56,7 +58,7 @@ def test_add_feature_pattern():
 
 Copying the objects is about 3X faster than making new ones from scratch, significantly reducing the overall runtime of the test suite.
 
-####Writing parametrized unit tests (i.e., looping)
+##Writing parametrized unit tests (i.e., looping)
 It is often useful to run the same test on some or all of the shared buddy objects. Pytest has a special mark `@pytest.mark.parametrize()` that will allow you to iterate a test over a list.
 
 ```python
@@ -73,7 +75,7 @@ def test_complement(seqbuddy, next_hash):
 
 Note that the first argument into @pytest.mark.parametrize() is a comma-separated list (in string format) of the parameters expected by the actual test function (e.g., "seqbuddy,next_hash"), and the second argument is the list to be looped over. 
 
-####Testing for expected exceptions 
+##Testing for expected exceptions 
 If your function raises exceptions, this code also needs to be covered by a test! Fortunately, pytest has a handy [context manager](https://pytest.org/latest/assert.html#assertions-about-expected-exceptions) for this:
 
 ```python
@@ -82,3 +84,40 @@ def test_complement_pep_exception():
     with pytest.raises(TypeError):
         Sb.complement(protein_sb_obj)
 ```
+
+##Dealing with test failures
+The reason for a failure may not be immediately clear from the pytest traceback because of the hashing paradigm (it just says the hashes don't match up!). This can be particularly troublesome when parametrizing your test. To sort out the problem you will need to check the difference between the command line output you used to generate the original hash and the state of the object being passed into the to_hash() function in the test script. 
+
+1) Run the tool from the command line and look at the output for obvious clues. Is there a new warning being printed to stdout? Is something clearly broken?
+
+2) If all looks normal, copy the output into [Diff Checker](https://www.diffchecker.com/)
+
+3) Change the to_hash() mode to 'string', and write the output to a file
+
+```python
+def test_merge():
+    tester = [Sb.SeqBuddy(resource("Mnemiopsis_cds.fa")), Sb.SeqBuddy(resource("Mnemiopsis_pep.fa"))]
+    tester = Sb.merge(tester)
+    with open("test_output.fa", "w") as ofile:
+        ofile.write(seqs_to_hash(tester, mode='string'))
+    #assert seqs_to_hash(tester) == 'ce306df2c8d57c59baff51733ddb9ddc'
+```
+
+- If the test is parametrized, write an `if` statement to catch the proper hash
+
+```python
+hashes = ["e4a358ca57aca0bbd220dc6c04c88795", "3366fcc6ead8f1bba4a3650e21db4ec3",
+          "365bf5d08657fc553315aa9a7f764286", "10ce87a53aeb5bd4f911380ebf8e7a85",
+          "8e5995813da43c7c00e98d15ea466d1a", "5891348e8659290c2355fabd0f3ba4f4"]
+hashes = [(Sb._make_copy(sb_objects[indx]), value) for indx, value in enumerate(hashes)]
+
+@pytest.mark.parametrize("seqbuddy,next_hash", hashes)
+def test_complement(seqbuddy, next_hash):
+    tester = Sb.complement(seqbuddy)
+    if next_hash == "365bf5d08657fc553315aa9a7f764286":
+        with open("test_output.fa", "w") as ofile:
+            ofile.write(seqs_to_hash(tester, mode='string'))
+    else:
+        assert seqs_to_hash(tester) == next_hash
+```
+4) Copy the contents of that file to Diff Checker and see what's different

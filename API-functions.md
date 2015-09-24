@@ -1,4 +1,4 @@
-_BuddySuite Module Section_
+[_BuddySuite Module Section_](https://github.com/biologyguy/BuddySuite/wiki/Developers#structure-of-buddysuite-modules)
 
 This is where most of the data processing logic should live. The first parameter passed into every function is a buddy object, and care should be taken to limit the number of subsequent parameters to the fewest possible. If more arguments are accepted, then check them carefully! The main API section is where things should [halt and catch fire](http://www.diveintopython3.net/unit-testing.html#romantest2) if someone tries to pass in bad arguments, so do the necessary checking and raise meaningful exceptions.
 

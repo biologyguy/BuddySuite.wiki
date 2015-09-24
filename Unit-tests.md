@@ -1,4 +1,4 @@
-The goal is to cover over 90% of the BuddySuite code base. We have selected [pytest](http://pytest.org/latest/) as our testing suite, and have implemented an output hashing paradigm to compare test runs against expected results. Hashes were chosen instead of full string comparisons to keep the amount of test data to manageable levels; the other options were many hundreds of individual files or many thousands of lines within the actual test scripts. The unfortunate tradeoff with our hashing system is a less informative error message when tests fail, but there are workarounds (see below). 
+The goal is to cover over 90% of the BuddySuite code base. We have selected [pytest](http://pytest.org/latest/) as our testing suite, and have implemented an output hashing paradigm to compare test runs against expected results. Hashes were chosen instead of full string comparisons to keep the amount of test data to manageable levels; the other options were many hundreds of individual files or many thousands of lines within the actual test scripts. The unfortunate tradeoff with our hashing system is a less informative error message when tests fail, but there are workarounds ([see below](https://github.com/biologyguy/BuddySuite/wiki/Unit-tests#Dealing-with-test-failures)). 
 
 ##General structure of test scripts
 - Headers: Hashbang, encoding lines, and any notes 
@@ -44,7 +44,7 @@ The comparison hash on the right of the assert statement MUST come from your sys
 $: sb Mnemiopsis_cds.fa --my_new_tool | md5
 ```
 
-This ensures that the actual output of your tool jives with what's in the buddy object. Getting he proper hash can be a bit more involved depending on the expected output of your tool; if you run into any trouble let the core developers know so they can help you out.
+This ensures that the actual output of your tool jives with what's in the buddy object. Getting the proper hash can be a bit more involved depending on the expected output of your tool; if you run into any trouble let the core developers know so they can help you out.
 
 ##Using shared buddy objects
 The list of buddy objects created after the instantiation tests should be used whenever possible, but always make copies first if doing anything that will modify the objects! If you don't, it's going to cause tests lower down in the script to fail.
@@ -56,10 +56,10 @@ def test_add_feature_pattern():
     assert seqs_to_hash(tester) == '7330c5905e216575b8bb8f54db3a0610'
 ```
 
-Copying the objects is about 3X faster than making new ones from scratch, significantly reducing the overall runtime of the test suite.
+Copying the objects with `_make_copies()` is about 3X faster than making new ones from scratch, significantly reducing the overall runtime of the test suite.
 
 ##Writing parametrized unit tests (i.e., looping)
-It is often useful to run the same test on some or all of the shared buddy objects. Pytest has a special mark `@pytest.mark.parametrize()` that will allow you to iterate a test over a list.
+It is often useful to run the same test on some (or all) of the shared buddy objects. Pytest has a special mark `@pytest.mark.parametrize()` that will allow you to iterate a test over a list.
 
 ```python
 hashes = ["e4a358ca57aca0bbd220dc6c04c88795", "3366fcc6ead8f1bba4a3650e21db4ec3",
@@ -73,7 +73,7 @@ def test_complement(seqbuddy, next_hash):
     assert seqs_to_hash(tester) == next_hash
 ```
 
-Note that the first argument into @pytest.mark.parametrize() is a comma-separated list (in string format) of the parameters expected by the actual test function (e.g., "seqbuddy,next_hash"), and the second argument is the list to be looped over. 
+Note that the first argument into @pytest.mark.parametrize() is a comma-separated list (in string format) of the parameters expected by the actual test function (e.g., "seqbuddy,next_hash"), while the second argument is the list to be looped over. 
 
 ##Testing for expected exceptions 
 If your function raises exceptions, this code also needs to be covered by a test! Fortunately, pytest has a handy [context manager](https://pytest.org/latest/assert.html#assertions-about-expected-exceptions) for this:

@@ -1,4 +1,4 @@
-_BuddySuite Module Section_
+[_BuddySuite Module Section_](https://github.com/biologyguy/BuddySuite/wiki/Developers#structure-of-buddysuite-modules)
 
 This is where new feature requests are queued up, and it is also a good place to store ToDo items. If proposing a new function, create a def block with the suggested function name. Include comments that explain what the function should do, any relevant references, and propose inputs and outputs if simple buddy objects are insufficient.
 

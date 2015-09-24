@@ -10,6 +10,27 @@ While we would prefer it if developers cover all five of these requirements for 
 
 **Please follow the [PEP8 style guide](https://www.python.org/dev/peps/pep-0008/) as closely as possible.**
 
+## Structure of BuddySuite modules
+With the exception of DatabaseBuddy, all BuddySuite modules are sub-divided into the following sections
+
+- [Header information](https://github.com/biologyguy/BuddySuite/wiki/Header-info)
+- [Imports](https://github.com/biologyguy/BuddySuite/wiki/Imports)
+    - Standard library packages
+    - Third party packages
+    - BuddySuite specific packages
+- [Wish list](https://github.com/biologyguy/BuddySuite/wiki/Wish-list)
+- [Change log](https://github.com/biologyguy/BuddySuite/wiki/Change-log)
+- [Globals](https://github.com/biologyguy/BuddySuite/wiki/Globals)
+- [Core buddy class](https://github.com/biologyguy/BuddySuite/wiki/Buddy-classes)
+- [Helper functions](https://github.com/biologyguy/BuddySuite/wiki/Helper-functions)
+- [Main API functions](https://github.com/biologyguy/BuddySuite/wiki/API-functions)
+- [Command line UI](https://github.com/biologyguy/BuddySuite/wiki/Command-line-UI)
+    - Internal functions
+    - Command line logic
+
+##Unit tests
+While not quite there yet, the goal is to cover over 90% of the BuddySuite code base. We have selected [pytest](http://pytest.org/latest/) as our testing suite, and have implemented an output hashing paradigm to compare test runs against expected results. Hashes were chosen instead of full string comparisons to keep the amount of test data to manageable levels; the other options were many hundreds of individual files or many thousands of lines within the actual test scripts. The unfortunate tradeoff with our hashing system is a less informative error message when tests fail, but there are workarounds. See the [Unit Test page](https://github.com/biologyguy/BuddySuite/wiki/Unit-tests) for details.
+
 ##Dependencies
 If you are cloning the repository directly, you will not be getting all of the necessary dependencies to run the BuddySuite. Without exception, you must have access to [BioPython](http://biopython.org/wiki/Main_Page) in your python PATH. While the most current stable release of BioPython (16.5) will suffice for running BuddySuite tools, it has some issues when dealing with SeqRecord features that will cause unit tests to break. We highly recommend grabbing the [development version of BioPython from GitHub](https://github.com/biopython/biopython). All other dependencies are module specific (listed below), so you can pick and choose depending on which module you are developing.
 
@@ -44,24 +65,3 @@ Similar to AlignBuddy, the phylogenetics software is optional. Exclude them from
 ```bash
 $: py.test phylobuddy_test.py -m "not generate_trees"
 ```
-
-## Structure of BuddySuite modules
-With the exception of DatabaseBuddy, all BuddySuite modules are sub-divided into the following sections
-
-- [Header information](https://github.com/biologyguy/BuddySuite/wiki/Header-info)
-- [Imports](https://github.com/biologyguy/BuddySuite/wiki/Imports)
-    - Standard library packages
-    - Third party packages
-    - BuddySuite specific packages
-- [Wish list](https://github.com/biologyguy/BuddySuite/wiki/Wish-list)
-- [Change log](https://github.com/biologyguy/BuddySuite/wiki/Change-log)
-- [Globals](https://github.com/biologyguy/BuddySuite/wiki/Globals)
-- [Core buddy class](https://github.com/biologyguy/BuddySuite/wiki/Buddy-classes)
-- [Helper functions](https://github.com/biologyguy/BuddySuite/wiki/Helper-functions)
-- [Main API functions](https://github.com/biologyguy/BuddySuite/wiki/API-functions)
-- [Command line UI](https://github.com/biologyguy/BuddySuite/wiki/Command-line-UI)
-    - Internal functions
-    - Command line logic
-
-##Unit tests
-While not quite there yet, the goal is to cover over 90% of the BuddySuite code base. We have selected [pytest](http://pytest.org/latest/) as our testing suite, and have implemented an output hashing paradigm to compare test runs against expected results. Hashes were chosen instead of full string comparisons to keep the amount of test data to manageable levels; the other options were many hundreds of individual files or many thousands of lines within the actual test scripts. The unfortunate tradeoff with our hashing system is a less informative error message when tests fail, but there are workarounds. See the [Unit Test page](https://github.com/biologyguy/BuddySuite/wiki/Unit-tests) for details.

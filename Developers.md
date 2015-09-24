@@ -3,7 +3,7 @@ The Buddy tools are structured so they can be used as importable modules as well
 1. A self contained function in the 'MAIN API FUNCTIONS' section that accepts a buddy object as input and (usually) returns a new buddy object as output.
 2. An entry in the relevant 'flags' dictionary in the workshop/buddy_resources.py module (e.g., sb_flags for SeqBuddy). This is processed at runtime to populate argparse, which allows the function to be called from the command line.
 3. Wrapper code in the 'COMMAND LINE LOGIC' section to handle command line calls.
-4. Unit tests, written for py.test, that cover both the main API function and the command line logic.
+4. [Unit tests](https://github.com/biologyguy/BuddySuite/wiki/Unit-tests), written for py.test, that cover both the main API function and the command line logic.
 5. A wiki page describing the command line component and including at least one use case
 
 While we would prefer it if developers cover all five of these requirements for any new feature they create, we're definitely not going to turn people away! Don't be shy about asking for help if you need it. 

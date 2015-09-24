@@ -116,3 +116,17 @@ sb_flags = {"add_feature": {"flag": "af",
                                 "action": "store_true",
                                 "help": "Convert RNA sequences to DNA"}, ... }
 ```
+
+Each module also has an associated modifiers dictionary, but these are very special flags and there needs to be a really compelling reason to add any new ones.
+
+```python
+sb_modifiers = {"alpha": {"flag": "a",
+                          "action": "store",
+                          "help": "If you want the file read with a specific alphabet"},
+                "in_format": {"flag": "f",
+                              "action": "store",
+                              "help": "If SeqBuddy can't guess the file format, just specify it directly"},
+                "in_place": {"flag": "i",
+                             "action": "store_true",
+                             "help": "Rewrite the input file in-place. Be careful!"}, ... }
+```

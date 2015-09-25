@@ -1,13 +1,23 @@
 ## --calculate_distance, -cd
 
 ### Description
-Performs an all-by-all calculation of the distance between pairs of trees.
+When presented with different trees containing the same (or a similar) set of taxa, it is sometimes useful to describe their relative difference. The three metrics available in PhyloBuddy are:
 
-### Arguments
+- Unweighted [Robinson-Foulds](http://dx.doi.org/10.1016/0025-5564(81)90043-2)
+    - Distance is based on the minimum number of operations required to convert one tree into the other
+- Weighted [Robinson-Foulds](http://dx.doi.org/10.1016/0025-5564(81)90043-2)
+    - Takes edge length into account
+- [Euclidean distance](http://evolution.genetics.washington.edu/phylip/doc/treedist.html)
+    - The square root of weighted edges 
+
+If more than two trees are included, then an all-by-all comparison will be carried out to generate values for every possible pairing.
+
+### Optional argument
 Calculation method: 
-'wrf'/'weighted_robinson_foulds'
-'uwrf'/'unweighted_robinson_foulds'
-'ed'/'euclidean_distance'
+
+- 'wrf'/'weighted_robinson_foulds' (default)
+- 'uwrf'/'unweighted_robinson_foulds'
+- 'ed'/'euclidean_distance'
 
 ### Examples
 #### input file: fir.nex
@@ -35,7 +45,7 @@ Calculation method:
     END;
 
 #### usage example 1
-`$: sb fir.nex -cd 'wrf'`
+`$: sb fir.nex -cd`
 
 #### output
     Tree 1	Tree 2	Value

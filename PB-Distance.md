@@ -1,4 +1,4 @@
-## --calculate_distance, -cd
+## --distance, -dis
 
 ### Description
 When presented with different trees containing the same (or a similar) set of taxa, it is sometimes useful to describe their relative difference. The three metrics available in PhyloBuddy are:
@@ -45,7 +45,7 @@ Calculation method:
     END;
 
 #### usage example 1
-`$: sb fir.nex -cd`
+`$: sb fir.nex -dis`
 
 #### output
     Tree 1	Tree 2	Value
@@ -57,7 +57,7 @@ Calculation method:
     tree_3	tree_4	14.0
 
 #### usage example 2
-`$: sb fir.nex -cd 'uwrf'`
+`$: sb fir.nex -dis 'uwrf'`
 
 #### output
     Tree 1	Tree 2	Value
@@ -69,7 +69,7 @@ Calculation method:
     tree_3	tree_4	4
 
 #### usage example 3
-`$: sb fir.nex -cd 'ed'`
+`$: sb fir.nex -dis 'ed'`
 
 #### output
     Tree 1	Tree 2	Value

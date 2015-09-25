@@ -18,9 +18,9 @@ ___
 ### Functions
 *Function* | *Flag* | *Parameters* | *Brief Description*
 ---------- | -------- | ---------- | ----------
-[distance](https://github.com/biologyguy/BuddySuite/wiki/PB-Distance) | -cd | \<comparison method\> | Calculates tree distance using weighted/unweighted Robinson-Foulds, or euclidean distance.
 [consensus_tree](https://github.com/biologyguy/BuddySuite/wiki/PB-Consensus-tree) | FOO | BAR | Blahh
 [display_trees](https://github.com/biologyguy/BuddySuite/wiki/PB-Display-trees) | -dt | None | Opens the trees in a GUI window.
+[distance](https://github.com/biologyguy/BuddySuite/wiki/PB-Distance) | -cd | \<comparison method\> | Calculates tree distance using weighted/unweighted Robinson-Foulds, or euclidean distance.
 [generate_tree](https://github.com/biologyguy/BuddySuite/wiki/PB-Generate-tree) | -gt | \<tree_tool\> -p\<params\> | Generate a phylogenetic tree using the provided sequences.
 [list_ids](https://github.com/biologyguy/BuddySuite/wiki/PB-List-IDs) | -li | \<columns (int)\> optional | Output all the taxa/leaf identifiers in a file. Supply an integer value to organize IDs into that many columns.
 [print_trees](https://github.com/biologyguy/BuddySuite/wiki/PB-Print-trees) | -ptr | None | Prints an ASCII representation of each tree.

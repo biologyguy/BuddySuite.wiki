@@ -5,15 +5,15 @@ Output trees one-by-one to the graphical ETE tree browser. This function draws o
 
 Close each window to progress to the next tree (if multiple trees are in your file).
 
-### Example(s)
+### Example
 #### Input file: tree.nwk
 
 `((A,(B,C)),(D,E));`
 
-#### Usage example 1
+#### Usage example
 
 `$: pb tree.nwk -dt`
 
 #### Output
 
-<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/images/ETE_tree_browser.png" width=50% />
+<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/images/ETE_tree_browser.png" width=75% />

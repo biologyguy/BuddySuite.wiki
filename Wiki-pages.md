@@ -10,10 +10,10 @@ Some text letting people know what the tool does.
 Include references and credit as appropriate.
 
 ### Argument(s)
-#### Arg1 (_type_)
+#### Arg1 ( _type_ )
 Some text explaining the argument
 
-#### Arg2 (_type_)
+#### Arg2 ( _type_ )
 **Optional**. Explanation
 
 ### Example(s)

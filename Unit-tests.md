@@ -127,22 +127,22 @@ Command line tests are structured a bit differently because we need to emulate a
 
 ```python
 def test_num_seqs_ui(capsys):
-    in_args.num_seqs = True
-    Sb.command_line_ui(in_args, sb_objects[0], skip_exit=True)
-    in_args.num_seqs = False
+    test_in_args = deepcopy(in_args)
+    test_in_args.num_seqs = True
+    Sb.command_line_ui(test_in_args, sb_objects[0], skip_exit=True)
     out, err = capsys.readouterr()
     assert out == '13\n'
 ```
 
-Notice that we have manually set and then unset the appropriate in_args parameter (the exact values used will depend on how your tool is implemented in argparse), and the appropriate command_line_ui() function was called with the skip_exit parameter set to `True` (this is required to keep the script going).
+Notice that we have made a copy of in_args and manually set the appropriate parameter (the exact values used will depend on how your tool is implemented in argparse), and that the appropriate command_line_ui() function was called with the skip_exit parameter set to `True` (this is required to keep the script going).
 
 If the output is a new or modified buddy object, then hashes are once again necessary:
 
 ```python
 def test_order_features_alphabetically_ui(capsys):
-    in_args.order_features_alphabetically = [True]
+    test_in_args = deepcopy(in_args)
+    test_in_args.order_features_alphabetically = [True]
     Sb.command_line_ui(in_args, Sb._make_copy(sb_objects[0]), skip_exit=True)
-    in_args.order_features_alphabetically = False
     out, err = capsys.readouterr()
     assert command_line_output_hash(out) == 'b831e901d8b6b1ba52bad797bad92d14'
 ```

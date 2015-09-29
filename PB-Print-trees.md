@@ -1,10 +1,10 @@
 ## --print_trees, -ptr
 
 ### Description
-Output an ascii representation of each tree
+Output an ascii representation of all each tree
 
-### Examples
-#### input file: fir.nex
+### Example
+#### Input file: fir.nex
     #NEXUS
     
     BEGIN TAXA;
@@ -23,10 +23,10 @@ Output an ascii representation of each tree
         TREE fir1 = [&U] ((firSA25b:2.0,firSA24a:1.0),((firSA25a:1.0,(firSA26b:3.0,firSA24b:1.0)),firSA26a:1.0)):2.0;
     END;
 
-#### usage example 1
+#### Usage example
 `$: sb fir.nex -ptr`
 
-#### output 
+#### Output 
     #### fir1 ####
                                                         /----------------- firSA25b
     /---------------------------------------------------+                          

@@ -1,4 +1,5 @@
 Every tool in the BuddySuite should be documented with a dedicated wiki page. These pages are designed to explain the tool and, perhaps more importantly, provide use cases to illustrate the tool in action. The GitHub wiki pages are written in [markdown](https://help.github.com/articles/markdown-basics/). If you are not a core developer, please email any new wiki pages to [Steve Bond](mailto:steve.bond@nih.gov).
+
 The general structure of a BuddySuite wiki page is as follows:
 
 ```markdown

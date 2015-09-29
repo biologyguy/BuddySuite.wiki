@@ -12,12 +12,13 @@ When presented with different trees containing the same (or a similar) set of ta
 
 If more than two trees are included, then an all-by-all comparison will be carried out to generate values for every possible pairing.
 
-### Optional argument
-Calculation method: 
+### Arguments 
+#### Calculation method (_str_)
+**Optional**. Choose an algorithm to generate your distance metrics.
 
-- 'wrf'/'weighted_robinson_foulds' (default)
-- 'uwrf'/'unweighted_robinson_foulds'
-- 'ed'/'euclidean_distance'
+- 'wrf' = weighted_robinson_foulds (default)
+- 'uwrf' = unweighted_robinson_foulds
+- 'ed' = euclidean_distance
 
 ### Examples
 #### input file: fir.nex

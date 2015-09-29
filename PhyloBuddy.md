@@ -9,9 +9,8 @@ ___
 ------ | ----------
 -f --format | Force read a [specific BioPython format](http://biopython.org/wiki/AlignIO#File_Formats). This may allow you to use some of the tools on some formats not auto-read by AlignBuddy, but no promises.
 -i --in_place | Rewrites the FIRST input file with the final output. Be careful!
--k --keep_temp | Specify a directory to store files produced by a tree-building tool (for generate_tree)
+-k --keep_temp | Specify a directory to send temporary files to (if any)
 -o --out_format | Specify the format you want the output returned in.
--p --params | Specify additional parameters (for generate_tree) as a string containing flags
 -q --quiet | Suppress stderr messages.
 -t --test | Run the function and return any stderr/stdout other than the alignment
 
@@ -26,5 +25,5 @@ ___
 [print_trees](https://github.com/biologyguy/BuddySuite/wiki/PB-Print-trees) | -ptr | None | Prints an ASCII representation of each tree.
 [prune_taxa](https://github.com/biologyguy/BuddySuite/wiki/PB-Prune-taxa) | -pt | \<regex, [regex, ...]\> | Remove taxa with matching labels/IDs
 [rename_ids](https://github.com/biologyguy/BuddySuite/wiki/PB-Rename-ids) | -ri | \<regex\> \<substitution\> | Replace matched regular expressions in ids with new text
-[screw_formats]((https://github.com/biologyguy/BuddySuite/wiki/PB-Screw-formats) | -sf | \<out format\> | Change the format of a tree file
+[screw_formats](https://github.com/biologyguy/BuddySuite/wiki/PB-Screw-formats) | -sf | \<out format\> | Change the format of a tree file
 [split_polys](https://github.com/biologyguy/BuddySuite/wiki/PB-Split-polytomies) | -sp | None | Randomly resolves polytomies.

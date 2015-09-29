@@ -6,7 +6,8 @@ The general structure of a BuddySuite wiki page is as follows:
 ## --tool_name, -tn
 
 ### Description
-Some text letting people know what the tool does. Include references and credit as appropriate.
+Some text letting people know what the tool does. 
+Include references and credit as appropriate.
 
 ### Argument(s)
 #### Arg1 (_type_)

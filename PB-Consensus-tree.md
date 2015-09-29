@@ -4,7 +4,7 @@
 Create a consensus tree from two or more trees. 
 
 ### Argument
-#### Minimum frequency threshold [_float_].
+#### Minimum frequency threshold (_float_).
 **Optional**. A minimum frequency threshold controls whether each bipartition is included in the tree or not (i.e., a particular node is included if it is present in a minimum number of input trees). Some common values:
 
 - 1.0 creates a strict consensus tree

@@ -13,7 +13,7 @@ When presented with different trees containing the same (or a similar) set of ta
 If more than two trees are included, then an all-by-all comparison will be carried out to generate values for every possible pairing.
 
 ### Arguments 
-#### Calculation method (_str_)
+#### Calculation method ( {_wrf_ \| _uwrf_ \| _ed_} )
 **Optional**. Choose an algorithm to generate your distance metrics.
 
 - 'wrf' = weighted_robinson_foulds (default)

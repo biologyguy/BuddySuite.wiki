@@ -18,11 +18,13 @@ ___
 ### Functions
 *Function* | *Flag* | *Parameters* | *Brief Description*
 ---------- | -------- | ---------- | ----------
-[consensus_tree](https://github.com/biologyguy/BuddySuite/wiki/PB-Consensus-tree) | FOO | BAR | Blahh
-[display_trees](https://github.com/biologyguy/BuddySuite/wiki/PB-Display-trees) | -dt | None | Opens the trees in a GUI window.
-[distance](https://github.com/biologyguy/BuddySuite/wiki/PB-Distance) | -cd | \<comparison method\> | Calculates tree distance using weighted/unweighted Robinson-Foulds, or euclidean distance.
-[generate_tree](https://github.com/biologyguy/BuddySuite/wiki/PB-Generate-tree) | -gt | \<tree_tool\> -p\<params\> | Generate a phylogenetic tree using the provided sequences.
-[list_ids](https://github.com/biologyguy/BuddySuite/wiki/PB-List-IDs) | -li | \<columns (int)\> optional | Output all the taxa/leaf identifiers in a file. Supply an integer value to organize IDs into that many columns.
+[consensus_tree](https://github.com/biologyguy/BuddySuite/wiki/PB-Consensus-tree) | -ct | [min frequency (float)] | Generate a consensus tree (default 0.5)
+[display_trees](https://github.com/biologyguy/BuddySuite/wiki/PB-Display-trees) | -dt | None | Visualize trees graphically
+[distance](https://github.com/biologyguy/BuddySuite/wiki/PB-Distance) | -cd | [{'wrf'\|'uwrf'\|'ed'}] | Calculates tree distance using weighted/unweighted Robinson-Foulds, or euclidean distance (default wrf)
+[generate_tree](https://github.com/biologyguy/BuddySuite/wiki/PB-Generate-tree) | -gt | [{'raxml' \| 'phyml' \| 'fasttree'}, \<tool specific parameters\>] | Accept alignment file as input, and perform phylogenetic inference with a third party program
+[list_ids](https://github.com/biologyguy/BuddySuite/wiki/PB-List-IDs) | -li | [num columns (int)] | Output all taxa/leaf identifiers in columns (default 1 column)
 [print_trees](https://github.com/biologyguy/BuddySuite/wiki/PB-Print-trees) | -ptr | None | Prints an ASCII representation of each tree.
-[prune_taxa](https://github.com/biologyguy/BuddySuite/wiki/PB-Prune-taxa) | -pt | \<regex pattern\> | Remove taxa with matching labels/IDs.
+[prune_taxa](https://github.com/biologyguy/BuddySuite/wiki/PB-Prune-taxa) | -pt | \<regex, [regex, ...]\> | Remove taxa with matching labels/IDs
+[rename_ids](https://github.com/biologyguy/BuddySuite/wiki/PB-Rename-ids) | -ri | \<regex\> \<substitution\> | Replace matched regular expressions in ids with new text
+[screw_formats]((https://github.com/biologyguy/BuddySuite/wiki/PB-Screw-formats) | -sf | \<out format\> | Change the format of a tree file
 [split_polys](https://github.com/biologyguy/BuddySuite/wiki/PB-Split-polytomies) | -sp | None | Randomly resolves polytomies.

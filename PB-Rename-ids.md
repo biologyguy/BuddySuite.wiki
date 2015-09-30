@@ -8,7 +8,7 @@ Replace some [regex pattern](https://docs.python.org/3.5/library/re.html) in tax
 If there are any special characters in the expression, ensure the string is enclosed in quotes.
 
 #### Substitution ( _str_ )
-The matched regular expression will be replaced by this text. If you want to retain part of the regex match, use the '(...)' syntax, and then include escaped indices (e.g., '\1', '\2') in the substitution string.
+The matched regular expression will be replaced by this text. If you want to retain part of the regex match, use the '(...)' syntax, and then include escaped indices (e.g., '\1', '\2') in the substitution string (see example 2 below).
 
 ### Examples
 #### Input file: Mle_Panx.nwk
@@ -81,7 +81,7 @@ The matched regular expression will be replaced by this text. If you want to ret
 \-------------------------------------------------------------------------------------------------------------------- Mle-PanxA9
 ```
 
-#### Usage example 2
+#### Usage example 2 (note that part of the match is retained)
 `$: pb Mle_Panx.nwk -ri 'α([3-9])' 'A\1'`
 
 #### Output 

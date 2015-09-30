@@ -1,7 +1,7 @@
 ## --rename_ids, -ri
 
 ### Description
-Replace some [regex pattern](https://docs.python.org/3.5/library/re.html) in taxa IDs/labels with some other string. 
+Replace some [regex pattern](https://docs.python.org/3.5/library/re.html) in taxa IDs and node labels with some other string. 
 
 ### Arguments
 #### Regular expression ( _str_ )

@@ -24,7 +24,7 @@ Output an ascii representation of all each tree
     END;
 
 #### Usage example
-`$: sb fir.nex -ptr`
+`$: pb fir.nex -ptr`
 
 #### Output 
     #### fir1 ####

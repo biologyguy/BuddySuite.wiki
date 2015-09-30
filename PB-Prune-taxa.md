@@ -45,8 +45,8 @@ One or more regex patterns, separated by spaces. If there are any special charac
 #### Usage example 1
 `$: sb fir.nex -pt firSA25b firSA26a`
 
-#### Usage example 2 (equivalent to example 1) 
-`$: sb fir.nex -pt 'firSA2(5b|6a)'`
+#### Usage example 2 (equivalent to example 1 for this input file) 
+`$: sb fir.nex -pt '(5b|6a)'`
 
 #### Output 
     #NEXUS

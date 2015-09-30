@@ -46,7 +46,7 @@ If more than two trees are included, then an all-by-all comparison will be carri
     END;
 
 #### usage example 1
-`$: sb fir.nex -dis`
+`$: pb fir.nex -dis`
 
 #### output
     Tree 1	Tree 2	Value
@@ -58,7 +58,7 @@ If more than two trees are included, then an all-by-all comparison will be carri
     tree_3	tree_4	14.0
 
 #### usage example 2
-`$: sb fir.nex -dis 'uwrf'`
+`$: pb fir.nex -dis 'uwrf'`
 
 #### output
     Tree 1	Tree 2	Value
@@ -70,7 +70,7 @@ If more than two trees are included, then an all-by-all comparison will be carri
     tree_3	tree_4	4
 
 #### usage example 3
-`$: sb fir.nex -dis 'ed'`
+`$: pb fir.nex -dis 'ed'`
 
 #### output
     Tree 1	Tree 2	Value

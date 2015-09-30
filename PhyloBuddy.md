@@ -26,4 +26,5 @@ PhyloBuddy is intended to assist in the management and manipulation of phylogene
 [prune_taxa](https://github.com/biologyguy/BuddySuite/wiki/PB-Prune-taxa) | -pt | \<regex, [regex, ...]\> | Remove taxa with matching labels/IDs
 [rename_ids](https://github.com/biologyguy/BuddySuite/wiki/PB-Rename-ids) | -ri | \<regex\> \<substitution\> | Replace matched regular expressions in ids with new text
 [screw_formats](https://github.com/biologyguy/BuddySuite/wiki/PB-Screw-formats) | -sf | \<out format\> | Change the format of a tree file
+[show_unique](https://github.com/biologyguy/BuddySuite/wiki/PB-Show-unique) | -su | None | Color leaf branches based on whether the taxa is present in both trees
 [split_polys](https://github.com/biologyguy/BuddySuite/wiki/PB-Split-polytomies) | -sp | None | Randomly resolves polytomies.

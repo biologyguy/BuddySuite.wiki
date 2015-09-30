@@ -1,13 +1,14 @@
 ## --prune_taxa, -pt
 
 ### Description
-Remove taxa with IDs matching specified regex pattern(s).
+Remove taxa with IDs matching specified [regex pattern(s)](https://docs.python.org/3.5/library/re.html). Note that the regex search is greedy, and a match anywhere in the ID will cause the leaf to be pruned. If you need the entire ID to be matched, use the '^...$' syntax ('^' specifies the beginning of the string, and '$' specifies the end). 
 
-### Arguments
-One or more regex patterns.
+### Argument(s)
+#### Regular expression ( _str_ )
+One or more regex patterns, separated by spaces. If there are any special characters in the expression, then ensure the string is enclosed in quotes.
 
 ### Examples
-#### input file: fir.nex
+#### Input file: fir.nex
     #NEXUS
     
     BEGIN TAXA;
@@ -26,7 +27,7 @@ One or more regex patterns.
         TREE fir1 = [&U] ((firSA25b:2.0,firSA24a:1.0),((firSA25a:1.0,(firSA26b:3.0,firSA24b:1.0)),firSA26a:1.0)):2.0;
     END;
 
-#### input tree
+#### Input tree
     #### fir1 ####
                                                         /----------------- firSA25b
     /---------------------------------------------------+                          
@@ -41,10 +42,13 @@ One or more regex patterns.
                      \---------------------------------------------------- firSA26a
                                                                                    
 
-#### usage example 1
+#### Usage example 1
 `$: sb fir.nex -pt firSA25b firSA26a`
 
-#### output 
+#### Usage example 2 (equivalent to example 1) 
+`$: sb fir.nex -pt 'firSA2(5b|6a)'`
+
+#### Output 
     #NEXUS
     
     BEGIN TAXA;
@@ -61,7 +65,7 @@ One or more regex patterns.
         TREE fir1 = [&U] (firSA24a:1.0,(firSA25a:1.0,(firSA26b:3.0,firSA24b:1.0))):2.0;
     END;
     
-#### output tree
+#### Output tree
     #### fir1 ####
     /--------------------------------------------------------------------- firSA24a
     +                                                                              

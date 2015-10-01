@@ -8,7 +8,7 @@ The goal is to cover over 90% of the BuddySuite code base. We have selected [pyt
 - Instantiation tests: These ensure that the buddy class is operating correctly
 - List of buddy objects: Created from the list of resource files and is in the same order
 - Helper function tests
-- Main API function tests
+- Main API function tests (organized alphabetically by **method name**, not the short-form flags)
 - Command line UI tests
 
 Tests are arranged in alphabetical order where appropriate.
@@ -38,7 +38,7 @@ def test_add_feature_pattern():
     assert seqs_to_hash(tester) == '7330c5905e216575b8bb8f54db3a0610'
 ``` 
 
-The comparison hash on the right of the assert statement MUST come from your system's md5 program which has been fed the output of your new BuddySuite tool through a pipe.
+The comparison hash on the right of the assert statement MUST come from your system's md5 program which has been fed the output of your new BuddySuite tool through a pipe in your terminal window.
 
 ```bash
 $: sb Mnemiopsis_cds.fa --my_new_tool | md5

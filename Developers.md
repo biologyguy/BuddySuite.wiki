@@ -35,7 +35,7 @@ While not quite there yet, the goal is to cover over 90% of the BuddySuite code 
 If you are cloning the repository directly, you will not be getting all of the necessary dependencies to run the BuddySuite. Without exception, you must have access to [BioPython](http://biopython.org/wiki/Main_Page) in your python PATH. While the most current stable release of BioPython (16.5) will suffice for running BuddySuite tools, it has issues when dealing with SeqRecord features that will cause some unit tests to fail. We highly recommend grabbing the [development version of BioPython from GitHub](https://github.com/biopython/biopython). All other dependencies are module specific (listed below), so feel free to pick and choose depending on which module you are developing.
 
 ####SeqBuddy
-Select BLAST binaries (blastcmd, blastp, and blastn) from the [NCBI C++ tool kit](http://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/) are required for several tools in SeqBuddy. Copies of these are are included in the BuddySuite repo, so just copy them from /workshop/build_dir/blast_binaries to somewhere in your PATH.
+Select BLAST binaries (blastcmd, blastp, and blastn) from the [NCBI C++ tool kit](http://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/) are required for several tools in SeqBuddy. Copies of these are are included in the BuddySuite repo, so just copy them from /workshop/build_dir/blast_binaries to [somewhere in your PATH](https://quickleft.com/blog/command-line-tutorials-path/).
 
 ####AlignBuddy
 AlignBuddy wraps the following third party alignment programs: 

@@ -1,4 +1,4 @@
-## --split_polys, -sp
+## --split_polytomies, -sp
 
 ### Description
 Breaks up all polytomies so each node is bifurcated. The shape of the new subtree created from a polytomy is randomly determined and the distance between the new nodes is kept very small.

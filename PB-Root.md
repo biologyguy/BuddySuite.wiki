@@ -1,8 +1,7 @@
-## --unroot, -ur
+## --root, -rt
 
 ### Description
 When a predefined outgroup is included in a tree, that tree can be 'rooted' to reflect the most basal common ancestor shared among the included taxa. If the basal state cannot be inferred, than trees should be retained in an unrooted state. The `root` function will root/re-root a tree at its midpoint or at specified nodes. 
-
 
 ### Arguments
 #### Taxa label(s) ( _str_ )

@@ -1,7 +1,7 @@
 ## --split_polys, -sp
 
 ### Description
-Randomly resolve polytomies in the trees.
+Breaks up all polytomies so each node is bifurcated. The shape of the new subtree created from a polytomy is randomly determined and the distance between the new nodes is kept very small.
 
 ### Examples
 #### input file: polytomy.newick
@@ -22,15 +22,16 @@ Randomly resolve polytomies in the trees.
 `$: sb fir.nex -sp`
 
 #### output 
-    `(A:1.0,(C:1.0,(B:1.0,D:1.0)):1.0):1.0;`
+    `(A:1.0,(D:1.0,(C:1.0,B:1.0):1e-06):1.0):1.0;`
 
 #### output tree
-    #### tree_1 ####
-    /---------------------------------------------------------------------------- A
-    +                                                                              
-    |                        /--------------------------------------------------- C
-    \------------------------+                                                     
-                             |                         /------------------------- B
-                             \-------------------------+                           
-                                                       \------------------------- D
-                                                                                   
+```tree
+#### tree_1 ####
+/---------------------------------------------------------------------------------------- A
++
+|                            /----------------------------------------------------------- D
+\----------------------------+
+                             |                             /----------------------------- C
+                             \-----------------------------+
+                                                           \----------------------------- B
+```                                                                                   

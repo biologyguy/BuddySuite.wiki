@@ -144,5 +144,5 @@ def test_order_features_alphabetically_ui(capsys):
     test_in_args.order_features_alphabetically = [True]
     Sb.command_line_ui(in_args, Sb._make_copy(sb_objects[0]), skip_exit=True)
     out, err = capsys.readouterr()
-    assert command_line_output_hash(out) == 'b831e901d8b6b1ba52bad797bad92d14'
+    assert string2hash(out) == 'b831e901d8b6b1ba52bad797bad92d14'
 ```

@@ -1,9 +1,25 @@
-# --add_feature, -af
+# --annotate, -ano
 
 ### Description
-Add a feature (annotation) to selected sequences.
+The GenBank and EMBL flat file formats allow for rich annotation of sequences within their [specification](http://www.insdc.org/files/feature_table.html). 
 
-The parameters are as follows:
+### Arguments
+The first two arguments are required and their order matters. The remaining arguments are optional; `annotate` will automatically detect the order in which they are being passed in. 
+
+#### New feature type ( _str_ )
+Any feature type (or 'key') can be specified, but only 16 characters will be printed to GenBank/EMBL format. Furthermore, to comply with the strict GenBank/EMBL specification, you must select from a [set of approved feature keys](http://www.insdc.org/files/feature_table.html#7.2). A warning will be printed if choosing keys outside of the specification, which can be silenced with the -q flag.
+
+#### Location ( _str_ )
+The start and end positions of the new feature should be passed in as a single string in the format 'start-end'. If the feature is compound (e.g., the coding sequence within a whole gene), multiple locations can be combined into a single string in the format 'start1-end1,start2-end2,start3-end3,...'.
+
+#### Strand ( _str_ )
+**Optional**. If working with DNA, you can specify which strand the feature is on with the '+' (sense) or '-' (anti-sense) characters.
+
+#### Qualifiers ( _str_ )
+**Optional**. Qualifiers are additional information or sub-features. The number and length of qualifiers is not restricted, although each key in the [GenBank/EMBL specification](http://www.insdc.org/files/feature_table.html#7.2) has a set group of approved qualifiers. Qualifiers are represented in the form 'qualifier_name=information', and any number of qualifiers can be specified.
+
+#### Specify records ( _regular expression_ )
+**Optional**. Specify which sequence(s) the new feature should be applied to. The [pull_recs](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-records) function is used to get the subset of sequences that will be affected, and [regular expressions](https://docs.python.org/2/library/re.html) are understood. Multiple regular expressions can be passed in if desired.
 
 **Type** (string): Specifies what kind of feature is being added.
 
@@ -12,8 +28,6 @@ The parameters are as follows:
 **Strand** (string, +/-): Specifies which strand the annotation applies to (none if omitted)
 
 **Qualifiers** (string, "foo=bar,hello=world...): Adds qualifiers to the annotation (none if omitted)
-
-**Pattern** (regex string): Specifies which sequences to annotate (all if omitted)
 
 
 The Type and Location parameters are required, but the rest are optional. However, the arguments must still be inputted in the right order (this is a software limitation we cannot fix).

@@ -5,7 +5,7 @@ Return the average length of all sequences.
 
 ### Argument
 #### 'clean'
-Pass in the word 'clean' to remove all non-sequence characters (e.g., gaps) from the sequence before calculating average length.
+**Optional**. Pass in the word 'clean' to remove all non-sequence characters (e.g., gaps) from the sequence before calculating average length.
 
 ### Examples
 #### Input file: Drosophila.nex

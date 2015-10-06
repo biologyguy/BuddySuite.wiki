@@ -4,7 +4,7 @@
 Convert RNA to cDNA.
 
 ### Example
-#### input file: Mle-Panxα2.gb
+#### Input file: Mle-Panxα2.gb
     LOCUS       Mle-Panxα2              1314 bp    RNA              UNA 02-JAN-2015
     DEFINITION  cDNA - ML25998a.
     ACCESSION   Mle-Panxα2
@@ -53,10 +53,10 @@ Convert RNA to cDNA.
          1261 gggguaggga cuaaagggcg acacggucug ucuuuugugg acucaaccgu guga
     //
 
-#### usage
+#### Usage
 `$: sb sequences.fa -r2d`
 
-#### output
+#### Output
     LOCUS       Mle-Panxα2              1314 bp    DNA              UNA 02-JAN-2015
     DEFINITION  cDNA - ML25998a.
     ACCESSION   Mle-Panxα2

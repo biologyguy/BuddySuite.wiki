@@ -3,12 +3,12 @@
 ### Description
 Return the average length of all sequences. 
 
-### Modifiers
-#### --params/-p 'clean'
+### Argument
+#### 'clean'
 Pass in the word 'clean' to remove all non-sequence characters (e.g., gaps) from the sequence before calculating average length.
 
 ### Examples
-#### input file: Drosophila.nex
+#### Input file: Drosophila.nex
     #NEXUS
     begin data;
         dimensions ntax=8 nchar=316;
@@ -25,14 +25,14 @@ Pass in the word 'clean' to remove all non-sequence characters (e.g., gaps) from
     ;
     end;  
 
-#### usage example 1
+#### Usage example 1
 `$: sb Drosophila.nex -asl`
 
-#### output 
+#### Output 
 `316.0`
 
-#### usage example 2
-`$: sb Drosophila.nex -asl -p clean`
+#### Usage example 2
+`$: sb Drosophila.nex -asl clean`
 
-#### output
+#### Output
 `289.38`

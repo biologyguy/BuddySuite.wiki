@@ -3,8 +3,8 @@
 ### Description
 Perform an all-by-all blast among sequences, using the blast2seq method. The results are returned as a tab delimited list of the top hit from each sequence pair (if any), and the headings include %ID, hit length, E-value, and bit-score. No sequences are returned.
 
-### Examples
-#### input file: Drosophila.nex
+### Example
+#### Input file: Drosophila.nex
     #NEXUS
     begin data;
         dimensions ntax=4 nchar=316;
@@ -17,10 +17,10 @@ Perform an all-by-all blast among sequences, using the blast2seq method. The res
     ;
     end;
 
-#### usage example 1
+#### Usage example
 `$: sb Drosophila.nex -bl2s`
 
-#### output 
+#### Output 
     #query	subject		%_ident	length	evalue	bit_score
     Dme-Panxδ3	Dme-Panxδ1	42.32	293	2e-77	228
     Dme-Panxδ2	Dme-Panxδ1	50.48	311	1e-119	338

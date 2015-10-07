@@ -128,7 +128,7 @@ Merge multiple copies of sequence records together, combining their feature list
     
 
 #### Usage example
-`$: sb Panx_TMDs.gb Panx_prosite_scan.gb -cf`
+`$: sb Panx_TMDs.gb Panx_prosite_scan.gb -mrg`
     
 #### Output
 ```genbank

@@ -1,21 +1,28 @@
 ## --blast, -bl
 
 ### Description
-Query a local BLAST database with input sequences, and return the entire sequence of all hits. The BLAST databases must be made with the [NCBI C++ toolkit](http://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/) `makeblastdb` program, using the -parse_seqids option. The blastdb should consist of six files with the following extensions (the 'p' is for protein and 'n' is for nucleotide): .(p/n)hr, .(p/n)in, .(p/n)og, .(p/n)sd, .(p/n)si, .(p/n)sq. 
+BLAST is a local alignment algorithm commonly used to search large collections of sequences for likely homologs to a query sequence. The SeqBuddy blast tool searches a pre-existing blast database with all input sequences and returns the matches as a new sequence file. The BLAST databases must be made with the [NCBI C++ toolkit](http://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/) `makeblastdb` program, using the -parse_seqids option.
 
-The blastp and blastn binaries must be present on your system for this to work. SeqBuddy uses the following parameters when it calls the blast executable:
+To make a blast database from the command line:
+```bash
+$: makeblastdb -in path/to/fasta_file -out db_name -dbtype {nucl, prot} -parse_seqids 
+```
 
-`-num_threads 4 -evalue 0.01 -outfmt 6`
+At the moment, the SeqBuddy blast tool uses hard coded parameters when it calls the blast executable, but adding custom parameters is on the ToDo list. The following command is an example of how blastn would be called by SeqBuddy:
 
-### Positional argument
-Path to the desired blastdb. Any of the individual database files can be referenced, or use the database name without an extension.
+```bash
+blastn -db database -query in_file.fa -out temp.txt -num_threads 4 -evalue 0.01 -outfmt 6
+```
 
-### Modifier
-#### --params/-p '/path/to/blast(n/p)'
-If SeqBuddy can't find the blast binary in your $PATH, you can explicitly set it with -p. The binary must still be *called* blastp or blastn, however.
+### Dependencies
+blastn, blastp, and blastdbcmd binaries, from the [NCBI C++ toolkit] (http://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/) must be present in your system path.
 
-### Examples
-#### input file: Drosophila.nex
+### Argument
+#### Path to BLAST database ( _str_ )
+BLAST databases consist of 6 separate files; provide a relative or absolute path to any of these files or the base name of all files.
+
+### Example
+#### Input file: Drosophila.nex
     #NEXUS
     begin data;
         dimensions ntax=8 nchar=316;
@@ -32,7 +39,14 @@ If SeqBuddy can't find the blast binary in your $PATH, you can explicitly set it
     ;
     end;    
 
-#### usage example 1
+#### Database directory
+```bash
+$: ls path/to/blastdb
+>>> Abacion_magnum.nex  Abacion_magnum.nhr  Abacion_magnum.nin  Abacion_magnum.nog
+>>> Abacion_magnum.nsd  Abacion_magnum.nsi  Abacion_magnum.nsq
+```
+
+#### Usage example
 `$: sb Drosophila.nex -bl /path/to/blastdb/Abacion_magnum`
 
 #### output 

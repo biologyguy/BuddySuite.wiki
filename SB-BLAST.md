@@ -11,7 +11,7 @@ $: makeblastdb -in path/to/fasta_file -out db_name -dbtype {nucl, prot} -parse_s
 At the moment, the SeqBuddy blast tool uses hard coded parameters when it calls the blast executable, but adding custom parameters is on the ToDo list. The following command is an example of how blastn would be called by SeqBuddy:
 
 ```bash
-blastn -db database -query in_file.fa -out temp.txt -num_threads 4 -evalue 0.01 -outfmt 6
+$: blastn -db database -query in_file.fa -out temp.txt -num_threads 4 -evalue 0.01 -outfmt 6
 ```
 
 ### Dependencies

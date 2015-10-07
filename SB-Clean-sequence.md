@@ -1,7 +1,7 @@
 ## --clean_seq, -cs
 
 ### Description
-Remove all non-sequence characters from input. This will include any spaces, numbers, gap characters (e.g. '-'), stop characters (e.g. '*'), etc. Passing in the word 'strict' will also remove any ambiguous characters from nucleotide sequences.
+Remove all non-sequence characters from input. This will include any spaces, numbers, gap characters (e.g. '-'), stop characters (e.g. '*'), etc. Passing in the word 'strict' will also remove most ambiguous characters from nucleotide sequences.
 
 **Nucleotide sequences**: ATGCURYWSMKHBVDNX will be retained. If 'strict' is specified, only ATGCXNU will be retained.
 

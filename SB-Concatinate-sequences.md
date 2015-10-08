@@ -1,9 +1,11 @@
 ## --concat_seqs, -cts
 
 ### Description
-Concatenate multiple sequences into a single record.
+Concatenate multiple sequences into a single record. If the sequence is output in GenBank (default) or EMBL format, the position of each input sequence will be annotated in the new record. 
 
-The default output format is genbank, which is able to keep track of where each sequence is positioned in the concatination, but this can be overriden using the -o flag. See below for an example.  
+### Argument
+#### clean ( _str_ )
+Passing in the word 'clean' will strip any non-sequence characters before concatenation using the [clean_seq](https://github.com/biologyguy/BuddySuite/wiki/SB-Clean-sequence) command. 
 
 ### Examples
 #### Input file: Drosophila.fa
@@ -104,13 +106,13 @@ The default output format is genbank, which is able to keep track of where each 
 ```nexus
 #NEXUS
 begin data;
-	dimensions ntax=4 nchar=401;
+	dimensions ntax=4 nchar=656;
 	format datatype=protein missing=? gap=-;
 matrix
-'Mle-Panxα12'  mvidilsgfkgitpfkgitlddgwdqinrsfmfvlcvlmgtvvtvrqyaggiiscdgftkysgsfsedycwtqglytikeaydlltmnvpypgvipedmptcierelinggrvscpdpetvkpptrvyhlwyqwvpfyfwlaaaafffpyliykhfgvgdlkpliqmlhnpivdegdqncmaekasmwlfyklnvfmnentifailtekhrlffivmlvkvlyliisilalyltdemfhigsfvsygsewatslpegdnettlvkdklfpkmvaceikrwgptgleeeqgmcvlapnvinqylflilwfaiifciacnclsvlfaltklvfvlgsykrllasaflkdelhykhmffnigtsgrvllqivatnvsprvfesimanlatkliaerlkgngkgs
-'Mle-Panxα10A' mrlsekstsedcarrwgitiddgwdqlnrsfmfgllvvmgttvtvrqytgsviscdgfkkfgstfaedycwtqgqytvlegydqpnqnipypgifpeelshclsedlingtrlkcpdpdqllsptrishlwyqwvpfyfwlaaaaffmpyllyknfgigdikplvrflhnpvesdqelkkmtdkaatwlfykfdlymseqsllasltnkhglglsvvfvkilyaavsfgcflltadmfsigdfktygsewinklklednlateekdklfpkmvacevkrwgasgieeeqgmcvlapnvinqylflilwfclvfvmfcnivsifaslikllftygsyrrllstaflrddsaikhmyfnvgssgrlilhvlanntaprvfedilltlapkliqrklrak----
-'Mle-Panxα3'   lllgslgtiknlsifkdlslddwldqmnrtfmflllcfmgtivavsqytgkniscdgftkfgedfsqdycwtqglytikeaydlpesqipypgiipenvpacrehalknggkivcppedqvkpltrarhlwyqwipfyfwviapvfylpymfvkrmgldrmkpllkimsdhcttetpseeiivkcadwvynsivdrlsegsswtswrnrhglglavlvskfmylggsvlvmmmttlmfqvgdfktygiewlrqfpnpenystsvkhklfpkmvaceikrwgttgleeengmcvlapnviyqyiflimwfalaitictnfgniffylfkltatrytynklvatgfshkhpgwkfmyyrigtsgrvllnivaqntnpiifgaimekltpsvikhlrighvpge
-'Mle-Panxα1'   mifeicqeikraqscrkfaidgpfdwtnriimptlmviccflqtftfmfgsniscigfeklernfveeycwtqgiytskaaynmp-lhtpypgivpeydpvtqkywlpcg----------veeedkayhlwyqwvpfyflavavgyylpflilkgsklhqvkplitylmnqrnletdpnhlvgklshwifrqlvsrfaatstirmywhdwglvllvcsvkilyltvslihlfatakmfhignwftygimfarr---snshtthvkdvffpkmvackietwsftgknhlhgmcvlalnvmnqylflivwyvnviiiflnsisciytivkfcspnivhhrivnssslddhhdftrmfgyvgpsgriilakmsehmpgymlkqvakkvtekidieneknrgrap
+'Mle-Panxα10A' -mrlsekstshdckacitrshnedcarrwgitiddgwdqlnrsfmfgllvvmgttvtvr-qytgsviscdgfkkfg--stfaedycwtqgqytvlegydqpnqnipcplpaafapypgifpeelshclvgarkagqsedlingtrlkcpdpdqllsptrishlwyqwvpfyfwlaaaaffmpyllyknfgigdikplvrflhn--pvesdqelkkmtdkaatwlfykfdlymseqsllasltnkhglglsvvfvkilyaavsfgcflltadmfsigdfktygsewinklklednlateekdklfpkmvacevkrwgasgieeeqgmcvlapnvinqylflilwfclvfvmfcnivsifaslikllftygsyrrllsta-flrddsa---ikhmyfnvgssgrlilhvlanntaprvfedilltlapkliqrkl-rak------------------------------------------------------------------------------------------------------------------------------------------------------dy------------------------------------------------------------------d
+'Mle-Panxα7A'  -mgveilfpi----------inratapiksvniddlssqlnrtfmfylsltfaititirqqlggayiacdgfsrdeeyerfaeewcwssgiytikeayemsnrvsp---------ypgiipenlpaci--------emelisggrvecpeekdvkpftriyqswypfvmfyywltalmfflpyqlykvfgfedvkavvamlqn--pvedgfekkelikrgsvwlylkstmtlsnpsvyssfivkhslafyaltvkvmylgntllmywlthkmfkfgsfaeygllwdtrnp-lnnvqslvqeklfpkvaacevkrfgasgleedqgmcmlalnvlnqylflifwfcllfvtivntisllltllniispcfmlqqfllas-sldrspavgvisklyldcgsslrfimtifawnvdpklfgeilvqlnsllakdespraevlkrrskkvkvpsprkpkllfheeikkklikrterkddnltnftnmskiskkfeglkkrnllqtksiinvsvpkkmseleveedfiltpteesgiqnnpdtkyaqedvldseyvvveqsvpetmteqesveesvpeiskaeqeggssdhidveetppasdvdrevnspivqheyqvqidlvsddgsahrlssdealfplripivklngdvlslrseslq
+'Mle-Panxα3'   mlllgslgti------------knlsifkdlslddwldqmnrtfmflllcfmgtivavs-qytgkniscdgftkfg--edfsqdycwtqglytikeaydlpesqip---------ypgiipenvpacr--------ehalknggkivcppedqvkpltrarhlwyqwipfyfwviapvfylpymfvkrmgldrmkpllkimsdyyhcttetpseeiivkcadwvynsivdrlsegsswtswrnrhglglavlvskfmylggsvlvmmmttlmfqvgdfktygiewlrqfpnpenystsvkhklfpkmvaceikrwgttgleeengmcvlapnviyqyiflimwfalaitictnfgniffylfkltatrytynklvatghfshkhpg---wkfmyyrigtsgrvllnivaqntnpiifgaimekltpsvikhlr-ighvpge-------------------------------------------------------------------------------------------------------yltdpa----------------------------------------------------------------------------------------------------------
+'Mle-Panxα6'   -mlleilanf------------kgatpfkeivlddkwdqinrcymfllcvifgtvvtfr-qytggiiacdgltkfs--aafaedycwtqglytikeaydivdnslp---------ypgllpedappcl--------srrlvsggriecppadlyleptrvhhtwyqwipfyfwvisiafigpyivykqlgvnelkpilamlhn--pvdgddvtkdqiskvsrwlaiklnifiqekstyakitqshrmfilifltkifylgvslatmyftdtmfesgryltygsewfasldkqsnytsfvrdrlfpkmvaceikrwgpsgmeeeqgmcvlapnvmnqylflifwfalvftifsntfsiffsvsthcfidggyqrfiqsc-flkensk---lkfiyfncgttgrtylhliaknvnprifeqliiklsadlveekn-kqhlkgskd-----------------------------------------------------------------------------------------------------ilv-------------------------------------------------------------------------------------------------------------
 ;
 end;
 ```
@@ -120,7 +122,7 @@ end;
 
 #### Output
 ```
-LOCUS       concatination           1586 aa                     UNK 01-JAN-1980
+LOCUS       concatination           1870 aa                     UNK 01-JAN-1980
 DEFINITION
 ACCESSION   concatination
 VERSION     concatination
@@ -129,37 +131,42 @@ SOURCE      .
   ORGANISM  .
             .
 FEATURES             Location/Qualifiers
-     Mle-Panxα12     1..401
-     Mle-Panxα10A    402..798
-     Mle-Panxα3      799..1199
-     Mle-Panxα1      1200..1586
+     Mle-Panxα10A    1..429
+     Mle-Panxα7A     430..1053
+     Mle-Panxα3      1054..1464
+     Mle-Panxα6      1465..1870
 ORIGIN
-        1 mvidilsgfk gitpfkgitl ddgwdqinrs fmfvlcvlmg tvvtvrqyag giiscdgftk
-       61 ysgsfsedyc wtqglytike aydlltmnvp ypgvipedmp tciereling grvscpdpet
-      121 vkpptrvyhl wyqwvpfyfw laaaafffpy liykhfgvgd lkpliqmlhn pivdegdqnc
-      181 maekasmwlf yklnvfmnen tifailtekh rlffivmlvk vlyliisila lyltdemfhi
-      241 gsfvsygsew atslpegdne ttlvkdklfp kmvaceikrw gptgleeeqg mcvlapnvin
-      301 qylflilwfa iifciacncl svlfaltklv fvlgsykrll asaflkdelh ykhmffnigt
-      361 sgrvllqiva tnvsprvfes imanlatkli aerlkgngkg smrlseksts edcarrwgit
-      421 iddgwdqlnr sfmfgllvvm gttvtvrqyt gsviscdgfk kfgstfaedy cwtqgqytvl
-      481 egydqpnqni pypgifpeel shclsedlin gtrlkcpdpd qllsptrish lwyqwvpfyf
-      541 wlaaaaffmp yllyknfgig dikplvrflh npvesdqelk kmtdkaatwl fykfdlymse
-      601 qsllasltnk hglglsvvfv kilyaavsfg cflltadmfs igdfktygse winklkledn
-      661 lateekdklf pkmvacevkr wgasgieeeq gmcvlapnvi nqylflilwf clvfvmfcni
-      721 vsifaslikl lftygsyrrl lstaflrdds aikhmyfnvg ssgrlilhvl anntaprvfe
-      781 dilltlapkl iqrklrakll lgslgtiknl sifkdlsldd wldqmnrtfm flllcfmgti
-      841 vavsqytgkn iscdgftkfg edfsqdycwt qglytikeay dlpesqipyp giipenvpac
-      901 rehalknggk ivcppedqvk pltrarhlwy qwipfyfwvi apvfylpymf vkrmgldrmk
-      961 pllkimsdhc ttetpseeii vkcadwvyns ivdrlsegss wtswrnrhgl glavlvskfm
-     1021 ylggsvlvmm mttlmfqvgd fktygiewlr qfpnpenyst svkhklfpkm vaceikrwgt
-     1081 tgleeengmc vlapnviyqy iflimwfala itictnfgni ffylfkltat rytynklvat
-     1141 gfshkhpgwk fmyyrigtsg rvllnivaqn tnpiifgaim ekltpsvikh lrighvpgem
-     1201 ifeicqeikr aqscrkfaid gpfdwtnrii mptlmviccf lqtftfmfgs niscigfekl
-     1261 ernfveeycw tqgiytskaa ynmplhtpyp givpeydpvt qkywlpcgve eedkayhlwy
-     1321 qwvpfyflav avgyylpfli lkgsklhqvk plitylmnqr nletdpnhlv gklshwifrq
-     1381 lvsrfaatst irmywhdwgl vllvcsvkil yltvslihlf atakmfhign wftygimfar
-     1441 rsnshtthvk dvffpkmvac kietwsftgk nhlhgmcvla lnvmnqylfl ivwyvnviii
-     1501 flnsisciyt ivkfcspniv hhrivnsssl ddhhdftrmf gyvgpsgrii lakmsehmpg
-     1561 ymlkqvakkv tekidienek nrgrap
+        1 mrlsekstsh dckacitrsh nedcarrwgi tiddgwdqln rsfmfgllvv mgttvtvrqy
+       61 tgsviscdgf kkfgstfaed ycwtqgqytv legydqpnqn ipcplpaafa pypgifpeel
+      121 shclvgarka gqsedlingt rlkcpdpdql lsptrishlw yqwvpfyfwl aaaaffmpyl
+      181 lyknfgigdi kplvrflhnp vesdqelkkm tdkaatwlfy kfdlymseqs llasltnkhg
+      241 lglsvvfvki lyaavsfgcf lltadmfsig dfktygsewi nklklednla teekdklfpk
+      301 mvacevkrwg asgieeeqgm cvlapnvinq ylflilwfcl vfvmfcnivs ifaslikllf
+      361 tygsyrrlls taflrddsai khmyfnvgss grlilhvlan ntaprvfedi lltlapkliq
+      421 rklrakdydm gveilfpiin ratapiksvn iddlssqlnr tfmfylsltf aititirqql
+      481 ggayiacdgf srdeeyerfa eewcwssgiy tikeayemsn rvspypgiip enlpacieme
+      541 lisggrvecp eekdvkpftr iyqswypfvm fyywltalmf flpyqlykvf gfedvkavva
+      601 mlqnpvedgf ekkelikrgs vwlylkstmt lsnpsvyssf ivkhslafya ltvkvmylgn
+      661 tllmywlthk mfkfgsfaey gllwdtrnpl nnvqslvqek lfpkvaacev krfgasglee
+      721 dqgmcmlaln vlnqylflif wfcllfvtiv ntisllltll niispcfmlq qfllassldr
+      781 spavgviskl yldcgsslrf imtifawnvd pklfgeilvq lnsllakdes praevlkrrs
+      841 kkvkvpsprk pkllfheeik kklikrterk ddnltnftnm skiskkfegl kkrnllqtks
+      901 iinvsvpkkm seleveedfi ltpteesgiq nnpdtkyaqe dvldseyvvv eqsvpetmte
+      961 qesveesvpe iskaeqeggs sdhidveetp pasdvdrevn spivqheyqv qidlvsddgs
+     1021 ahrlssdeal fplripivkl ngdvlslrse slqmlllgsl gtiknlsifk dlslddwldq
+     1081 mnrtfmflll cfmgtivavs qytgkniscd gftkfgedfs qdycwtqgly tikeaydlpe
+     1141 sqipypgiip envpacreha lknggkivcp pedqvkpltr arhlwyqwip fyfwviapvf
+     1201 ylpymfvkrm gldrmkpllk imsdyyhctt etpseeiivk cadwvynsiv drlsegsswt
+     1261 swrnrhglgl avlvskfmyl ggsvlvmmmt tlmfqvgdfk tygiewlrqf pnpenystsv
+     1321 khklfpkmva ceikrwgttg leeengmcvl apnviyqyif limwfalait ictnfgniff
+     1381 ylfkltatry tynklvatgh fshkhpgwkf myyrigtsgr vllnivaqnt npiifgaime
+     1441 kltpsvikhl righvpgeyl tdpamlleil anfkgatpfk eivlddkwdq inrcymfllc
+     1501 vifgtvvtfr qytggiiacd gltkfsaafa edycwtqgly tikeaydivd nslpypgllp
+     1561 edappclsrr lvsggriecp padlyleptr vhhtwyqwip fyfwvisiaf igpyivykql
+     1621 gvnelkpila mlhnpvdgdd vtkdqiskvs rwlaiklnif iqekstyaki tqshrmfili
+     1681 fltkifylgv slatmyftdt mfesgrylty gsewfasldk qsnytsfvrd rlfpkmvace
+     1741 ikrwgpsgme eeqgmcvlap nvmnqylfli fwfalvftif sntfsiffsv sthcfidggy
+     1801 qrfiqscflk ensklkfiyf ncgttgrtyl hliaknvnpr ifeqliikls adlveeknkq
+     1861 hlkgskdilv
 //
 ```

@@ -1,86 +1,14 @@
 ## --count_residues, -cr
 
 ### Description
-Returns a list of residues and their frequencies for each sequence in the file.
+Generate residue frequency tables
+
+### Argument
+#### concatenate ( _str_ )
+**Optional**. Pass in the word 'concatenate' (or a truncated version of the word, like 'concat' or 'con') to combine all sequences in the file to create a single frequency table.
 
 ### Examples
-#### Example 1
-##### input file: Mnemiopsis_pep.fa
-    >Mle-Panxα12 - ML25997a.
-    MVIDILSGFKGITPFKGITLDDGWDQINRSFMFVLCVLMGTVVTVRQYAGGIISCDGFTK
-    YSGSFSEDYCWTQGLYTIKEAYDLLTMNVPYPGVIPEDMPTCIERELINGGRVSCPDPET
-    VKPPTRVYHLWYQWVPFYFWLAAAAFFFPYLIYKHFGVGDLKPLIQMLHNPIVDEGDQNC
-    MAEKASMWLFYKLNVFMNENTIFAILTEKHRLFFIVMLVKVLYLIISILALYLTDEMFHI
-    GSFVSYGSEWATSLPEGDNETTLVKDKLFPKMVACEIKRWGPTGLEEEQGMCVLAPNVIN
-    QYLFLILWFAIIFCIACNCLSVLFALTKLVFVLGSYKRLLASAFLKDELHYKHMFFNIGT
-    SGRVLLQIVATNVSPRVFESIMANLATKLIAERLKGNGKGSV*
-    >Mle-Panxα9 - ML47742a.
-    MLDILSKFKGVTPFKGITIDDGWDQLNRSFMFVLLVVMGTTVTVRQYTGSVISCDGFKKF
-    GSTFAEDYCWTQGLYTVLEGYDQPSQNIPYPGLLPDEAPPCTPVRLKDGTRLKCPDPDQL
-    LSPTRISHLWYQWVPFYFWLAAAAFFMPYLLYKNFGMGDIKPLVRLLHNPVESDQELKKM
-    TDKAATWLFYKFDLYMSEQSLLASLTRKHGLGLSMVFVKILYAAVSFGCFLLTAEMFSIG
-    DFKTYGSEWIKKLKLEDNLATEEKDKLFPKMVACEVKRWGASGIEEEQGMCVLAPNVINQ
-    YLFLILWFCLVFVMFCNIVSIFASLIKLLFTYGSYRRLLSTAFLRDDSAIKHMYFNVGSS
-    GRLILHVLANNTAPRVFEDILLTLAPKLIQRKLRGNGKAL*
-
-##### usage example 1
-`$: sb Mnemiopsis_pep.fa -cr`
-
-##### output 
-    Mle-Panxα12
-    % Ambiguous: 0.0
-    % Negative: 16.42
-    % Positive: 9.95
-    A: 22
-    C: 11
-    D: 16
-    E: 21
-    F: 29
-    G: 28
-    H: 7
-    I: 31
-    K: 22
-    L: 46
-    M: 15
-    N: 16
-    P: 18
-    Q: 9
-    R: 11
-    S: 20
-    T: 22
-    V: 31
-    W: 9
-    X: 0
-    Y: 18
-    
-    Mle-Panxα9
-    % Ambiguous: 0.0
-    % Negative: 15.75
-    % Positive: 12.0
-    A: 23
-    C: 9
-    D: 21
-    E: 16
-    F: 29
-    G: 26
-    H: 5
-    I: 20
-    K: 28
-    L: 55
-    M: 13
-    N: 12
-    P: 19
-    Q: 12
-    R: 15
-    S: 24
-    T: 22
-    V: 25
-    W: 9
-    X: 0
-    Y: 17
-
-#### Example 2
-##### input file: Mnemiopsis_cds.fa
+##### Input file: Mnemiopsis_cds.fa
     >Mle-Panxα9 cDNA - ML47742a.
     ATGTTAGACATACTTTCAAAGTTTAAAGGAGTTACTCCTTTTAAAGGTATAACGATAGAT
     GACGGGTGGGATCAACTCAATCGGAGTTTTATGTTCGTCCTGCTCGTTGTCATGGGAACG
@@ -137,45 +65,72 @@ Returns a list of residues and their frequencies for each sequence in the file.
     CTTTTTCCGCTGCGGATCCCTATTGTGAAATTGAATGGCGATGTTCTGTCATTAAGATCC
     GAGAGTTTGCAGTAA
 
-##### usage example 2
+#### Usage example 1
     `$: sb Mnemiopsis_cds.fa -cr`
-##### output
-    Mle-Panxα9
-    % Ambiguous: 0.0
-    A: 304
-    T: 312
-    C: 305
-    G: 282
-    U: 0
-    B: 0
-    D: 0
-    H: 0
-    K: 0
-    M: 0
-    N: 0
-    R: 0
-    S: 0
-    V: 0
-    W: 0
-    X: 0
-    Y: 0
-    
-    Mle-Panxα7A
-    % Ambiguous: 0.0
-    A: 534
-    T: 505
-    C: 405
-    G: 431
-    U: 0
-    B: 0
-    D: 0
-    H: 0
-    K: 0
-    M: 0
-    N: 0
-    R: 0
-    S: 0
-    V: 0
-    W: 0
-    X: 0
-    Y: 0
+
+#### Output
+```text
+Mle-Panxα9
+A:	304	25.27 %
+C:	305	25.35 %
+G:	282	23.44 %
+T:	312	25.94 %
+
+Mle-Panxα7A
+A:	534	28.48 %
+C:	405	21.6 %
+G:	431	22.99 %
+T:	505	26.93 %
+```
+
+#### Input file: Mnemiopsis_pep.fa
+    >Mle-Panxα12 - ML25997a.
+    MVIDILSGFKGITPFKGITLDDGWDQINRSFMFVLCVLMGTVVTVRQYAGGIISCDGFTK
+    YSGSFSEDYCWTQGLYTIKEAYDLLTMNVPYPGVIPEDMPTCIERELINGGRVSCPDPET
+    VKPPTRVYHLWYQWVPFYFWLAAAAFFFPYLIYKHFGVGDLKPLIQMLHNPIVDEGDQNC
+    MAEKASMWLFYKLNVFMNENTIFAILTEKHRLFFIVMLVKVLYLIISILALYLTDEMFHI
+    GSFVSYGSEWATSLPEGDNETTLVKDKLFPKMVACEIKRWGPTGLEEEQGMCVLAPNVIN
+    QYLFLILWFAIIFCIACNCLSVLFALTKLVFVLGSYKRLLASAFLKDELHYKHMFFNIGT
+    SGRVLLQIVATNVSPRVFESIMANLATKLIAERLKGNGKGSV*
+    >Mle-Panxα9 - ML47742a.
+    MLDILSKFKGVTPFKGITIDDGWDQLNRSFMFVLLVVMGTTVTVRQYTGSVISCDGFKKF
+    GSTFAEDYCWTQGLYTVLEGYDQPSQNIPYPGLLPDEAPPCTPVRLKDGTRLKCPDPDQL
+    LSPTRISHLWYQWVPFYFWLAAAAFFMPYLLYKNFGMGDIKPLVRLLHNPVESDQELKKM
+    TDKAATWLFYKFDLYMSEQSLLASLTRKHGLGLSMVFVKILYAAVSFGCFLLTAEMFSIG
+    DFKTYGSEWIKKLKLEDNLATEEKDKLFPKMVACEVKRWGASGIEEEQGMCVLAPNVINQ
+    YLFLILWFCLVFVMFCNIVSIFASLIKLLFTYGSYRRLLSTAFLRDDSAIKHMYFNVGSS
+    GRLILHVLANNTAPRVFEDILLTLAPKLIQRKLRGNGKAL*
+
+#### Usage example 2
+`$: sb Mnemiopsis_pep.fa -cr 'concat'`
+
+#### Output 
+```text
+concatination
+% Hyrdophilic:	37.19
+% Hyrdophobic:	55.85
+% Negative:	11.69
+% Positive:	10.95
+% Uncharged:	77.11
+*:	2	0.25 %
+A:	45	5.6 %
+C:	20	2.49 %
+D:	37	4.6 %
+E:	37	4.6 %
+F:	58	7.21 %
+G:	54	6.72 %
+H:	12	1.49 %
+I:	51	6.34 %
+K:	50	6.22 %
+L:	101	12.56 %
+M:	28	3.48 %
+N:	28	3.48 %
+P:	37	4.6 %
+Q:	21	2.61 %
+R:	26	3.23 %
+S:	44	5.47 %
+T:	44	5.47 %
+V:	56	6.97 %
+W:	18	2.24 %
+Y:	35	4.35 %
+```

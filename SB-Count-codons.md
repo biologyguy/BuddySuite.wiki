@@ -1,11 +1,11 @@
 ## --count_codons, -cc
 
 ### Description
-Returns a list of residues and their frequencies for each sequence in the file.
+Generate a codon frequency table
 
 ### Examples
 #### Example 1
-##### input file: Mnemiopsis_cds.fa
+##### Input file: Mnemiopsis_cds.fa
     >Mle-Panxα9 cDNA - ML47742a.
     atgttagacatactttcaaagtttaaaggagttactccttttaaaggtataacgatagat
     gacgggtgggatcaactcaatcggagttttatgttcgtcctgctcgttgtcatgggaacg
@@ -18,10 +18,10 @@ Returns a list of residues and their frequencies for each sequence in the file.
     aagcctctcgtgagattactacacaatccagtagaatcagaccaggagttaaagaagatg
     acagacaaggctgcaacatggctgttctacaagtttgacctgtacatgagcgaacagtcg
 
-##### usage example 1
+##### Usage example 1
 `$: sb Mnemiopsis_cds.fa -cc`
 
-##### output 
+##### Output 
     #### Mle-Panxα9 ####
     Codon	Amino Acid	Num	Percent
     AAA	K	3	1.5

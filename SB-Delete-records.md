@@ -4,7 +4,7 @@
 Delete all sequences with IDs matching regular expression patterns. The remaining sequences are returned along with a list of IDs for the deleted sequences (the IDs are sent to stderr).
 
 ### Arguments
-#### Pattern [pattern ..] ( _regex_ )
+#### Pattern \[pattern ...\] ( _regex_ )
 One or more strings or [regular expressions](https://docs.python.org/3.4/library/re.html#regular-expression-syntax). To avoid issues with special characters, make a habit of adding 'single quotes' around the search term.
 
 #### Columns ( _int_ )

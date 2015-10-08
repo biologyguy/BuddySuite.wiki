@@ -1,20 +1,22 @@
 ## --delete_records, -dr
 
 ### Description
-Delete all sequences with IDs containing a regular expression pattern match. The remaining sequences are returned to stdout, and a list of the deleted sequences are sent to stderr.
+Delete all sequences with IDs matching regular expression patterns. The remaining sequences are returned along with a list of IDs for the deleted sequences (the IDs are sent to stderr).
 
-### Positional argument
-A simple string or [regular expression](https://docs.python.org/3.4/library/re.html#regular-expression-syntax). To avoid issues with special characters, make a habit of adding 'single quotes' around the search term.
+### Arguments
+#### Pattern [pattern ..] ( _regex_ )
+One or more strings or [regular expressions](https://docs.python.org/3.4/library/re.html#regular-expression-syntax). To avoid issues with special characters, make a habit of adding 'single quotes' around the search term.
 
-### Modifiers
-#### --params/-p
-An integer can be passed in to specify how many columns the deleted ids should be arranged in.
+#### Columns ( _int_ )
+**Optional**. The list of deleted IDs sent to stderr will be output as a single column by default. An integer passed in as the final argument will change the number of output columns.
 
+
+### Modifier
 #### --quiet/-q
 Suppress the stderr list of deleted IDs.
 
 ### Examples
-#### input file: C-terms.fa
+#### Input file: C-terms.fa
     >Dme-Panxδ1
     YKLLGSLKSYLKWQIQTDNAVFRLHNSFTTVLLLTCSLIITATQYVGQPI
     >Dme-Panxδ2
@@ -32,10 +34,10 @@ Suppress the stderr list of deleted IDs.
     >Mle-Panxα9 cDNA - ML47742a.
     MLDILSKFKGVTPFKGITIDDGWDQLNRSFMFVLLVVMGTTVTVRQYTGS
 
-#### usage example 1
+#### Usage example 1
 `$: sb C-terms.fa -dr 'Dme'`
 
-#### output 
+#### Output 
     # ####################### Deleted records ######################## #
     Dme-Panxδ1
     Dme-Panxδ2
@@ -51,10 +53,10 @@ Suppress the stderr list of deleted IDs.
     >Mle-Panxα9 cDNA - ML47742a.
     MLDILSKFKGVTPFKGITIDDGWDQLNRSFMFVLLVVMGTTVTVRQYTGS
 
-#### usage example 2
-`$: sb C-terms.fa -dr '.*Panx[αδ][1-2]' -p 3`
+#### Usage example 2
+`$: sb C-terms.fa -dr '.*Panx[αδ][1-2]' 3`
 
-#### output 
+#### Output 
     # ####################### Deleted records ######################## #
     Dme-Panxδ1	Dme-Panxδ2	Mle-Panxα1
     # ################################################################ #
@@ -69,10 +71,10 @@ Suppress the stderr list of deleted IDs.
     >Mle-Panxα9 cDNA - ML47742a.
     MLDILSKFKGVTPFKGITIDDGWDQLNRSFMFVLLVVMGTTVTVRQYTGS
 
-#### usage example 3
+#### Usage example 3
 `$: sb C-terms.fa -dr 'Mle' -q`
 
-#### output
+#### Output
     >Dme-Panxδ1
     YKLLGSLKSYLKWQIQTDNAVFRLHNSFTTVLLLTCSLIITATQYVGQPI
     >Dme-Panxδ2

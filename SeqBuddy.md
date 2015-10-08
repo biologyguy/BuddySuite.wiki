@@ -29,7 +29,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [count_residues](https://github.com/biologyguy/BuddySuite/wiki/SB-Count-residues) | -cr | None | Generate a table of sequence compositions.
 [delete_features](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-features) | -df | \<regex\> [regex ...] | Remove specified features from all records
 [delete_large](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-large) | -dlg | \<threshold (int)\> | Delete sequences with length above threshold
-[delete_metadata](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-metadata) | -dm | None | Remove meta-data from file (only id is retained)
+[delete_metadata](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-metadata) | -dm | None | Remove meta-data from file (only IDs are retained)
 [delete_records](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-records) | -dr | \<regex\> [regex ...] | Remove records from a file (deleted IDs are sent to stderr)
 [delete_repeats](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-repeats) | -drp | None | Strip repeat records (ids and/or identical sequences)
 [delete_small](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-small) | -dsm | \<threshold (int)\> | Delete sequences with length below threshold

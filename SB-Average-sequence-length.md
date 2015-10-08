@@ -5,7 +5,7 @@ Return the average length of all sequences.
 
 ### Argument
 #### 'clean'
-**Optional**. Pass in the word 'clean' to remove all non-sequence characters (e.g., gaps) from the sequence before calculating average length.
+**Optional**. Pass in the word 'clean' to run the [clean_seq](https://github.com/biologyguy/BuddySuite/wiki/SB-Clean-sequence) tool to remove all non-sequence characters (e.g., gaps) from the sequence before calculating average length.
 
 ### Examples
 #### Input file: Drosophila.nex

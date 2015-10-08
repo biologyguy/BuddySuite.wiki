@@ -23,7 +23,6 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [bl2seq](https://github.com/biologyguy/BuddySuite/wiki/SB-Blast-2-seqs) | -bl2s | None | All-by-all blast among sequences using bl2seq. Only Returns top hit from each search
 [blast](https://github.com/biologyguy/BuddySuite/wiki/SB-BLAST) | -bl | \<BLAST database\> | BLAST your sequence file using common blast settings, return the hits from blastdb
 [clean_seq](https://github.com/biologyguy/BuddySuite/wiki/SB-Clean-sequence) | -cs | None | Strip out non-sequence characters, such as stops (*) and gaps (-)
-[combine_features](https://github.com/biologyguy/BuddySuite/wiki/SB-Combine-features) | -cf | None | Takes the features in two files and combines them for each sequence
 [complement](https://github.com/biologyguy/BuddySuite/wiki/SB-Complement) | -cmp | None | Return complement of nucleotide sequence
 [concat_seqs](https://github.com/biologyguy/BuddySuite/wiki/SB-Concatinate-sequences) | -cts | ['clean'] | Concatenate a bunch of sequences into a single solid string
 [count_codons](https://github.com/biologyguy/BuddySuite/wiki/SB-Count-codons) | -cc | ['concatenate'] | Return codon frequency statistics.

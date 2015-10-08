@@ -16,10 +16,10 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 ### Functions
 *Function* | *Flag* | *Parameters* | *Brief Description*
 ---------- | -------- | ---------- | ----------
-[annotate](https://github.com/biologyguy/BuddySuite/wiki/SB-Annotate) | -ano | \<name\> \<location\> \<strand\> \<qualifiers\> \<regex_pattern\> | Add a feature (annotation) to selected sequences.
+[annotate](https://github.com/biologyguy/BuddySuite/wiki/SB-Annotate) | -ano | \<name\> \<location\> [strand] [qualifiers] [regex_pattern] | Add a feature (annotation) to selected sequences.
 [ave_seq_length](https://github.com/biologyguy/BuddySuite/wiki/SB-Average-sequence-length) | -asl | ['clean'] | Find the average length of all sequences in an input file
 [back_transcribe](https://github.com/biologyguy/BuddySuite/wiki/SB-Back-transcribe) | -r2d | None | Convert RNA sequences to DNA
-[back_translate](https://github.com/biologyguy/BuddySuite/wiki/SB-Back-translate) | -btr | None | Convert amino acid sequences into codons. Select mode/species with -p flag \['random', 'optimized'\] \['human', 'mouse', 'yeast', 'ecoli'\]
+[back_translate](https://github.com/biologyguy/BuddySuite/wiki/SB-Back-translate) | -btr | None | Convert amino acid sequences into codons. Select mode/species with -p flag [{'random', 'optimized'}] [{'human', 'mouse', 'yeast', 'ecoli'}]
 [bl2seq](https://github.com/biologyguy/BuddySuite/wiki/SB-Blast-2-seqs) | -bl2s | None | All-by-all blast among sequences using bl2seq. Only Returns top hit from each search
 [blast](https://github.com/biologyguy/BuddySuite/wiki/SB-BLAST) | -bl | \<BLAST database\> | BLAST your sequence file using common blast settings, return the hits from blastdb
 [clean_seq](https://github.com/biologyguy/BuddySuite/wiki/SB-Clean-sequence) | -cs | None | Strip out non-sequence characters, such as stops (*) and gaps (-)
@@ -27,7 +27,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [concat_seqs](https://github.com/biologyguy/BuddySuite/wiki/SB-Concatinate-sequences) | -cts | ['clean'] | Concatenate a bunch of sequences into a single solid string
 [count_codons](https://github.com/biologyguy/BuddySuite/wiki/SB-Count-codons) | -cc | ['concatenate'] | Return codon frequency statistics.
 [count_residues](https://github.com/biologyguy/BuddySuite/wiki/SB-Count-residues) | -cr | None | Generate a table of sequence compositions.
-[delete_features](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-features) | -df | \<regex pattern(s)\> | Remove specified features from all records
+[delete_features](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-features) | -df | \<regex\> [regex ...] | Remove specified features from all records
 [delete_large](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-large) | -dsm | \<threshold (int)\> | Delete sequences with length below threshold
 [delete_metadata](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-metadata) | -dm | None | Remove meta-data from file (only id is retained)
 [delete_records](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-records) | -dr | \<regex pattern(s)\> | Remove records from a file. The deleted IDs are sent to stderr

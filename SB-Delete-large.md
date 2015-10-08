@@ -3,11 +3,12 @@
 ### Description
 Delete all sequences that are larger than the given threshold
 
-### Positional argument
-An integer specifying the largest size sequence that will be kept (i.e., the value is inclusive)
+### Argument
+#### Threshold ( _int_ )
+The maximum sequence size that will be retained (the value is inclusive).
 
-### Examples
-#### input file: Mnemiopsis.fa
+### Example
+#### Input file: Mnemiopsis.fa
     >Mle-Panxα2 ML25998a.
     MVLDLISGSLNGFLKIKSVSIDDQWDQINRTYLVMFCILSGTIMTFKQNLGSIIHCISDA
     RGDDSSFADAHATFVQDYCAAQGLYTLKEVYDKSWPDEIPYPGILQMKTIGCFPGRQFKN
@@ -44,7 +45,7 @@ An integer specifying the largest size sequence that will be kept (i.e., the val
     GGSGRVILHHLADNLHPCTFEKLIRRYWWLKRNEYVQYNGHLKTS
 
 
-#### usage example 1
+#### Usage example
 `$: sb Mnemiopsis.fa -dlg 419`
 
 #### output 

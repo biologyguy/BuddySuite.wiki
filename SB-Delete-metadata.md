@@ -4,7 +4,7 @@
 Strip all information from the sequences (except id). This includes things like feature locations and descriptors (e.g., taxa, publication citations, etc...)
 
 ### Example
-#### input file: Mle-Panxα2.gb
+#### Input file: Mle-Panxα2.gb
     LOCUS       Mle-Panxα2              1314 bp    DNA              UNA 02-JAN-2015
     DEFINITION  cDNA - ML25998a.
     ACCESSION   Mle-Panxα2
@@ -53,10 +53,10 @@ Strip all information from the sequences (except id). This includes things like 
          1261 ggggtaggga ctaaagggcg acacggtctg tcttttgtgg actcaaccgt gtga
     //
 
-#### usage
-`$: sb sequences.fa -dm`
+#### Usage example
+`$: sb Mle-Panxα2.gb -dm`
 
-#### output
+#### Output
     LOCUS       Mle-Panxα2              1314 bp    DNA              UNK 01-JAN-1980
     DEFINITION
     ACCESSION   Mle-Panxα2

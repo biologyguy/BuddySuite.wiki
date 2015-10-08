@@ -5,7 +5,7 @@ Generate codon frequency tables.
 
 ### Argument
 #### concatenate ( _str_ )
-**Optional**. Pass in the word 'concatenate' (or a truncated version of the word, like 'concat' or 'con') to combine all sequences in the file to create a single frequency table
+**Optional**. Pass in the word 'concatenate' (or a truncated version of the word, like 'concat' or 'con') to combine all sequences in the file to create a single frequency table.
 
 ### Examples
 #### Input file: Mnemiopsis_cds.fa
@@ -65,7 +65,7 @@ GGGGTAGGGACTAAAGGGCGACACGGTCTGTCTTTTGTGGACTCAACCGTGTGA
 #### Output 
 ```text
 #### Mle-Panxα1 ####
-Codon	Amino Acid	Num	Percent
+Codon	AA	Num	Percent
 AAA	K	5	1.119
 AAC	N	17	3.803
 AAG	K	23	5.145
@@ -128,7 +128,7 @@ TTG	L	8	1.79
 TTT	F	15	3.356
 
 #### Mle-Panxα2 ####
-Codon	Amino Acid	Num	Percent
+Codon	AA	Num	Percent
 AAA	K	13	2.968
 AAC	N	12	2.74
 AAG	K	9	2.055
@@ -198,7 +198,7 @@ TTT	F	13	2.968
 #### Output
 ```text
 #### concatination ####
-Codon	Amino Acid	Num	Percent
+Codon	AA	Num	Percent
 AAA	K	18	2.034
 AAC	N	29	3.277
 AAG	K	32	3.616

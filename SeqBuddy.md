@@ -28,16 +28,16 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [count_codons](https://github.com/biologyguy/BuddySuite/wiki/SB-Count-codons) | -cc | ['concatenate'] | Return codon frequency statistics.
 [count_residues](https://github.com/biologyguy/BuddySuite/wiki/SB-Count-residues) | -cr | None | Generate a table of sequence compositions.
 [delete_features](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-features) | -df | \<regex\> [regex ...] | Remove specified features from all records
-[delete_large](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-large) | -dsm | \<threshold (int)\> | Delete sequences with length below threshold
+[delete_large](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-large) | -dlg | \<threshold (int)\> | Delete sequences with length above threshold
 [delete_metadata](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-metadata) | -dm | None | Remove meta-data from file (only id is retained)
 [delete_records](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-records) | -dr | \<regex pattern(s)\> | Remove records from a file. The deleted IDs are sent to stderr
 [delete_repeats](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-repeats) | -drp | None | Strip repeat records (ids and/or identical sequences)
-[delete_small](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-small) | -dlg | \<threshold (int)\> | Delete sequences with length above threshold
+[delete_small](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-small) | -dsm | \<threshold (int)\> | Delete sequences with length below threshold
 [extract_region](https://github.com/biologyguy/BuddySuite/wiki/SB-Extract-region) | -er | \<start (int)\> \<end (int)\> | Pull out sub-sequences
 [find_CpG](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-CpG) | -fcpg | None | Predict regions under strong purifying selection based on high CpG content.
 [find_pattern](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-pattern) | -fp | \<regex pattern(s)\> | Search for subsequences. Returns the start positions of all matches.  
 [find_repeats](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-repeats) | -frp | None | Identify whether a file contains repeat sequences and/or sequence ids
-[find_restriction_sites](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-restriction-sites) | -sbt | \<commercial (s)\>, \<num_cuts (int)\>| Returns a dictionary of all of the restriction sites and their indices for each sequence in the file. 
+[find_restriction_sites](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-restriction-sites) | -frs | \<commercial (s)\>, \<num_cuts (int)\>| Returns a dictionary of all of the restriction sites and their indices for each sequence in the file. 
 [guess_alphabet](https://github.com/biologyguy/BuddySuite/wiki/SB-Guess-alphabet) | -ga | None | Return the alphabet type found in the input file
 [guess_format](https://github.com/biologyguy/BuddySuite/wiki/SB-Guess-format) | -gf | None | Guess the flatfile format of the input file
 [hash_seq_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Hash-sequence-IDs) | -hsi | None | Rename all the identifiers in a sequence list to a 10 character hash
@@ -48,7 +48,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [lowercase](https://github.com/biologyguy/BuddySuite/wiki/SB-Lowercase) | -lc | None | Convert all sequences to lowercase
 [map_features_dna2prot](https://github.com/biologyguy/BuddySuite/wiki/SB-Map-features-nucl2prot) | -fd2p | None | Take the features annotated onto cDNA sequences and map to protein sequences. Both a protein and cDNA file must be passed in
 [map_features_prot2dna](https://github.com/biologyguy/BuddySuite/wiki/SB-Map-features-prot2nucl) | -fp2d | None | Take the features annotated onto protein sequences and map to cDNA sequences. Both a protein and cDNA file must be passed in
-[merge](https://github.com/biologyguy/BuddySuite/wiki/SB-Merge) | -mg | None | Group a bunch of seq files together
+[merge](https://github.com/biologyguy/BuddySuite/wiki/SB-Merge) | -mrg | None | Group a bunch of seq files together
 [molecular_weight](https://github.com/biologyguy/BuddySuite/wiki/SB-Molecular-weight) | -mw | None | Computes the molecular weight of all of the sequences found in the input file.
 [num_seqs](https://github.com/biologyguy/BuddySuite/wiki/SB-Number-of-sequences) | -ns | None | Counts how many sequences are present in an input file
 [order_features_alphabetically](https://github.com/biologyguy/BuddySuite/wiki/SB-Order-features-alphabetically) | -ofa | None | Change the output order of sequence features, based on sequence position

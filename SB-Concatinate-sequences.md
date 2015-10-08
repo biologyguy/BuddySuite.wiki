@@ -4,8 +4,8 @@
 Concatenate multiple sequences into a single record. If the sequence is output in GenBank (default) or EMBL format, the position of each input sequence will be annotated in the new record. 
 
 ### Argument
-#### clean ( _str_ )
-Passing in the word 'clean' will strip any non-sequence characters before concatenation using the [clean_seq](https://github.com/biologyguy/BuddySuite/wiki/SB-Clean-sequence) command. 
+#### 'clean'
+**Optional**. Pass in the word 'clean' to run the [clean_seq](https://github.com/biologyguy/BuddySuite/wiki/SB-Clean-sequence) tool to remove all non-sequence characters (e.g., gaps) from the sequence before concatenation.
 
 ### Examples
 #### Input file: Drosophila.fa

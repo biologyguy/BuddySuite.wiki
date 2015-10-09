@@ -1,7 +1,15 @@
 ## --find_cpg, -fcpg
 
 ### Description
-Predict regions under strong purifying selection based on high CpG content. Depending on the output format selected, the islands will either be represented directly in the sequences using UPPERCASE (non-island regions will be in lowercase), or as annotated features (GenBank and EMBL format).
+Predict regions under strong purifying selection based on high CpG content. 
+
+C5 methylated cytosine in CpG pairs can spontaneous deaminate, resulting in C-to-T substitutions. This causes a lower than expected frequency of CpG pairs in regions of DNA not under selective pressure, and can act as a rough proxy for coding and regulatory regions.
+
+To predict CpG islands the sequence is broken up into 200 base pair 'sliding windows', and the observed CpG frequency is compared to the frequency that would be expected if the distribution were random within each window. To be considered an island, the total CG content of the region must be greater than 50%, and the CpG observed/expected ratio must be greater than 60%.
+
+Depending on the output format selected, the islands will either be represented directly in the sequences using UPPERCASE (non-island regions will be in lowercase), or as annotated features (GenBank and EMBL format).
+
+**Caution:** This technique is often applied to large sequences but the underlying SeqBuddy code has not been optimized. For reference, a 3 Mbps sequence requires about 2 Gb of memory and 5-10 minutes to run on a modern laptop.
 
 ### Examples
 #### Input file: Mle-Panxα11.fa

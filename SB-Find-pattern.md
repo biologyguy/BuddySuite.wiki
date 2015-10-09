@@ -29,37 +29,136 @@ FCWIYGAYLQCAVSKVVENYITYYQWVVLVLLLESFVFYMPAFLWKIWEGGRLKHLCDFK
 RTHRVLVNYFETHFRYFVYVFCEILNLSISILNFLLLDVFFGGFWGRYRNALYNQWIAVF
 PKCAKCEYKGGPSGSSNIYDYLCLLPLNILNEKIFAFLWIWFILAMLISLKFLYRLAVLY
 PMRLQLLRPKKHLQVALNCSFGDWFVLMRVGNNISPELFRKLLEEL
->Dme-Panxδ1
-YKLLGSLKSYLKWQIQTDNAVFRLHNSFTTVLLLTCSLIITATQYVGQPISCIVGVPHVV
-NTFCWIHSTFTMPDRREVHPGVDFKYYTYYQWVCFVLFFQAMACYTPKFLWNKFEGGLMR
-MIVGLNITRKRDALLDYLIKHVKRHKLYAYWACEFLCCINIIVQMYLMNRFFDGEFLSYG
-TNIMKLSDVPQEQRVDPMVYVFPRVTKCTFHKYGPSGSLQKHDSLCILPLNIVNEKTYVF
-IWFWFWILLVLLGLVFRCIIFPKFRPRLLNASNRIPMECRLDIGDWWLIYMLGRNLDPVI
-YKDVMSEFQVP
 ```
 
-#### usage example 1
+#### Usage example 1
 `$: sb Drosophila.fa -fp "LLL" "LLY"`
 
 #### output 
-    #### 5 matches found across 4 sequences for pattern 'LLL' ####
-    Dme-Panxδ3:
-    Dme-Panxδ2: 266
-    Dme-Panxδ4: 31, 90, 154
-    Dme-Panxδ1: 31
-    
-    #### 1 matches found across 4 sequences for pattern 'LLY' ####
-    Dme-Panxδ3:
-    Dme-Panxδ2: 287
-    Dme-Panxδ4:
-    Dme-Panxδ1:
+```fasta
+#### 5 matches found across 4 sequences for pattern 'LLL' ####
+Dme-Panxδ3: None
+Dme-Panxδ2: 266
+Dme-Panxδ4: 31, 90, 154
 
-#### usage example 2
-`$: sb Drosophila.fa -fp "[LIY]{3}"`
+#### 1 matches found across 4 sequences for pattern 'LLY' ####
+Dme-Panxδ3: None
+Dme-Panxδ2: 285
+Dme-Panxδ4: None
+
+>Dme-Panxδ3
+gfikidnmvfrchyritailftcciivtannligdpisciipmhvintfcwitytytvag
+pglekhsyyqwvpfvlffqglmfyvphwvwkmdgkirmitgvddrdrilkyfvnnthngy
+sfyffcellnfinvivnifmvdkflggafmsygtdvlkfsnmdqdrfdpmieifprltkc
+tfhkfgpsgsvqkhdtlcvlalnilnekiyiflwfwfiilatisgvavlysvvitrtirk
+egdflilhflsqnlstrsysdmlq
+>Dme-Panxδ2
+mdvfgsvkgllkidqvdnnvfrmhykatviiliafsllvtsrqyigdpidciveiplgvm
+dtycwiystftvpegrdvqpgsekyhkyyqwvcfvlffqailfyvprylwksweggrlkm
+lvdlsvndkdrkivdyfgnlnrhnfyafffvcealnfvnvigqiyfvdffldgefstygs
+dvlkftelepderidpmarvfpkvtkctfhkygpsgsvqthdglcvlplnivnekiyvfl
+wfwfiilsimsisliyriavapklrLLLarsraesevevaigdwLLYlgknidpliykev
+isdlemg
+>Dme-Panxδ4
+maavkplskylqfkvhiydaiftlhskvtvLLLctfllsskqyfgdpiqcfgdkdmdafc
+wiygaylqcavskvvenyityyqwvvlLLLsfvfympaflwkiweggrlkhlcdfkrthr
+vlvnyfethfryfvyvfceilnlsisilnLLLvffggfwgryrnalynqwiavfpkcakc
+eykggpsgssniydylcllplnilnekifaflwiwfilamlislkflyrlavlypmrlql
+lrpkkhlqvalncsfgdwfvlmrvgnnispelfrklleel
+```
+
+#### Usage example 2
+`$: sb Drosophila.fa -fp "[LIY]{3}" -o genbank`
 
 #### output 
-    #### 17 matches found across 4 sequences for pattern '[LIY]{3}' ####
-    Dme-Panxδ3: 208, 217, 244
-    Dme-Panxδ2: 29, 244, 253, 266, 287, 298
-    Dme-Panxδ4: 31, 90, 154
-    Dme-Panxδ1: 31, 37, 136, 246, 287
+```genbank
+#### 17 matches found across 4 sequences for pattern '[LIY]{3}' ####
+Dme-Panxδ3: 208, 217, 244
+Dme-Panxδ2: 29, 244, 253, 266, 287, 298
+Dme-Panxδ4: 31, 90, 154
+
+LOCUS       Dme-Panxδ3               258 aa                     UNK 01-JAN-1980
+DEFINITION  Dme-Panxδ3
+ACCESSION   Dme-Panxδ3
+VERSION     Dme-Panxδ3
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     match           209..211
+                     /added_by="SeqBuddy"
+                     /regex="[LIY]{3}"
+     match           218..220
+                     /added_by="SeqBuddy"
+                     /regex="[LIY]{3}"
+     match           245..247
+                     /added_by="SeqBuddy"
+                     /regex="[LIY]{3}"
+ORIGIN
+        1 gfikidnmvf rchyritail ftcciivtan nligdpisci ipmhvintfc witytytvag
+       61 pglekhsyyq wvpfvlffqg lmfyvphwvw kmdgkirmit gvddrdrilk yfvnnthngy
+      121 sfyffcelln finvivnifm vdkflggafm sygtdvlkfs nmdqdrfdpm ieifprltkc
+      181 tfhkfgpsgs vqkhdtlcvl alnilneiyi lwfwiiltis gvavlysvvi trtirkegdl
+      241 ilflsqnlst rsysdmlq
+//
+LOCUS       Dme-Panxδ2               299 aa                     UNK 01-JAN-1980
+DEFINITION  Dme-Panxδ2
+ACCESSION   Dme-Panxδ2
+VERSION     Dme-Panxδ2
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     match           30..32
+                     /added_by="SeqBuddy"
+                     /regex="[LIY]{3}"
+     match           245..247
+                     /added_by="SeqBuddy"
+                     /regex="[LIY]{3}"
+     match           254..256
+                     /added_by="SeqBuddy"
+                     /regex="[LIY]{3}"
+     match           267..269
+                     /added_by="SeqBuddy"
+                     /regex="[LIY]{3}"
+     match           288..290
+                     /added_by="SeqBuddy"
+                     /regex="[LIY]{3}"
+     match           299..301
+                     /added_by="SeqBuddy"
+                     /regex="[LIY]{3}"
+ORIGIN
+        1 mdvfgsvkgl lkidqvdnnv frmhykatii lafsllvtsr qyigdpidci veiplgvmdt
+       61 ycwiystftv pegrdvqpgs ekyhkyyqwv cfvlffqail fyvprylwks weggrlkmlv
+      121 dlsvndkdrk ivdyfgnlnr hnfyafffvc ealnfvnvig qiyfvdffld gefstygsdv
+      181 lkftelepde ridpmarvfp kvtkctfhky gpsgsvqthd glcvlplniv nekiyvflwf
+      241 wiilimsili yiavapklrl llarsraese vevaigdwll ylgknidliy evisdlemg
+//
+LOCUS       Dme-Panxδ4               280 aa                     UNK 01-JAN-1980
+DEFINITION  Dme-Panxδ4
+ACCESSION   Dme-Panxδ4
+VERSION     Dme-Panxδ4
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     match           32..34
+                     /added_by="SeqBuddy"
+                     /regex="[LIY]{3}"
+     match           91..93
+                     /added_by="SeqBuddy"
+                     /regex="[LIY]{3}"
+     match           155..157
+                     /added_by="SeqBuddy"
+                     /regex="[LIY]{3}"
+ORIGIN
+        1 maavkplsky lqfkvhiyda iftlhskvtv lllctfllss kqyfgdpiqc fgdkdmdafc
+       61 wiygaylqca vskvvenyit yyqwvvllll sfvfympafl wkiweggrlk hlcdfkrthr
+      121 vlvnyfethf ryfvyvfcei lnlsisilnl llvffggfwg ryrnalynqw iavfpkcakc
+      181 eykggpsgss niydylcllp lnilnekifa flwiwfilam lislkflyrl avlypmrlql
+      241 lrpkkhlqva lncsfgdwfv lmrvgnnisp elfrklleel
+//
+```

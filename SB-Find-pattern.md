@@ -34,7 +34,7 @@ PMRLQLLRPKKHLQVALNCSFGDWFVLMRVGNNISPELFRKLLEEL
 #### Usage example 1
 `$: sb Drosophila.fa -fp "LLL" "LLY"`
 
-#### output 
+#### Output 
 ```fasta
 #### 5 matches found across 4 sequences for pattern 'LLL' ####
 Dme-Panxδ3: None
@@ -70,7 +70,7 @@ lrpkkhlqvalncsfgdwfvlmrvgnnispelfrklleel
 #### Usage example 2
 `$: sb Drosophila.fa -fp "[LIY]{3}" -o genbank`
 
-#### output 
+#### Output 
 ```genbank
 #### 17 matches found across 4 sequences for pattern '[LIY]{3}' ####
 Dme-Panxδ3: 208, 217, 244

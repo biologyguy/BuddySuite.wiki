@@ -31,7 +31,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [delete_large](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-large) | -dlg | \<threshold (int)\> | Delete sequences with length above threshold
 [delete_metadata](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-metadata) | -dm | None | Remove meta-data from file (only IDs are retained)
 [delete_records](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-records) | -dr | \<regex\> [regex ...] [cols (int)] | Remove records from a file (deleted IDs are sent to stderr)
-[delete_repeats](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-repeats) | -drp | None | Strip repeat records (ids and/or identical sequences)
+[delete_repeats](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-repeats) | -drp | [scope {'all', 'ids', 'seqs'}] [columns (int)] | Strip out repeat records (ids and/or identical sequences)
 [delete_small](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-small) | -dsm | \<threshold (int)\> | Delete sequences with length below threshold
 [extract_region](https://github.com/biologyguy/BuddySuite/wiki/SB-Extract-region) | -er | \<start (int)\> \<end (int)\> | Pull out sub-sequences
 [find_CpG](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-CpG) | -fcpg | None | Predict regions under strong purifying selection based on high CpG content.

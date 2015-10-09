@@ -9,7 +9,7 @@ To predict CpG islands the sequence is broken up into 200 base pair 'sliding win
 
 Depending on the output format selected, the islands will either be represented directly in the sequences using UPPERCASE (non-island regions will be in lowercase), or as annotated features (GenBank and EMBL format).
 
-**Caution:** This technique is often applied to large sequences but the underlying SeqBuddy code has not been optimized. For reference, a 3 Mbps sequence requires about 2 Gb of memory and 5-10 minutes to run on a modern laptop.
+**Caution:** This technique is often applied to large sequences but the underlying SeqBuddy code has not been optimized. For reference, a 4 Mbps sequence requires about 2 Gb of memory and 5-10 minutes to run on a modern laptop.
 
 ### Examples
 #### Input file: Mle-Panxα11.fa

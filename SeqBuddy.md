@@ -34,10 +34,10 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [delete_repeats](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-repeats) | -drp | [scope {'all', 'ids', 'seqs'}] [columns (int)] | Strip out repeat records (ids and/or identical sequences)
 [delete_small](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-small) | -dsm | \<threshold (int)\> | Delete sequences with length below threshold
 [extract_region](https://github.com/biologyguy/BuddySuite/wiki/SB-Extract-region) | -er | \<start (int)\> \<end (int)\> | Pull out sub-sequences
-[find_CpG](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-CpG) | -fcpg | None | Predict regions under strong purifying selection based on high CpG content.
-[find_pattern](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-pattern) | -fp | \<regex pattern(s)\> | Search for subsequences. Returns the start positions of all matches.  
-[find_repeats](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-repeats) | -frp | None | Identify whether a file contains repeat sequences and/or sequence ids
-[find_restriction_sites](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-restriction-sites) | -frs | \<commercial (s)\>, \<num_cuts (int)\>| Returns a dictionary of all of the restriction sites and their indices for each sequence in the file. 
+[find_CpG](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-CpG) | -fcpg | None | Predict regions under strong purifying selection based on high CpG content
+[find_pattern](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-pattern) | -fp | \<regex\> [regex ...] | Search for sub-sequences, returning match start positions. 
+[find_repeats](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-repeats) | -frp | [columns (int)] | Identify whether a file contains repeat sequences and/or sequence ids
+[find_restriction_sites](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-restriction-sites) | -frs | \<commercial (s)\>, \<num_cuts (int)\>| Returns a dictionary of all of the restriction sites and their indices for each sequence in the file
 [guess_alphabet](https://github.com/biologyguy/BuddySuite/wiki/SB-Guess-alphabet) | -ga | None | Return the alphabet type found in the input file
 [guess_format](https://github.com/biologyguy/BuddySuite/wiki/SB-Guess-format) | -gf | None | Guess the flatfile format of the input file
 [hash_seq_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Hash-sequence-IDs) | -hsi | None | Rename all the identifiers in a sequence list to a 10 character hash

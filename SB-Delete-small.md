@@ -8,7 +8,7 @@ Delete all sequences that are smaller than the given threshold
 The minimum sequence size that will be retained (the value is inclusive).
 
 ### Example
-#### input file: Mnemiopsis.fa
+#### Input file: Mnemiopsis.fa
     >Mle-Panxα2 ML25998a.
     MVLDLISGSLNGFLKIKSVSIDDQWDQINRTYLVMFCILSGTIMTFKQNLGSIIHCISDA
     RGDDSSFADAHATFVQDYCAAQGLYTLKEVYDKSWPDEIPYPGILQMKTIGCFPGRQFKN

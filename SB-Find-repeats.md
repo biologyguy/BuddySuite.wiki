@@ -3,47 +3,62 @@
 ### Description
 Search through all sequences and return lists of sequences with duplicate IDs and/or identical sequences.
 
-### Modifiers
-#### --params/-p
-An integer can be passed in to specify how many columns the ids of deleted sequences should be arranged in. 
+### Argument
+#### Columns ( _int_ )
+**Optional**. Specify the number of columns that IDs should be organized into.
 
-### Example
-#### input file: short_reads.fastq
-    @EAS54_6_R1_2_1_413_324
-    CCCTTCTTGTCTTCAGCGTTTCTCC
-    +
-    ;;3;;;;;;;;;;;;7;;;;;;;88
-    @EAS54_6_R1_2_1_540_792
-    TTGGCAGGCCAAGGCCGATGGATCA
-    +
-    ;;;;;;;;;;;7;;;;;-;;;3;83
-    @EAS54_6_R1_2_1_443_348
-    GTTGCTTCTGGCGTGGGTGGGGGGG
-    +
-    ;;;;;;;;;;;9;7;;.7;393333
-    @EAS54_6_R1_2_1_413_324
-    GCCTTCTTGTCTTCAGCGTTTCTCC
-    +
-    1;3;;;;;;;;;;;;7;;;;;;;88
-    @EAS54_6_R1_2_1_443_349
-    GTTGCTTCTGGCGTGGGTGGGGGGG
-    +
-    ;;;;93;;;;;9;3;;.7;393333
-    @EAS54_6_R1_2_1_443_350
-    GTTGCTTCTGGCGTGGGTGGGGGGG
-    +
-    ;;;;;3;;;;;9;;;;.7;393333
-    @EAS54_6_R1_2_1_443_351
-    GTTGCTTCTGGCGTGGGTGGGGGGG
-    +
-    ;;;;;3;;;;;;;3;;.7;393333
+### Examples
+#### Input file: Mle-Panx-C_terms.nex
+```nexus
+#NEXUS
+begin data;
+	dimensions ntax=16 nchar=50;
+	format datatype=protein missing=? gap=-;
+matrix
+'Mle-Panxα12'  -m--vidilsgf------------kgitpfkgitlddgwdqinrsfmfvl
+'Mle-Panxα9'   ----mldilskf------------kgvtpfkgitiddgwdqlnrsfmfvl
+'Mle-Panxα10B' -m--rlsekstshdckacitrshnedcarrwgitiddgwdqlnrsfmfgl
+'Mle-Panxα7A'  -m--gveilfpi----------inratapiksvniddlssqlnrtfmfyl
+'Mle-Panxα8'   -m--vlevlalf------------prlapfkvitlddvwdqwnrsfmfim
+'Mle-Panxα1'   -mywifeicqei------------kraqscrkfaidgpfdwtnriimptl
+'Mle-Panxα9'   ----mldilskf------------kgvtpfkgitiddgwdqlnrsfmfvl
+'Mle-Panxα2'   -m--vldlisgs----------l-ngflkiksvsiddqwdqinrtylvmf
+'Mle-Panxα5'   -m--iywvwavf------------krmapfkvvtlddrwdqmnrsfmmpl
+'Mle-Panxα4'   -m--viellagy------------kglspfkdatvddswdqinrcyvfia
+'Mle-Panxα3'   ml--llgslgti------------knlsifkdlslddwldqmnrtfmfll
+'Mle-Panxα6'   -m--lleilanf------------kgatpfkeivlddkwdqinrcymfll
+'Mle-Panxα8'   ----mldilskf------------kgvtpfkgitiddgwdqlnrsfmfvl
+'Mle-Panxα11'  -m--lisslvqf------------srlspfkeitiddgwdqlnrsfmfvl
+'Mle-Panxα10A' -m--rlsekstshdckacitrshnedcarrwgitiddgwdqlnrsfmfgl
+'Mle-Panxα6'   ----mldilskf------------kgvtpfkgitiddgwdqlnrsfmfvl
+;
+end;
+```
 
-#### usage
-`$: sb short_reads.fastq -frp`
+#### Usage example 1
+`$: sb Mle-Panx-C_terms.nex -drp`
 
-#### output 
-    #### Records with duplicate IDs: ####
-    EAS54_6_R1_2_1_413_324
-    
-    #### Records with duplicate sequences: ####
-    [EAS54_6_R1_2_1_443_349, EAS54_6_R1_2_1_443_348, EAS54_6_R1_2_1_443_350, EAS54_6_R1_2_1_443_351]
+#### Output 
+```
+#### Records with duplicate IDs: ####
+Mle-Panxα9
+Mle-Panxα8
+Mle-Panxα6
+
+#### Records with duplicate sequences: ####
+[Mle-Panxα10A, Mle-Panxα10B]
+[Mle-Panxα9, Mle-Panxα9, Mle-Panxα8, Mle-Panxα6]
+```
+
+#### Usage example 2
+`$: sb Mle-Panx-C_terms.nex -drp 2`
+
+#### Output 
+```
+#### Records with duplicate IDs: ####
+Mle-Panxα9	Mle-Panxα8
+Mle-Panxα6
+
+#### Records with duplicate sequences: ####
+[Mle-Panxα10A, Mle-Panxα10B], [Mle-Panxα9, Mle-Panxα9, Mle-Panxα8, Mle-Panxα6]
+```

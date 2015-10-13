@@ -1,278 +1,303 @@
 ## --find_restriction_sites, -frs
 
 ### Description
-Returns a dictionary of all of the restriction sites and their indices for each sequence in the file.
+Generate a list of restriction enzyme cut sites. Note that that cut sites will also be appended to you sequences as features and output in GenBank format.
 
-### Positional arguments
-#### First
-Enzymes to be used
+### Arguments
+#### Enzymes ( _{all, commercial, \<enzyme name(s)\>}_ )
+**Optional**. This argument is quite flexible; you are able to specify individual enzymes (e.g., 'EcoRI'), multiple enzymes (e.g., 'EcoRI' 'HindIII' 'KpnI'), the common commercial enzymes (e.g., 'commercial'), or all enzymes currently recorded in BioPython (e.g., 'all'). By default, all commercial enzymes will be searched for.
 
-#### Second
-Minimum number if cuts threshold (or if maximum is omitted, only enzymes with this number of cuts will be returned.)
+#### Number of cuts ( _int_ )
+**Optional**. Specifying a single number will restrict enzyme matches to only those which cut your sequence that number of times. If two numbers are provided they create a min-max range (inclusive). By default all enzymes that cut one or more times will be returned.
 
-#### Third
-Maximum number of cuts threshold
-
-#### Fourth
-Order to be returned in
+#### Order ( _{alpha, position}_ )
+**Optional**. The list of enzymes output can be ordered either alphabetically or by sequence position (default).  
 
 ### Examples
-#### Example 1 - Commercial enzymes
-##### input file: Mnemiopsis_cds.fa
-    >Mle-Panxα9 cDNA - ML47742a.
-    ATGTTAGACATACTTTCAAAGTTTAAAGGAGTTACTCCTTTTAAAGGTATAACGATAGAT
-    GACGGGTGGGATCAACTCAATCGGAGTTTTATGTTCGTCCTGCTCGTTGTCATGGGAACG
-    ACTGTCACTGTCCGGCAATACACCGGCAGTGTCATCAGTTGTGACGGCTTCAAAAAGTTT
-    GGATCCACTTTTGCGGAGGATTACTGTTGGACCCAGGGACTGTACACAGTTTTAGAAGGA
-    TATGACCAACCCAGCCAAAATATCCCTTACCCAGGCCTCCTTCCAGACGAGGCACCACCC
-    TGTACACCAGTCAGACTCAAGGACGGTACGAGGTTAAAGTGCCCAGACCCTGATCAGTTG
-    TTGTCACCGACGCGGATATCCCACCTATGGTACCAGTGGGTCCCTTTTTACTTCTGGTTG
-    GCGGCTGCTGCCTTCTTCATGCCCTACCTTCTGTACAAGAATTTTGGCATGGGAGATATC
-    AAGCCTCTCGTGAGATTACTACACAATCCAGTAGAATCAGACCAGGAGTTAAAGAAGATG
-    ACAGACAAGGCTGCAACATGGCTGTTCTACAAGTTTGACCTGTACATGAGCGAACAGTCG
-    CTCCTAGCAAGTCTCACCAGAAAACACGGTCTTGGTCTATCCATGGTCTTTGTAAAGATC
-    CTATACGCCGCAGTGTCGTTCGGGTGTTTCCTCCTGACCGCTGAGATGTTCTCAATTGGA
-    GATTTTAAAACCTATGGATCAGAATGGATCAAGAAGTTAAAGTTGGAAGATAATCTAGCT
-    ACGGAGGAAAAGGATAAACTTTTTCCTAAGATGGTGGCATGTGAAGTGAAACGCTGGGGT
-    GCATCAGGTATTGAGGAGGAACAAGGGATGTGTGTCCTGGCCCCCAACGTAATCAACCAA
-    TACCTCTTCCTTATTCTCTGGTTCTGTCTGGTATTCGTGATGTTCTGCAACATTGTCTCC
-    ATATTCGCCTCCCTCATCAAGCTCCTCTTCACCTACGGCTCCTACCGCCGCCTCCTTTCC
-    ACCGCCTTCCTGAGGGACGACTCCGCCATCAAACACATGTACTTCAACGTGGGGTCGTCA
-    GGGAGATTGATATTGCACGTGCTGGCGAACAACACCGCCCCGCGCGTCTTCGAGGACATC
-    CTGCTGACCCTGGCCCCCAAGCTGATCCAACGGAAACTCAGAGGTAACGGAAAAGCTTTG
-    TAG
+#### Input file: Mnemiopsis_cds.fa
+```fasta
+>Mle-Panxα9 cDNA - ML47742a.
+atgttagacatactttcaaagtttaaaggagttactccttttaaaggtataacgatagat
+gacgggtgggatcaactcaatcggagttttatgttcgtcctgctcgttgtcatgggaacg
+actgtcactgtccggcaatacaccggcagtgtcatcagttgtgacggcttcaaaaagttt
+ggatccacttttgcggaggattactgttggacccagggactgtacacagttttagaagga
+tatgaccaacccagccaaaatatcccttacccaggcctccttccagacgaggcaccaccc
+tgtacaccagtcagactcaaggacggtacgaggttaaagtgcccagaccctgatcagttg
+ttgtcaccgacgcggatatcccacctatggtaccagtgggtccctttttacttctggttg
+gcggctgctgccttcttcatgccctaccttctgtacaagaattttggcatgggagatatc
+aagcctctcgtgagattactacacaatccagtagaatcagaccaggagttaaagaagatg
+acagacaaggctgcaacatggctgttctacaagtttgacctgtacatgagcgaacagtcg
+ctcctagcaagtctcaccagaaaacacggtcttggtctatccatggtctttgtaaagatc
+ctatacgccgcagtgtcgttcgggtgtttcctcctgaccgctgagatgttctcaattgga
+gattttaaaacctatggatcagaatggatcaagaagttaaagttggaagataatctagct
+acggaggaaaaggataaactttttcctaagatggtggcatgtgaagtgaaacgctggggt
+gcatcaggtattgaggaggaacaagggatgtgtgtcctggcccccaacgtaatcaaccaa
+tacctcttccttattctctggttctgtctggtattcgtgatgttctgcaacattgtctcc
+atattcgcctccctcatcaagctcctcttcacctacggctcctaccgccgcctcctttcc
+accgccttcctgagggacgactccgccatcaaacacatgtacttcaacgtggggtcgtca
+gggagattgatattgcacgtgctggcgaacaacaccgccccgcgcgtcttcgaggacatc
+ctgctgaccctggcccccaagctgatccaacggaaactcagaggtaacggaaaagctttg
+tag
+>Mle-Panxα6 cDNA - ML25993a.
+atgttattggagatattagcgaacttcaaaggagcgacacctttcaaagaaatagttcta
+gatgacaagtgggaccagattaaccgatgttacatgttcctgctgtgtgtgattttcgga
+actgtcgtgacattcagacagtataccggtggtatcattgcttgtgacggtctgacaaag
+ttctcagctgcctttgcggaggactattgctggacgcagggtctttataccataaaggag
+gcgtatgacatagtggataattccttaccttacccaggactgctaccggaagatgcgcct
+ccctgtctctccagacgattagtgtctggtggaagaatagaatgtcctcctgctgacctg
+tacttggaaccaacaagggttcatcacacatggtatcagtggataccgttttacttttgg
+gtcatatccatagcgttcattggtccttacatagtctacaagcagctgggtgtcaacgaa
+ctgaagcctattctggcaatgcttcataacccggttgatggtgacgatgttacaaaggat
+caaataagcaaagtctcaagatggttagctatcaagctgaacatctttatccaagaaaaa
+tctacctatgccaagatcactcagagccataggatgtttattctaatctttttaactaaa
+atattctatcttggagtaagtttggctacaatgtattttactgacaccatgtttgaatcc
+ggccgctaccttacttacggcagcgaatggttcgcatctctcgataagcaatcaaactac
+acaagttttgtgcgagacagactgttcccgaaaatggtggcatgtgagatcaagagatgg
+ggtccttcaggtatggaggaggaacaagggatgtgtgttcttgctccgaacgtgatgaac
+caatatctcttcctcatcttctggttcgcactcgtcttcaccatcttctccaacaccttc
+tccatcttcttctccgtttcgacccactgttttattgacggtgggtaccagaggtttatc
+cagagctgctttctaaaagaaaacagcaaactgaagttcatctatttcaattgtgggact
+actggccggacttatctgcatctaattgccaaaaacgttaaccctcggatttttgaacag
+ctcatcatcaaacttagtgcagatttagttgaggagaaaaataagcaacacttaaagggg
+tcaaaggacatactagtttga
+```
 
-##### usage example 1
-`$: sb Mnemiopsis_cds.fa -frs commercial 1 1 alpha`
+##### Usage example 1
+With no arguments provided, commercial enzymes that cut one or more times will be identified, ordered by sequence position.
+
+`$: sb Mnemiopsis_cds.fa -frs`
 
 ##### output 
-    Mle-Panxα9
-    Acc65I:	390
-    AcsI:	460
-    AcvI:	1099
-    AflIII:	1056
-    ApoI:	460
-    Asp718I:	390
-    AspLEI:	1125
-    AxyI:	1031
-    BaeGI:	344
-    BamHI:	182
-    BauI:	488
-    BbrPI:	1099
-    BbsI:	1120
-    BclI:	352
-    BmsI:	851
-    BpiI:	1120
-    BpuEI:	302
-    BsaAI:	1099
-    Bse118I:	143
-    Bse21I:	1031
-    BseSI:	344
-    Bsp1286I:	344
-    Bsp19I:	642
-    BsrFI:	143
-    BssAI:	143
-    BssSI:	488
-    BssT1I:	642
-    Bst2BI:	488
-    BstBAI:	1099
-    BstC8I:	1104
-    BstDSI:	642
-    BstHHI:	1125
-    BstSLI:	344
-    BstV2I:	1120
-    Bsu36I:	1031
-    BtgI:	642
-    Cac8I:	1104
-    CfoI:	1125
-    Cfr10I:	143
-    EciI:	1033
-    Eco130I:	642
-    Eco147I:	276
-    Eco72I:	1099
-    Eco81I:	1031
-    EcoO109I:	400
-    EcoT14I:	642
-    ErhI:	642
-    FauI:	1128
-    FbaI:	352
-    GlaI:	1124
-    HhaI:	1125
-    Hin6I:	1123
-    HinP1I:	1123
-    HindIII:	1194
-    Hpy99I:	373
-    HspAI:	1123
-    KflI:	400
-    KpnI:	394
-    Ksp22I:	352
-    LweI:	851
-    MfeI:	714
-    MhlI:	344
-    MspA1I:	701
-    MunI:	714
-    NcoI:	642
-    PasI:	214
-    PceI:	276
-    PciI:	1056
-    PcsI:	102
-    PfeI:	515
-    PmaCI:	1099
-    PmlI:	1099
-    Ppu21I:	1099
-    PpuMI:	400
-    PscI:	1056
-    Psp5II:	400
-    PspCI:	1099
-    PspPPI:	400
-    SduI:	344
-    SfaNI:	851
-    SmlI:	317
-    SmoI:	317
-    SseBI:	276
-    StuI:	276
-    StyI:	642
-    TaqI:	1131
-    TfiI:	515
-    TspDTI:	427
-    XapI:	460
+```
+# ### Restriction Sites (indexed at cut-site) ### #
+Mle-Panxα9
+FaiI	11, 50, 92, 113, 243, 388, 440, 470, 559, 587, 644, 664, 735, 820, 962, 1058
+AgsI	18, 172, 1066
+MseI	24, 42, 335, 530, 726, 758
+SaqAI	24, 42, 335, 530, 726, 758
+........
+HhaI	1125
+FauI	1128
+TaqI	1131
+HindIII	1194
 
-#### Example 2 - All enzymes
-##### usage example 2
-    `$: sb Mnemiopsis_cds.fa -frs all 1 1 alpha`
-##### output
-    Mle-Panxα9
-    Acc65I:	390
-    AcsI:	460
-    AcvI:	1099
-    AflIII:	1056
-    ApoI:	460
-    AquII:	112
-    Asp718I:	390
-    AspLEI:	1125
-    AxyI:	1031
-    BaeGI:	344
-    BamHI:	182
-    BauI:	488
-    Bbr7I:	1115
-    BbrPI:	1099
-    BbsI:	1120
-    BbvII:	1120
-    Bce83I:	302
-    BclI:	352
-    BmgI:	339
-    BmsI:	851
-    BpiI:	1120
-    BpuEI:	302
-    BsaAI:	1099
-    BsbI:	1137
-    BscAI:	850
-    BscGI:	62
-    Bse118I:	143
-    Bse21I:	1031
-    BseSI:	344
-    BsiI:	488
-    Bsp1286I:	344
-    Bsp19I:	642
-    BspLU11I:	1056
-    BsrFI:	143
-    BssAI:	143
-    BssSI:	488
-    BssT1I:	642
-    Bst2BI:	488
-    BstBAI:	1099
-    BstC8I:	1104
-    BstDSI:	642
-    BstHHI:	1125
-    BstSLI:	344
-    BstV2I:	1120
-    Bsu36I:	1031
-    BtgI:	642
-    Cac8I:	1104
-    CchIII:	1182
-    Cdi630V:	171
-    CfoI:	1125
-    Cfr10I:	143
-    CjeNIII:	140
-    CjeP659IV:	225
-    DraII:	400
-    DraRI:	345
-    DrdII:	919
-    DsaI:	642
-    EciI:	1033
-    Eco130I:	642
-    Eco147I:	276
-    Eco72I:	1099
-    Eco81I:	1031
-    EcoO109I:	400
-    EcoT14I:	642
-    ErhI:	642
-    EsaBC3I:	1132
-    FauI:	1128
-    FbaI:	352
-    GlaI:	1124
-    HaeI:	276
-    HhaI:	1125
-    Hin6I:	1123
-    HinP1I:	1123
-    HindIII:	1194
-    Hpy99I:	373
-    HspAI:	1123
-    Jma19592I:	47
-    KflI:	400
-    KpnI:	394
-    Ksp22I:	352
-    LweI:	851
-    MfeI:	714
-    MhlI:	344
-    MkaDII:	703
-    MspA1I:	701
-    MunI:	714
-    NcoI:	642
-    NhaXI:	750
-    NlaCI:	920
-    NspBII:	701
-    PasI:	214
-    PceI:	276
-    PciI:	1056
-    PcsI:	102
-    PfeI:	515
-    PmaCI:	1099
-    PmlI:	1099
-    Ppu21I:	1099
-    PpuMI:	400
-    PscI:	1056
-    Psp5II:	400
-    PspCI:	1099
-    PspPPI:	400
-    PssI:	403
-    RdeGBI:	668
-    RflFIII:	1102
-    RpaB5I:	1158
-    SanDI:	400
-    SauI:	1031
-    SduI:	344
-    SfaNI:	851
-    SmlI:	317
-    SmoI:	317
-    SseBI:	276
-    SstE37I:	1108
-    StuI:	276
-    StyI:	642
-    TaqI:	1131
-    TfiI:	515
-    TspDTI:	427
-    TssI:	29
-    TsuI:	597
-    Tth111II:	1067
-    UbaF11I:	327
-    UbaPI:	677
-    WviI:	468
-    XapI:	460
+Mle-Panxα6
+AgsI	28, 46, 716, 1069, 1136
+SetI	43, 190, 271, 360, 468, 571, 579, 608, 732, 853, 894, 959, 1016, 1028, 1119, 1143
+Asp700I	54
+MroXI	54
+........
+BsgI	1179
+AhlI	1213
+BcuI	1213
+SpeI	1213
+# ############################################### #
 
-#### Example 3 - Specific enzymes
-##### usage example 3
-    `$: sb Mnemiopsis_cds.fa -frs HindIII EcoRI alpha`
+LOCUS       Mle-Panxα9              1203 bp    DNA              UNK 01-JAN-1980
+DEFINITION  Mle-Panxα9 cDNA - ML47742a.
+ACCESSION   Mle-Panxα9
+VERSION     Mle-Panxα9
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     Acc65I          389..394
+     AccB1I          291..296
+     AccB1I          389..394
+........
+     XhoII           656..661
+     XspI            604..607
+     XspI            775..778
+ORIGIN
+        1 atgttagaca tactttcaaa gtttaaagga gttactcctt ttaaaggtat aacgatagat
+       61 gacgggtggg atcaactcaa tcggagtttt atgttcgtcc tgctcgttgt catgggaacg
+      121 actgtcactg tccggcaata caccggcagt gtcatcagtt gtgacggctt caaaaagttt
+      181 ggatccactt ttgcggagga ttactgttgg acccagggac tgtacacagt tttagaagga
+........
+     1021 accgccttcc tgagggacga ctccgccatc aaacacatgt acttcaacgt ggggtcgtca
+     1081 gggagattga tattgcacgt gctggcgaac aacaccgccc cgcgcgtctt cgaggacatc
+     1141 ctgctgaccc tggcccccaa gctgatccaa cggaaactca gaggtaacgg aaaagctttg
+     1201 tag
+//
+LOCUS       Mle-Panxα6              1221 bp    DNA              UNK 01-JAN-1980
+DEFINITION  Mle-Panxα6 cDNA - ML25993a.
+ACCESSION   Mle-Panxα6
+VERSION     Mle-Panxα6
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     Acc65I          1004..1009
+     AccB1I          1004..1009
+     AccI            141..146
+     ........
+     XmnI            49..58
+     XspI            58..61
+     XspI            1213..1216
+ORIGIN
+        1 atgttattgg agatattagc gaacttcaaa ggagcgacac ctttcaaaga aatagttcta
+       61 gatgacaagt gggaccagat taaccgatgt tacatgttcc tgctgtgtgt gattttcgga
+      121 actgtcgtga cattcagaca gtataccggt ggtatcattg cttgtgacgg tctgacaaag
+      181 ttctcagctg cctttgcgga ggactattgc tggacgcagg gtctttatac cataaaggag
+........
+     1021 cagagctgct ttctaaaaga aaacagcaaa ctgaagttca tctatttcaa ttgtgggact
+     1081 actggccgga cttatctgca tctaattgcc aaaaacgtta accctcggat ttttgaacag
+     1141 ctcatcatca aacttagtgc agatttagtt gaggagaaaa ataagcaaca cttaaagggg
+     1201 tcaaaggaca tactagtttg a
+//
+```
+
+#### Usage example 2
+Override any or all defaults. The position of the arguments is not important.
+
+`$: sb Mnemiopsis_cds.fa -frs MaeI BseRI BccI MboII 2 5 alpha`
+
+#### Output
+```
+# ### Restriction Sites (indexed at cut-site) ### #
+Mle-Panxα9
+BccI	805, 1055
+BseRI	869, 974
+MaeI	605, 776
+
+Mle-Panxα6
+BccI	512, 555, 831, 950, 971
+BseRI	872, 1187
+MaeI	59, 1214
+# ############################################### #
+
+LOCUS       Mle-Panxα9              1203 bp    DNA              UNK 01-JAN-1980
+DEFINITION  Mle-Panxα9 cDNA - ML47742a.
+ACCESSION   Mle-Panxα9
+VERSION     Mle-Panxα9
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     BccI            810..814
+     BccI            1060..1064
+     BseRI           877..886
+     BseRI           982..991
+     MaeI            604..607
+     MaeI            775..778
+ORIGIN
+        1 atgttagaca tactttcaaa gtttaaagga gttactcctt ttaaaggtat aacgatagat
+       61 gacgggtggg atcaactcaa tcggagtttt atgttcgtcc tgctcgttgt catgggaacg
+      121 actgtcactg tccggcaata caccggcagt gtcatcagtt gtgacggctt caaaaagttt
+      181 ggatccactt ttgcggagga ttactgttgg acccagggac tgtacacagt tttagaagga
+........
+     1021 accgccttcc tgagggacga ctccgccatc aaacacatgt acttcaacgt ggggtcgtca
+     1081 gggagattga tattgcacgt gctggcgaac aacaccgccc cgcgcgtctt cgaggacatc
+     1141 ctgctgaccc tggcccccaa gctgatccaa cggaaactca gaggtaacgg aaaagctttg
+     1201 tag
+//
+LOCUS       Mle-Panxα6              1221 bp    DNA              UNK 01-JAN-1980
+DEFINITION  Mle-Panxα6 cDNA - ML25993a.
+ACCESSION   Mle-Panxα6
+VERSION     Mle-Panxα6
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     BccI            517..521
+     BccI            560..564
+     BccI            836..840
+     BccI            955..959
+     BccI            976..980
+     BseRI           880..889
+     BseRI           1195..1204
+     MaeI            58..61
+     MaeI            1213..1216
+ORIGIN
+        1 atgttattgg agatattagc gaacttcaaa ggagcgacac ctttcaaaga aatagttcta
+       61 gatgacaagt gggaccagat taaccgatgt tacatgttcc tgctgtgtgt gattttcgga
+      121 actgtcgtga cattcagaca gtataccggt ggtatcattg cttgtgacgg tctgacaaag
+      181 ttctcagctg cctttgcgga ggactattgc tggacgcagg gtctttatac cataaaggag
+........
+     1021 cagagctgct ttctaaaaga aaacagcaaa ctgaagttca tctatttcaa ttgtgggact
+     1081 actggccgga cttatctgca tctaattgcc aaaaacgtta accctcggat ttttgaacag
+     1141 ctcatcatca aacttagtgc agatttagtt gaggagaaaa ataagcaaca cttaaagggg
+     1201 tcaaaggaca tactagtttg a
+//
+```
+
+##### Usage example 3
+To prevent format conversion, use the -o flag and specify the desired output.
+
+`$: sb Mnemiopsis_cds.fa -frs all 7 -o fasta`
+
 ##### output
-    Mle-Panxα9
-    HindIII:	1194
+```
+# ### Restriction Sites (indexed at cut-site) ### #
+Mle-Panxα9
+BfuCI	70, 182, 352, 657, 737, 747, 1164
+Bsp143I	70, 182, 352, 657, 737, 747, 1164
+BssMI	70, 182, 352, 657, 737, 747, 1164
+BstMBI	70, 182, 352, 657, 737, 747, 1164
+DpnII	70, 182, 352, 657, 737, 747, 1164
+Kzo9I	70, 182, 352, 657, 737, 747, 1164
+MboI	70, 182, 352, 657, 737, 747, 1164
+NdeII	70, 182, 352, 657, 737, 747, 1164
+Sau3AI	70, 182, 352, 657, 737, 747, 1164
+Asi256I	71, 183, 353, 658, 738, 748, 1165
+DpnI	72, 184, 354, 659, 739, 749, 1166
+MalI	72, 184, 354, 659, 739, 749, 1166
+BstKTI	73, 185, 355, 660, 740, 750, 1167
+ChaI	74, 186, 356, 661, 741, 751, 1168
+Csp6I	223, 303, 327, 391, 454, 583, 1060
+CviQI	223, 303, 327, 391, 454, 583, 1060
+RsaNI	223, 303, 327, 391, 454, 583, 1060
+AfaI	224, 304, 328, 392, 455, 584, 1061
+RsaI	224, 304, 328, 392, 455, 584, 1061
+PabI	225, 305, 329, 393, 456, 585, 1062
+
+Mle-Panxα6
+Bst4CI	124, 141, 170, 408, 804, 989, 1001
+HpyCH4III	124, 141, 170, 408, 804, 989, 1001
+TaaI	124, 141, 170, 408, 804, 989, 1001
+Tsp4CI	124, 141, 170, 408, 804, 989, 1001
+MboII	302, 345, 901, 910, 928, 937, 958
+# ############################################### #
+
+>Mle-Panxα9 cDNA - ML47742a.
+atgttagacatactttcaaagtttaaaggagttactccttttaaaggtataacgatagat
+gacgggtgggatcaactcaatcggagttttatgttcgtcctgctcgttgtcatgggaacg
+actgtcactgtccggcaatacaccggcagtgtcatcagttgtgacggcttcaaaaagttt
+........
+gggagattgatattgcacgtgctggcgaacaacaccgccccgcgcgtcttcgaggacatc
+ctgctgaccctggcccccaagctgatccaacggaaactcagaggtaacggaaaagctttg
+tag
+>Mle-Panxα6 cDNA - ML25993a.
+atgttattggagatattagcgaacttcaaaggagcgacacctttcaaagaaatagttcta
+gatgacaagtgggaccagattaaccgatgttacatgttcctgctgtgtgtgattttcgga
+actgtcgtgacattcagacagtataccggtggtatcattgcttgtgacggtctgacaaag
+........
+actggccggacttatctgcatctaattgccaaaaacgttaaccctcggatttttgaacag
+ctcatcatcaaacttagtgcagatttagttgaggagaaaaataagcaacacttaaagggg
+tcaaaggacatactagtttga
+```
+
+##### Usage example 4
+To suppress sequence output all together, use the -t flag
+
+`$: sb Mnemiopsis_cds.fa -frs AciI BspACI SsiI CviJI CviKI_1 -t`
+
+##### output
+```
+# ### Restriction Sites (indexed at cut-site) ### #
+Mle-Panxα9
+AciI	194, 373, 422, 669, 699, 1006, 1023, 1044, 1116, 1121
+BspACI	194, 373, 422, 669, 699, 1006, 1023, 1044, 1116, 1121
+SsiI	194, 373, 422, 669, 699, 1006, 1023, 1044, 1116, 1121
+
+Mle-Panxα6
+CviJI	188, 466, 487, 569, 577, 627, 686, 723, 1026, 1086, 1141
+CviKI_1	188, 466, 487, 569, 577, 627, 686, 723, 1026, 1086, 1141
+# ############################################### #
+
+*** Test passed ***
+```

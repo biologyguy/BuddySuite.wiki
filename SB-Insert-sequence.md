@@ -18,13 +18,13 @@ To append to the rear of the input sequences, use negative integers. For example
 ### Examples
 #### Input file: Panx_C-terms.fa
 ```fasta
->Mle-Panxα4 cDNA and genomic - ML129317a.
+>Mle-Panxα4
 mviellagykglspfkdatv
->Mle-Panxα10A cDNA - ML32831a-1.
+>Mle-Panxα10A
 mrlsekstshdckacitrshnedcarrwgi
->Mle-Panxα8 cDNA - ML07312a.
+>Mle-Panxα8
 mvlevlalfprlapfkv
->Mle-Panxα2 cDNA - ML25998a.
+>Mle-Panxα2
 mvldlisgslngflkiksv
 ```
 
@@ -33,13 +33,13 @@ mvldlisgslngflkiksv
 
 #### Output
 ```fasta
->Mle-Panxα4 cDNA and genomic - ML129317a.
+>Mle-Panxα4
 DYKDDDDKmviellagykglspfkdatv
->Mle-Panxα10A cDNA - ML32831a-1.
+>Mle-Panxα10A
 DYKDDDDKmrlsekstshdckacitrshnedcarrwgi
->Mle-Panxα8 cDNA - ML07312a.
+>Mle-Panxα8
 DYKDDDDKmvlevlalfprlapfkv
->Mle-Panxα2 cDNA - ML25998a.
+>Mle-Panxα2
 DYKDDDDKmvldlisgslngflkiksv
 ```
 
@@ -48,13 +48,13 @@ DYKDDDDKmvldlisgslngflkiksv
 
 #### Output
 ```fasta
->Mle-Panxα4 cDNA and genomic - ML129317a.
+>Mle-Panxα4
 mviellagykglspfkdatvDYKDDDDK
->Mle-Panxα10A cDNA - ML32831a-1.
+>Mle-Panxα10A
 mrlsekstshdckacitrshnedcarrwgi
->Mle-Panxα8 cDNA - ML07312a.
+>Mle-Panxα8
 mvlevlalfprlapfkvDYKDDDDK
->Mle-Panxα2 cDNA - ML25998a.
+>Mle-Panxα2
 mvldlisgslngflkiksv
 ```
 
@@ -63,12 +63,12 @@ mvldlisgslngflkiksv
 
 #### Output
 ```fasta
->Mle-Panxα4 cDNA and genomic - ML129317a.
+>Mle-Panxα4
 mviellagykglspfkdatv
->Mle-Panxα10A cDNA - ML32831a-1.
+>Mle-Panxα10A
 mrlsekstshdckacitrshneDYKDDDDKdcarrwgi
->Mle-Panxα8 cDNA - ML07312a.
+>Mle-Panxα8
 mvlevlalfprlapfkvDYKDDDDK
->Mle-Panxα2 cDNA - ML25998a.
+>Mle-Panxα2
 mvldlisgslngflkiksv
 ```

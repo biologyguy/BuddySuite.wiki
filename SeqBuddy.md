@@ -41,7 +41,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [guess_alphabet](https://github.com/biologyguy/BuddySuite/wiki/SB-Guess-alphabet) | -ga | None | Return the alphabet type found in the input file
 [guess_format](https://github.com/biologyguy/BuddySuite/wiki/SB-Guess-format) | -gf | None | Guess the flatfile format of the input file
 [hash_seq_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Hash-sequence-IDs) | -hsi | None | Rename all the identifiers in a sequence list to a 10 character hash
-[insert_seq](https://github.com/biologyguy/BuddySuite/wiki/SB-Insert-sequence) | -is | \<sequence\> \<location (start, end, int index)\> | Insert a sequence at the desired location.
+[insert_seq](https://github.com/biologyguy/BuddySuite/wiki/SB-Insert-sequence) | -is | \<sequence\> \<location {front, rear, index (int)}\> | Insert a sequence at the desired location.
 [isoelectric_point](https://github.com/biologyguy/BuddySuite/wiki/SB-Isoelectric-point) | -ip | None | Returns a list of isoelectric points for each protein sequence in the file.
 [list_features](https://github.com/biologyguy/BuddySuite/wiki/SB-List-feature) | -lf | None | Return a dictionary mapping sequence IDs to features.
 [list_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-List-IDs) | -li | <columns(int)> optional | Output all the sequence identifiers in a file. Supply an integer value to organize IDs into that many columns.

@@ -1,11 +1,10 @@
 ## --isoelectric_point, -ip
 
 ### Description
-Returns a list of isoelectric points for each protein sequence in the file.
+Returns a list of isoelectric points for each sequence in the file. If passing in nucleic acid sequences, they will be translated first.
 
-### Examples
-#### Example 1
-##### input file: Mnemiopsis_pep.fa
+### Example
+#### Input file: Mnemiopsis_pep.fa
     >Mle-Panxα12 cDNA - ML25997a.
     MVIDILSGFKGITPFKGITLDDGWDQINRSFMFVLCVLMGTVVTVRQYAGGIISCDGFTK
     YSGSFSEDYCWTQGLYTIKEAYDLLTMNVPYPGVIPEDMPTCIERELINGGRVSCPDPET
@@ -30,11 +29,11 @@ Returns a list of isoelectric points for each protein sequence in the file.
     SGIEEEQGMCVLAPNVINQYLFLILWFCLVFVMFCNIVSIFASLIKLLFTYGSYRRLLST
     AFLRDDSAIKHMYFNVGSSGRLILHVLANNTAPRVFEDILLTLAPKLIQRKLRAKDYD*
 
-##### usage example 1
+##### Usage
 `$: sb Mnemiopsis_pep.fa -ip`
 
-##### output 
+##### Output 
     ID			   pI
-    Mle-Panxα12	6.0117797852
-    Mle-Panxα9		8.6860961914
-    Mle-Panxα10B	8.2102661133
+    Mle-Panxα12	6.011
+    Mle-Panxα9		8.686
+    Mle-Panxα10B	8.21

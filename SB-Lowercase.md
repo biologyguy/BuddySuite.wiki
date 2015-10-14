@@ -1,9 +1,9 @@
 ## --lowercase, -lc
 ### Description
-Convert all sequences in a file to lowercase characters.
+Convert all sequences to lowercase characters (if supported by the output format).
 
 ### Example
-#### input file: sequences.fa
+#### Input file: Panxα2.fa
     >Mle-Panxα2 - ML25998a.
     MVLDLISGSLNGFLKIKSVSIDDQWDQINRTYLVMFCILSGTIMTFKQNLGSIIHCISDA
     RGDDSSFADAHATFVQDYCAAQGLYTLKEVYDKSWPDEIPYPGILQMKTIGCFPGRQFKN
@@ -14,10 +14,10 @@ Convert all sequences in a file to lowercase characters.
     ERYKLVFTHVGTTGRYILLLCADHSNPKIFEDLLEIVCSLLIANYHKRKRSRDKGHSRAE
     GVGTKGRHGLSFVDSTV
 
-#### usage
-`$: sb sequences.fa -lc`
+#### Usage
+`$: sb Panxα2.fa -lc`
 
-#### output
+#### Output
     >Mle-Panxα2 - ML25998a.
     mvldlisgslngflkiksvsiddqwdqinrtylvmfcilsgtimtfkqnlgsiihcisda
     rgddssfadahatfvqdycaaqglytlkevydkswpdeipypgilqmktigcfpgrqfkn

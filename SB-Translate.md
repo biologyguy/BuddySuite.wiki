@@ -4,7 +4,7 @@
 Convert nucleotide sequences to amino acid sequences.
 
 ### Example
-#### input file: Mle-Panxα2.gb
+#### Input file: Mle-Panxα2.gb
     LOCUS       Mle-Panxα2              1314 bp    DNA              UNA 02-JAN-2015
     DEFINITION  cDNA - ML25998a.
     ACCESSION   Mle-Panxα2
@@ -53,10 +53,10 @@ Convert nucleotide sequences to amino acid sequences.
          1261 ggggtaggga ctaaagggcg acacggtctg tcttttgtgg actcaaccgt gtga
     //
 
-#### usage
+#### Usage
 `$: sb Mle-Panxα2.gb -tr`
 
-#### output
+#### Output
     LOCUS       Mle-Panxα2               437 aa                     UNA 02-JAN-2015
     DEFINITION  cDNA - ML25998a.
     ACCESSION   Mle-Panxα2

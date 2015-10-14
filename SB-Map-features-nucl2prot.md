@@ -1,17 +1,12 @@
 ## --map_features_dna2prot, -fd2p
 
 ### Description
-Transfer nucleotide feature annotations onto their corresponding protein sequences. The nucleotide and amino acid files
-must be separate. 
+Transfer nucleotide feature annotations onto their corresponding protein sequences. The nucleotide and amino acid files must be separate. 
 
-SeqBuddy will throw a warning if it finds sequences in either file that are not also present in the other, but this can 
-be silenced with the -q flag. 
-
-The default output format is genbank, but this can be overridden with the -o flag.
+SeqBuddy will throw a warning if it finds sequences in either file that are not also present in the other, but this can be silenced with the -q flag. 
 
 ### Examples
-#### Example 1
-#### input file 1: Mle-Panxα4_cds.gb
+#### Input file 1: Mle-Panxα4_cds.gb
     LOCUS       Mle-Panxα4              1275 bp    DNA              UNA 02-JAN-2015
     DEFINITION  cDNA and genomic - ML129317a.
     ACCESSION   Mle-Panxα4
@@ -50,7 +45,7 @@ The default output format is genbank, but this can be overridden with the -o fla
          1261 aaagactcaa tctaa
     //
 
-#### input file 2: Mle-Panxα4_pep.fa
+#### Input file 2: Mle-Panxα4_pep.fa
     >Mle-Panxα4 ML129317a.
     MVIELLAGYKGLSPFKDATVDDSWDQINRCYVFIAMVVMGAVTTMRQYSGTLIACDGFTK
     FHPQFAEDYCWSIGMYTVREAYDLPSSMVAYPGVIPWDMPACVPRLLKNGTRTKCGSEKD
@@ -61,10 +56,10 @@ The default output format is genbank, but this can be overridden with the -o fla
     FMNIGAGGREIVQILTDNSNPLLFSKIFDDLTNLLITTSKNADVIENLSKLDSSVIELGS
     KDSI*
 
-#### usage
+#### Usage
 `$: sb Mle-Panxα4_cds.gb Mle-Panxα4_pep.fa -fd2p`
     
-#### output
+#### Output
     LOCUS       Mle-Panxα4               425 aa                     UNK 01-JAN-1980
     DEFINITION  Mle-Panxα4 cDNA and genomic - ML129317a.
     ACCESSION   Mle-Panxα4
@@ -90,7 +85,7 @@ The default output format is genbank, but this can be overridden with the -o fla
     //
 
 #### Example 2
-#### input file 1: N-terminal_cds.gb
+#### Input file 1: N-terminal_cds.gb
     LOCUS       Mle-Panxα4               200 bp    DNA              UNA 02-JAN-2015
     DEFINITION  cDNA and genomic - ML129317a.
     ACCESSION   Mle-Panxα4
@@ -130,7 +125,7 @@ The default output format is genbank, but this can be overridden with the -o fla
           181 aagttcggag aagatttctc
     //
 
-#### input file 2: Mle-Panxα3.fa
+#### Input file 2: Mle-Panxα3.fa
     >Mle-Panxα3 ML036514a.
     MLLLGSLGTIKNLSIFKDLSLDDWLDQMNRTFMFLLLCFMGTIVAVSQYTGKNISCDGFT
     KFGEDFSQDYCWTQGLYTIKEAYDLPESQIPYPGIIPENVPACREHALKNGGKIVCPPED
@@ -140,10 +135,10 @@ The default output format is genbank, but this can be overridden with the -o fla
     VIYQYIFLIMWFALAITICTNFGNIFFYLFKLTATRYTYNKLVATGHFSHKHPGWKFMYY
     RIGTSGRVLLNIVAQNTNPIIFGAIMEKLTPSVIKHLRIGHVPGEYLTDPA*
 
-#### usage
+#### Usage
 `$: sb Mle-Panxα3.fa N-terminal_cds.gb -fd2p`
     
-#### output
+#### Output
     Warning: Mle-Panxα4 is in the cDNA file, but not in the protein file
 
     LOCUS       Mle-Panxα3                66 aa                     UNK 01-JAN-1980

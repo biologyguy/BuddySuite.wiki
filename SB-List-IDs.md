@@ -1,14 +1,14 @@
 ## --list_ids, -li
 
 ### Description
-Output all sequence identifiers
+Output a list of all sequence identifiers
 
-### Modifiers
-#### --params/-p
-An integer can be passed in to specify how many columns the ids should be arranged in. 
+### Argument
+#### Columns ( _int_ )
+Specify how many columns the ids should be arranged in (default=1)
 
 ### Examples
-#### input file: Drosophila.nex
+#### Input file: Drosophila.nex
     #NEXUS
     begin data;
         dimensions ntax=8 nchar=316;
@@ -25,10 +25,10 @@ An integer can be passed in to specify how many columns the ids should be arrang
     ;
     end;    
 
-#### usage example 1
+#### Usage example 1
 `$: sb Drosophila.nex -li`
 
-#### output 
+#### Output 
     Dme-Panxδ3
     Dme-Panxδ7
     Dme-Panxδ2
@@ -38,10 +38,10 @@ An integer can be passed in to specify how many columns the ids should be arrang
     Dme-Panxδ1
     Dme-Panxδ8
 
-#### usage example 2
-`$: sb Drosophila.nex -li -p 3`
+#### Usage example 2
+`$: sb Drosophila.nex -li 3`
 
-#### output 
+#### Output 
     Dme-Panxδ3	Dme-Panxδ7	Dme-Panxδ2
     Dme-Panxδ5	Dme-Panxδ6	Dme-Panxδ4
     Dme-Panxδ1	Dme-Panxδ8

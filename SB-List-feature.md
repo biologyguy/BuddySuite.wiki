@@ -86,7 +86,6 @@ ORIGIN
       301 nqylflifwg gmvvtiivnv lsvlialsnl cfiqgayrnl lataflrdep ayseiwrksg
       361 tsgrvilqli aknvnpxxxx xraeragela evggevrclv ercfslnrph iphlvk*
 //
-
 ```
 
 #### Usage example
@@ -100,9 +99,9 @@ CDS
 	Location:
 		0-430
 	Qualifiers:
+		created_by: User
 		label: ML32831a
 		modified_by: User
-		created_by: User
 TMD1
 	Location:
 		39-60
@@ -121,8 +120,8 @@ CDS
 	Location:
 		0-447
 	Qualifiers:
-		label: ML078817
 		created_by: User
+		label: ML078817
 TMD1
 	Location:
 		30-51
@@ -141,10 +140,10 @@ CDS
 	Location:
 		0-417
 	Qualifiers:
+		Innexin_02: 
+		created_by: User
 		label: Innexin 02
 		modified_by: User
-		Innexin_02:
-		created_by: User
 TMD1
 	Location:
 		27-48

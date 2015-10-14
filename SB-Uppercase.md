@@ -1,10 +1,10 @@
 ## --uppercase, -uc
 
 ### Description
-Convert all sequences in a file to uppercase characters.
+Convert all sequences in a file to uppercase characters (if supported by the output format).
 
 ### Example
-#### input file: sequences.fa
+#### Input file: Mle-Panxα2.fa
     >Mle-Panxα2 - ML25998a.
     mvldlisgslngflkiksvsiddqwdqinrtylvmfcilsgtimtfkqnlgsiihcisda
     RGDDSSFADAHATfvqdycaaqglytlkevydkswpdeipypgilqmktigcfpgrqfkn
@@ -15,10 +15,10 @@ Convert all sequences in a file to uppercase characters.
     ERYKLVFTHvgttgryilllcadhsnpkifedlleivcsllianyhkrkrsrdkghsrae
     gvgtkgrhglsfvdstv
 
-#### usage
+#### Usage
 `$: sb sequences.fa -uc`
 
-#### output
+#### Output
     >Mle-Panxα2 - ML25998a.
     MVLDLISGSLNGFLKIKSVSIDDQWDQINRTYLVMFCILSGTIMTFKQNLGSIIHCISDA
     RGDDSSFADAHATFVQDYCAAQGLYTLKEVYDKSWPDEIPYPGILQMKTIGCFPGRQFKN

@@ -40,7 +40,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [find_restriction_sites](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-restriction-sites) | -frs | [enzymes {'commercial', 'all', \<specific\>} ...] [min cuts (int)] [max cuts (int)] [order {'position', 'alpha'}]| Returns a dictionary of all of the restriction sites and their indices for each sequence in the file
 [guess_alphabet](https://github.com/biologyguy/BuddySuite/wiki/SB-Guess-alphabet) | -ga | None | Return the alphabet type found in the input file
 [guess_format](https://github.com/biologyguy/BuddySuite/wiki/SB-Guess-format) | -gf | None | Guess the flatfile format of the input file
-[hash_seq_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Hash-sequence-IDs) | -hsi | None | Rename all the identifiers in a sequence list to a 10 character hash
+[hash_seq_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Hash-sequence-IDs) | -hsi | [hash length (int)] | Rename all identifiers to random hashes
 [insert_seq](https://github.com/biologyguy/BuddySuite/wiki/SB-Insert-sequence) | -is | \<sequence\> \<location {front, rear, index (int)}\> | Insert a sequence at the desired location
 [isoelectric_point](https://github.com/biologyguy/BuddySuite/wiki/SB-Isoelectric-point) | -ip | None | Calculate isoelectric points
 [list_features](https://github.com/biologyguy/BuddySuite/wiki/SB-List-feature) | -lf | None | Return a dictionary mapping sequence IDs to features

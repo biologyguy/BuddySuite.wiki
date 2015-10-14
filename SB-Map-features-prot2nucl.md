@@ -5,11 +5,9 @@ Transfer protein feature annotations onto their corresponding nucleotide sequenc
 
 SeqBuddy will throw a warning if it finds sequences in either file that are not also present in the other, but this can be silenced with the -q flag. 
 
-The default output format is genbank, but this can be overridden with the -o flag.
 
 ### Examples
-#### Example 1
-#### input file 1: Mle-Panxα4_pep.gb
+#### Input file 1: Mle-Panxα4_pep.gb
     LOCUS       Mle-Panxα4               425 aa                     UNA 02-JAN-2015
     DEFINITION  cDNA and genomic - ML129317a.
     ACCESSION   Mle-Panxα4
@@ -34,7 +32,7 @@ The default output format is genbank, but this can be overridden with the -o fla
           421 kdsi*
     //
     
-#### input file 2: Mle-Panxα4_cdna.fa
+#### Input file 2: Mle-Panxα4_cdna.fa
     >Mle-Panxα4 cDNA and genomic - ML129317a.
     ATGGTTATTGAGCTGCTAGCTGGATACAAAGGTCTGTCCCCGTTTAAAGACGCGACTGTT
     GACGACTCATGGGACCAAATAAACCGATGTTACGTGTTCATCGCCATGGTGGTGATGGGT
@@ -59,10 +57,10 @@ The default output format is genbank, but this can be overridden with the -o fla
     AACGCTGACGTCATTGAAAACCTGTCGAAGTTGGATTCCTCCGTAATTGAACTAGGCAGC
     AAAGACTCAATCTAA
 
-#### usage
+#### Usage
 `$: sb Mle-Panxα4_cds.fa Mle-Panxα4_pep.gb -fp2d`
     
-#### output
+#### Output
     LOCUS       Mle-Panxα4              1275 bp    DNA              UNK 01-JAN-1980
     DEFINITION  Mle-Panxα4 cDNA and genomic - ML129317a.
     ACCESSION   Mle-Panxα4
@@ -102,7 +100,7 @@ The default output format is genbank, but this can be overridden with the -o fla
     //
 
 #### Example 2
-#### input file 1: N-terminal_pep.gb
+#### Input file 1: N-terminal_pep.gb
     LOCUS       Mle-Panxα3                66 aa                     UNA 02-JAN-2015
     DEFINITION  cDNA - ML036514a.
     ACCESSION   Mle-Panxα3
@@ -139,7 +137,7 @@ The default output format is genbank, but this can be overridden with the -o fla
            61 fhpqfa
     //
 
-#### input file 2: Mle-Panxα3.fa
+#### Input file 2: Mle-Panxα3.fa
     >Mle-Panxα3 cDNA - ML036514a.
     ATGTTGTTGCTCGGCTCACTCGGAACGATCAAGAACTTGAGCATCTTCAAAGACCTGTCC
     TTGGACGACTGGCTGGATCAGATGAACAGGACCTTCATGTTTCTACTGCTCTGTTTCATG
@@ -163,10 +161,10 @@ The default output format is genbank, but this can be overridden with the -o fla
     ATTTTCGGGGCTATCATGGAAAAACTGACACCTTCAGTCATTAAGCATTTGAGGATAGGT
     CACGTGCCCGGGGAGTATTTAACGGACCCAGCATAG
 
-#### usage
+#### Usage
 `$: sb Mle-Panxα3.fa N-terminal_pep.gb -fp2d`
     
-#### output
+#### Output
     Warning: Mle-Panxα4 is in the protein file, but not in the cDNA file
     
     LOCUS       Mle-Panxα3              1236 bp    DNA              UNK 01-JAN-1980

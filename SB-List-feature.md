@@ -1,6 +1,7 @@
 ## --list_features, -lf
 
 ### Description
+Output a tab separated list of all sequence annotations, including the location of each feature and any qualifiers that may be attached.
 
 ### Example
 #### Input file: TMDs.gb

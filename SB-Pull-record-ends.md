@@ -5,10 +5,7 @@ Return a given number of residues from either the front or back of each sequence
 
 ### Arguments
 #### Amount ( _int_ )
-The number of residues to return.
-
-#### Which end ( _{front, rear}_ )
-Specify which end of the sequence to return (short forms of each word will also work).
+The number of residues to return. If you wish to draw from the back end of your sequences, use negative numbers.
 
 ### Examples
 #### Input file: Mnemiopsis.fa
@@ -49,7 +46,7 @@ Specify which end of the sequence to return (short forms of each word will also 
 
 
 #### Usage example 1
-`$: sb Mnemiopsis.fa -pre 50 front`
+`$: sb Mnemiopsis.fa -pre 50`
 
 #### Output 
     >Mle-Panxα2 ML25998a.
@@ -63,7 +60,7 @@ Specify which end of the sequence to return (short forms of each word will also 
 
 
 #### Usage example 2
-`$: sb Mnemiopsis.fa -pre 10 r`
+`$: sb Mnemiopsis.fa -pre -10`
 
 #### Output 
     >Mle-Panxα2 ML25998a.

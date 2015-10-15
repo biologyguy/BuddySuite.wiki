@@ -1,4 +1,4 @@
-## --map_features_dna2prot, -fd2p
+## --map_features_nucl2prot, -fn2p
 
 ### Description
 Transfer nucleotide feature annotations onto their corresponding protein sequences. The nucleotide and amino acid files must be separate. 
@@ -57,7 +57,7 @@ SeqBuddy will throw a warning if it finds sequences in either file that are not 
     KDSI*
 
 #### Usage
-`$: sb Mle-Panxα4_cds.gb Mle-Panxα4_pep.fa -fd2p`
+`$: sb Mle-Panxα4_cds.gb Mle-Panxα4_pep.fa -fn2p`
     
 #### Output
     LOCUS       Mle-Panxα4               425 aa                     UNK 01-JAN-1980
@@ -136,7 +136,7 @@ SeqBuddy will throw a warning if it finds sequences in either file that are not 
     RIGTSGRVLLNIVAQNTNPIIFGAIMEKLTPSVIKHLRIGHVPGEYLTDPA*
 
 #### Usage
-`$: sb Mle-Panxα3.fa N-terminal_cds.gb -fd2p`
+`$: sb Mle-Panxα3.fa N-terminal_cds.gb -fn2p`
     
 #### Output
     Warning: Mle-Panxα4 is in the cDNA file, but not in the protein file

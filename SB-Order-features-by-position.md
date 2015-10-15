@@ -3,12 +3,13 @@
 ### Description
 Re-order all sequence features by their start position.
 
-### Modifiers
-#### --params/-p 'rev'
+### Argument
+#### Reverse ( _str_ )
+**Optional**. Explanation
 Passing in the word 'rev' will reverse the sort order.
 
 ### Examples
-#### input file: Mle-Panxα3.gb
+#### Input file: Mle-Panxα3.gb
     LOCUS       Mle-Panxα3               412 aa                     UNA 02-JAN-2015
     DEFINITION  cDNA - ML036514a.
     ACCESSION   Mle-Panxα3
@@ -39,11 +40,10 @@ Passing in the word 'rev' will reverse the sort order.
           361 rigtsgrvll nivaqntnpi ifgaimeklt psvikhlrig hvpgeyltdp a*
     //
         
-####Example 1
-#### usage
+#### Usage example 1
 `$: sb Mle-Panxα3.gb -ofp`
     
-#### output
+#### Output
     LOCUS       Mle-Panxα3               412 aa                     UNA 02-JAN-2015
     DEFINITION  cDNA - ML036514a.
     ACCESSION   Mle-Panxα3
@@ -74,11 +74,10 @@ Passing in the word 'rev' will reverse the sort order.
           361 rigtsgrvll nivaqntnpi ifgaimeklt psvikhlrig hvpgeyltdp a*
     //
     
-####Example 2
-#### usage
+#### Usage example 2
 `$: sb Mle-Panxα3.gb -ofp -p 'rev'`
 
-#### output
+#### Output
     LOCUS       Mle-Panxα3               412 aa                     UNA 02-JAN-2015
     DEFINITION  cDNA - ML036514a.
     ACCESSION   Mle-Panxα3

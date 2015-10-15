@@ -138,7 +138,7 @@ ORIGIN
     RIGTSGRVLLNIVAQNTNPIIFGAIMEKLTPSVIKHLRIGHVPGEYLTDPA*
 
 #### Usage
-`$: sb Mle-Panxα3.fa N-terminal_cds.gb -fn2p`
+`$: sb Mle-Panxα3.fa N-terminal_mrna.gb -fn2p`
     
 #### Output
 ```genbank

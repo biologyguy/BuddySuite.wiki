@@ -40,7 +40,7 @@ Calculates the molecular weight, in daltons, of all protein, DNA, or RNA molecul
     40727.33	Mle-Panxα10B
 
 #### Example 2
-#### Input file: Mnemiopsis_cds.nex
+#### Input file: Mnemiopsis_cds.phy
 ```phylip
  3 1952
 Mle-Panxα9   ---------atgttagacatactttcaaagtttaaaggagttactcctt---ttaaaggtataacgatagatgacgggtgggatcaactcaatcggagttttatgtt-----------cgtcctgctcgttgtcatgggaacgactgtcactgtccggcaatacaccggcagtgt---catcagttgtgacggctt---------caaaaagtttggatccacttttgcggaggattactgttggacccagggactgtacacagttttagaaggatatgaccaacccagccaaaatatcccttacccaggcctccttccagacg-----aggcaccaccctgt---------acaccagtcagactcaaggacggtacgaggttaaagtgcccagaccctgatcagttgttgtcaccgacgcggatatcccacctatggtaccagtgggtccctttttacttctggttggcggctgctgccttcttcatgccctaccttctgtacaagaattttggcatgggagatatcaagcctctcgtgagattactacacaatccagtagaatcagaccaggagttaaagaagatgacagacaaggctgcaacatggctgttctacaagtttgacctgtacatgagcgaacagtcgctcctagcaagtctc---------------accagaaaacac------------ggtcttggtctatccatggtctttgtaaagatcctatacgccgcagtgtcgttcgggtgtttcctcctgaccgctgagatgttctcaattggagattttaaaacctatgg------atcagaatggatcaagaagttaaagttggaagataatctagctacggaggaaa--------aggataaactttttcctaagatggtggcatgtgaagtgaaacgctggggtgcatcaggtattgaggaggaacaagggatgtgtgtcctggcccccaacgtaatcaaccaatacctcttccttattctctggttctgtctggtattcgtgatgttctgcaacattgtctccatattcgcctccctcatcaagctcctcttcacctacggctcctaccgccgcctcctttccaccgccttcctgagggacgactccgccatcaaacaca---------tgtacttcaacgtggggtcgtcagggagattgatattgcacgtgctggcgaacaacaccgccccgcgcgtcttcgaggacatcctgct-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------gaccctggcccccaagctgatccaacgg-------------------------------------aaactcagaggtaacggaaaagc-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------tttgtag-----
@@ -49,7 +49,7 @@ Mle-Panxα1   atgtactggatatttgagatttgtcaagagataaagcgagctcaatcct---gccgaaagttcgcg
 ```
 
 #### Usage
-    `$: sb Mnemiopsis_cds.fa -mw`
+    `$: sb Mnemiopsis_cds.phy -mw`
 
 #### Output
     ssDNA		dsDNA		ID

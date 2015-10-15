@@ -3,7 +3,7 @@
 ### Description
 Re-order all sequence features alpha-numerically.
 
-### Argument(s)
+### Argument
 #### Reverse ( _str_ )
 **Optional**.
 Passing in the word 'rev' will reverse the sort order.

@@ -51,8 +51,8 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [merge](https://github.com/biologyguy/BuddySuite/wiki/SB-Merge) | -mrg | None | Group a sequence files together
 [molecular_weight](https://github.com/biologyguy/BuddySuite/wiki/SB-Molecular-weight) | -mw | None | Computes the molecular weight of each sequence
 [num_seqs](https://github.com/biologyguy/BuddySuite/wiki/SB-Number-of-sequences) | -ns | None | Counts how many sequences are present
-[order_features_alphabetically](https://github.com/biologyguy/BuddySuite/wiki/SB-Order-features-alphabetically) | -ofa | None | Change the output order of sequence features, based on sequence position
-[order_features_by_position](https://github.com/biologyguy/BuddySuite/wiki/SB-Order-features-by-position) | -ofp | None | Change the output order of sequence features, based on sequence position
+[order_features_alphabetically](https://github.com/biologyguy/BuddySuite/wiki/SB-Order-features-alphabetically) | -ofa | ['rev'] | Change the output order of sequence features, based on sequence position
+[order_features_by_position](https://github.com/biologyguy/BuddySuite/wiki/SB-Order-features-by-position) | -ofp | ['rev'] | Change the output order of sequence features, based on sequence position
 [order_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Order-IDs) | -oi | ['rev'] | Sort all sequences by id in alpha-numeric order (reverse with 'rev')
 [order_ids_randomly](https://github.com/biologyguy/BuddySuite/wiki/SB-Order-IDs-randomly) | -oir | None | Randomly reorder the position of records in the file
 [pull_random_record](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-random-record) | -prr | [number (int)] | Extract random sequence(s)

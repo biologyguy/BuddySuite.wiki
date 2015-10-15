@@ -40,86 +40,13 @@ Calculates the molecular weight, in daltons, of all protein, DNA, or RNA molecul
     40727.33	Mle-Panxα10B
 
 #### Example 2
-#### Input file: Mnemiopsis_cds.fa
-    >Mle-Panxα9 cDNA - ML47742a.
-    ATGTTAGACATACTTTCAAAGTTTAAAGGAGTTACTCCTTTTAAAGGTATAACGATAGAT
-    GACGGGTGGGATCAACTCAATCGGAGTTTTATGTTCGTCCTGCTCGTTGTCATGGGAACG
-    ACTGTCACTGTCCGGCAATACACCGGCAGTGTCATCAGTTGTGACGGCTTCAAAAAGTTT
-    GGATCCACTTTTGCGGAGGATTACTGTTGGACCCAGGGACTGTACACAGTTTTAGAAGGA
-    TATGACCAACCCAGCCAAAATATCCCTTACCCAGGCCTCCTTCCAGACGAGGCACCACCC
-    TGTACACCAGTCAGACTCAAGGACGGTACGAGGTTAAAGTGCCCAGACCCTGATCAGTTG
-    TTGTCACCGACGCGGATATCCCACCTATGGTACCAGTGGGTCCCTTTTTACTTCTGGTTG
-    GCGGCTGCTGCCTTCTTCATGCCCTACCTTCTGTACAAGAATTTTGGCATGGGAGATATC
-    AAGCCTCTCGTGAGATTACTACACAATCCAGTAGAATCAGACCAGGAGTTAAAGAAGATG
-    ACAGACAAGGCTGCAACATGGCTGTTCTACAAGTTTGACCTGTACATGAGCGAACAGTCG
-    CTCCTAGCAAGTCTCACCAGAAAACACGGTCTTGGTCTATCCATGGTCTTTGTAAAGATC
-    CTATACGCCGCAGTGTCGTTCGGGTGTTTCCTCCTGACCGCTGAGATGTTCTCAATTGGA
-    GATTTTAAAACCTATGGATCAGAATGGATCAAGAAGTTAAAGTTGGAAGATAATCTAGCT
-    ACGGAGGAAAAGGATAAACTTTTTCCTAAGATGGTGGCATGTGAAGTGAAACGCTGGGGT
-    GCATCAGGTATTGAGGAGGAACAAGGGATGTGTGTCCTGGCCCCCAACGTAATCAACCAA
-    TACCTCTTCCTTATTCTCTGGTTCTGTCTGGTATTCGTGATGTTCTGCAACATTGTCTCC
-    ATATTCGCCTCCCTCATCAAGCTCCTCTTCACCTACGGCTCCTACCGCCGCCTCCTTTCC
-    ACCGCCTTCCTGAGGGACGACTCCGCCATCAAACACATGTACTTCAACGTGGGGTCGTCA
-    GGGAGATTGATATTGCACGTGCTGGCGAACAACACCGCCCCGCGCGTCTTCGAGGACATC
-    CTGCTGACCCTGGCCCCCAAGCTGATCCAACGGAAACTCAGAGGTAACGGAAAAGCTTTG
-    TAG
-    >Mle-Panxα7A cDNA - ML218922a-1.
-    ATGGGGGTGGAAATTCTGTTTCCCATAATCAACAGAGCCACCGCTCCGATCAAGTCTGTT
-    AACATCGACGATTTGAGTAGTCAGCTCAACCGAACTTTTATGTTTTACTTATCGCTGACT
-    TTCGCCATCACTATCACCATCAGGCAGCAGCTAGGCGGAGCGTACATTGCTTGTGACGGA
-    TTCTCCAGAGACGAGGAATATGAACGGTTTGCAGAGGAGTGGTGCTGGAGTAGTGGAATC
-    TACACTATCAAGGAGGCTTATGAGATGAGCAACAGAGTCAGCCCTTATCCGGGAATAATC
-    CCAGAAAATCTACCAGCCTGTATAGAGATGGAGCTGATATCTGGGGGCAGAGTAGAGTGT
-    CCTGAAGAGAAAGACGTCAAGCCTTTCACCAGGATATACCAATCTTGGTACCCATTTGTG
-    ATGTTTTACTATTGGCTGACTGCTTTGATGTTTTTCTTGCCGTACCAGCTTTACAAGGTC
-    TTTGGTTTTGAAGACGTCAAAGCGGTTGTAGCTATGTTGCAGAACCCGGTAGAGGATGGC
-    TTTGAGAAGAAGGAGCTGATAAAAAGGGGTTCAGTGTGGCTGTATCTTAAATCTACAATG
-    ACCCTTTCCAACCCTTCAGTTTACTCGAGCTTCATCGTGAAACACAGCCTAGCTTTCTAC
-    GCTCTTACTGTCAAGGTTATGTATTTGGGGAACACACTTCTTATGTACTGGCTGACTCAC
-    AAAATGTTCAAGTTTGGATCGTTTGCGGAGTACGGTCTTCTCTGGGACACAAGAAACCCA
-    CTTAACAACGTCCAGAGCCTTGTTCAAGAGAAATTGTTCCCAAAAGTTGCAGCGTGCGAA
-    GTAAAGCGCTTTGGTGCATCGGGACTTGAGGAGGACCAAGGTATGTGCATGCTGGCTCTA
-    AACGTCCTTAACCAGTACCTCTTCTTAATCTTCTGGTTCTGTCTCCTTTTCGTGACAATA
-    GTCAACACCATATCCCTCCTCCTCACCCTCCTTAACATCATCTCTCCTTGCTTTATGCTC
-    CAACAGTTTCTCCTGGCCTCCTCTCTTGATAGGAGTCCAGCTGTCGGTGTCATATCCAAG
-    CTGTATCTTGACTGTGGTTCCTCGCTAAGGTTCATCATGACTATATTTGCTTGGAATGTA
-    GACCCAAAATTGTTTGGGGAGATTTTAGTACAGCTCAACTCTCTCCTTGCCAAGGATGAA
-    TCGCCCAGGGCTGAAGTGCTGAAGCGGCGTTCAAAAAAAGTGAAAGTTCCAAGTCCAAGA
-    AAGCCTAAACTCTTATTTCATGAAGAAATTAAGAAAAAGTTAATAAAGAGGACTGAACGA
-    AAAGATGATAACCTAACCAATTTCACGAATATGTCGAAAATTAGCAAGAAGTTTGAAGGC
-    CTCAAAAAAAGAAATCTCCTTCAGACGAAAAGCATCATTAATGTAAGCGTTCCTAAGAAA
-    ATGAGCGAGTTAGAAGTAGAAGAAGATTTCATTCTTACTCCTACTGAAGAAAGTGGTATC
-    CAAAACAACCCTGACACCAAGTATGCTCAAGAGGATGTACTGGACTCAGAGTACGTAGTG
-    GTGGAACAATCAGTCCCAGAAACAATGACAGAGCAGGAATCAGTGGAGGAATCAGTCCCA
-    GAGATAAGTAAAGCTGAGCAAGAAGGCGGGAGCTCAGATCACATCGATGTTGAGGAGACC
-    CCGCCAGCATCAGATGTTGATCGCGAAGTCAACTCTCCGATTGTTCAGCACGAATATCAG
-    GTTCAGATCGACTTGGTTTCCGACGATGGAAGCGCCCATCGTTTATCGTCAGATGAAGCT
-    CTTTTTCCGCTGCGGATCCCTATTGTGAAATTGAATGGCGATGTTCTGTCATTAAGATCC
-    GAGAGTTTGCAGTAA
-    >Mle-Panxα1 cDNA - ML078817.
-    ATGTACTGGATATTTGAGATTTGTCAAGAGATAAAGCGAGCTCAATCCTGCCGAAAGTTC
-    GCGATAGACGGACCATTCGACTGGACGAACCGGATTATCATGCCAACACTCATGGTAATC
-    TGCTGCTTTCTCCAAACCTTCACCTTCATGTTCGGCAGCAACATCAGCTGTATCGGCTTC
-    GAGAAGTTGGAAAGGAACTTTGTGGAGGAGTACTGCTGGACCCAGGGTATCTATACAAGC
-    AAGGCTGCGTATAACATGCCATTACATACTCCCTACCCGGGGATTGCCCCCTGTGTGCCC
-    GAGTATGATCCCGTGACTCAGAAGTATTGGTTACCCTGTGGGGTGGAGGAAGAAGACAAG
-    GCTTATCATTTGTGGTATCAGTGGGTTCCGTTTTACTTTCTCGCTGTGGCCGTGGGTTAT
-    TATTTGCCATTTCTTATCTTGAAGGGTTCAAAGCTGCATCAGGTGAAGCCGCTGATTACG
-    TATTTGATGAACCAGAGGAACCTGGAGACTGATCCTAACCATTTGGTAGGAAAGCTATCG
-    CATTGGATCTTCAGACAGCTTGTTTATTCAAGGTTTGCGGCCACCTCTACAATCAGAATG
-    TACTGGCACGACTGGGGGCTTGTCCTCCTTGTTTGCTCTGTAAAGATCCTCTACCTTACC
-    GTCTCTCTTATCCACCTCTTTGCCACTGCCAAGATGTTCCACATCGGCAACTGGTTTACG
-    TACGGGATCATGTTCGCGCGGCGCAGCAACAGTCACACTACCCACGTTAAGGATGTGTTC
-    TTCCCGAAGATGGTGGCCTGTAAGATCGAGACATGGAGTTTCACAGGGAAGAATCATCTT
-    CACGGGATGTGTGTTTTAGCTCTGAACGTGATGAACCAATATTTGTTTTTGATCGTGTGG
-    TACGTCAACGTAATCATCATCTTCCTCAACAGTATCAGCTGTATTTACACTATAGTCAAG
-    TTTTGTAGCCCTAACATCGTTCACCACCGGATAGTCAACTCCTCCTCCTTAGACGACCAC
-    CATGACTTTACCCGGATGTTTGGTTATGTGGGACCTTCCGGACGGATAATCCTGGCTAAA
-    ATGTCGGAACATATGCCGGGGTACATGCTGAAACAAGTAGCCAAGAAGGTGACAGAGAAG
-    ATAGATATAGAGAATGAAAAGAATAGAGGGAGAGCCCCGACTATTAAGTTTACCAAGGTT
-    AACGGTCAGCCCTCAGAGCTGGCCAGACAGCCTCTCATGCACCTGAACGCTCTGATGTTA
-    GGGATGGTTCCTCAGAATCTACCAGAACCTAAAATTCAGAATATCCAACGGTCGCAGAAA
-    AAAGTACGGTTTCTGGTTTAA
+#### Input file: Mnemiopsis_cds.nex
+```phylip
+ 3 1952
+Mle-Panxα9   ---------atgttagacatactttcaaagtttaaaggagttactcctt---ttaaaggtataacgatagatgacgggtgggatcaactcaatcggagttttatgtt-----------cgtcctgctcgttgtcatgggaacgactgtcactgtccggcaatacaccggcagtgt---catcagttgtgacggctt---------caaaaagtttggatccacttttgcggaggattactgttggacccagggactgtacacagttttagaaggatatgaccaacccagccaaaatatcccttacccaggcctccttccagacg-----aggcaccaccctgt---------acaccagtcagactcaaggacggtacgaggttaaagtgcccagaccctgatcagttgttgtcaccgacgcggatatcccacctatggtaccagtgggtccctttttacttctggttggcggctgctgccttcttcatgccctaccttctgtacaagaattttggcatgggagatatcaagcctctcgtgagattactacacaatccagtagaatcagaccaggagttaaagaagatgacagacaaggctgcaacatggctgttctacaagtttgacctgtacatgagcgaacagtcgctcctagcaagtctc---------------accagaaaacac------------ggtcttggtctatccatggtctttgtaaagatcctatacgccgcagtgtcgttcgggtgtttcctcctgaccgctgagatgttctcaattggagattttaaaacctatgg------atcagaatggatcaagaagttaaagttggaagataatctagctacggaggaaa--------aggataaactttttcctaagatggtggcatgtgaagtgaaacgctggggtgcatcaggtattgaggaggaacaagggatgtgtgtcctggcccccaacgtaatcaaccaatacctcttccttattctctggttctgtctggtattcgtgatgttctgcaacattgtctccatattcgcctccctcatcaagctcctcttcacctacggctcctaccgccgcctcctttccaccgccttcctgagggacgactccgccatcaaacaca---------tgtacttcaacgtggggtcgtcagggagattgatattgcacgtgctggcgaacaacaccgccccgcgcgtcttcgaggacatcctgct-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------gaccctggcccccaagctgatccaacgg-------------------------------------aaactcagaggtaacggaaaagc-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------tttgtag-----
+Mle-Panxα7A  atg---ggggtggaaattctgtttcccataatcaacagagccaccgctccgatcaagtctgttaacatcgacgatttgagtagtcagctcaaccgaacttttatgtt-----------ttacttatcgctgactttcgccatcactatcaccatcaggcagcagctaggcggagcgtacattgcttgtgacggattctccagagacgaggaatatgaac---ggtttgcagaggagtggtgctggagtagtggaatctacactatcaaggaggcttatgagatgagcaacagagtcagcccttatccgggaataatcccagaaa-----atctaccagcctgt---------atagagatggagctgatatctgggggcagagtagagtgtcctgaagagaaagacgtcaagcctttcaccaggatataccaatcttggtacccatttgtgatgttttactattggctgactgctttgatgtttttcttgccgtaccagctttacaaggtctttggttttgaagacgtcaaagcggttgtagctatgttgcagaacccggtagaggatggctttgagaagaaggagctgataaaaaggggttcagtgtggctgtatcttaaatctacaatgaccctttccaacccttcagtttactcgagcttc---------------atcgtgaaacac------------agcctagctttctacgctcttactgtcaaggttatgtatttggggaacacacttcttatgtactggctgactcacaaaatgttcaagtttggatcgtttgcggagtacgg------tcttctctgggacacaa-----------gaaacccacttaacaacgtccagagccttgttcaagagaaattgttcccaaaagttgcagcgtgcgaagtaaagcgctttggtgcatcgggacttgaggaggaccaaggtatgtgcatgctggctctaaacgtccttaaccagtacctcttcttaatcttctggttctgtctccttttcgtgacaatagtcaacaccatatccctcctcctcaccctccttaacatcatctctccttgctttatgctccaacagtttctcctggcctcctctcttgataggagtccagctgtcggtgtcatatccaagctgtatcttgactgtggttcctcgctaaggttcatcatgactatatttgcttggaatgtagacccaaaattgtttggggagattttagtacagctcaactctctccttgccaaggatgaatcgcccagggctgaagtgctgaagcggcgttcaaaaaaagtgaaagttccaagtccaagaaagcctaaactcttatttcatgaagaaattaagaaaaagttaataaagaggactgaacgaaaagatgataacctaaccaatttcacgaatatgtcgaaaattagcaagaagtttgaaggcctcaaaaaaagaaatctccttcagacgaaaagcatcattaatgtaagcgttcctaagaaaatgagcgagttagaagtagaagaagatttcattcttactcctactgaagaaagtggtatccaaaacaaccctgacaccaagtatgctcaagaggatgtactggactcagagtacgtagtggtggaacaatcagtcccagaaacaatgacagagcaggaatcagtggaggaatcagtcccagagataagtaaagctgagcaagaaggcgggagctcagatcacatcgatgttgaggagaccccgccagcatcagatgttgatcgcgaagtcaactctccgattgttcagcacgaatatcaggttcagatcgacttggtttccgacgatggaagcgcccatcgtttatcgtcagatgaagctctttttccgctgcggatccctattgtgaaattgaatggcgatgttctgtcattaagatccgagagtttgcagtaa--
+Mle-Panxα1   atgtactggatatttgagatttgtcaagagataaagcgagctcaatcct---gccgaaagttcgcgatagacggaccattcgactggacgaaccggattatcatgccaacactcatggtaatctgctgctttctccaaaccttcaccttcatgttcggcagca--------------acatcagctgtatcggctt---------cgagaagttggaaaggaactttgtggaggagtactgctggacccagggtatctatacaagcaaggctgcgtataacatgcc---attacatactccctacccggggattgccccctgtgtgcccgagtatgatcccgtgactcagaagtattggttaccctgtggggtggaggaagaagacaaggct-----------------------------------tatcatttgtggtatcagtgggttccgttttactttctcgctgtggccgtgggttattatttgccatttcttatcttgaagggttcaaagctgcatcaggtgaagccgctgattacgtatttgatgaaccagaggaacctggagactgatcctaaccatttggtaggaaagctatcgcattgg------------------------atcttcagacagcttgtttattcaaggtttgcggccacctctacaatcagaatgtactggcacgactgggggcttgtcctccttgtttgctctgtaaagatcctctaccttaccgtctctcttatccacctctttgccactgccaagatgttccacatcggcaactggtttacgtacgggatcatgttcgcgcggcgcagca-----------acagtcacactacccacg------------ttaaggatgtgttcttcccgaagatggtggcctgtaagatcgagacatggagtttcacagggaagaatcatcttcacgggatgtgtgttttagctctgaacgtgatgaaccaatatttgtttttgatcgtgtggtacgtcaacgtaatcatcatcttcctcaacagtatcagctgtatttacactatagtcaagttttgtagccctaacatcgttcaccaccggatagtcaactcctcctccttagacgaccaccatgactttacccgga---------tgtttggttatgtgggaccttccggacggataatcctggctaaaatgtcggaacata------------tgccggggtacatgctgaaac------------------------------------------------------------------------------------------------------------------aagtagccaagaaggtgacagagaagatagatatagagaatgaaaa--------------------------------------------------------------------------------------------------------------------------gaatagagggag-----------------------------------------agccccgactattaagtttaccaaggtt----------------------aacggtca-------gccctcagagctggccagacagc--------------------ctctcatgca-----------------------------cctgaacgctctgatgttagggatggttcctcagaatctacca-----------------------------------gaacctaaaattcaga--------atatccaacggtcgcag---------------------------------------------------------------------------------aaaaaagtacggtttctggtttaa
+```
 
 #### Usage
     `$: sb Mnemiopsis_cds.fa -mw`

@@ -1,14 +1,14 @@
 ## --pull_random_record, -prr
 
 ### Description
-Extract a record or records from a sequence set at random. To increase the number of records returned, pass an integer in with the -p flag. 
+Extract a record or records from a sequence set at random.
 
-### Modifiers
-#### --params/-p
-Specify an integer value for the number of records to return  
+### Argument
+#### Number ( _int_ )
+**Optional**. Specify an integer value for the number of records to return (default=1)
 
 ### Examples
-#### input file: Drosophila.nex
+#### Input file: Drosophila.nex
     #NEXUS
     begin data;
         dimensions ntax=8 nchar=316;
@@ -25,10 +25,10 @@ Specify an integer value for the number of records to return
     ;
     end;    
 
-#### usage example 1
+#### Usage example 1
 `$: sb Drosophila.nex -prr`
 
-#### output     
+#### Output     
     #NEXUS
     begin data;
         dimensions ntax=1 nchar=316;
@@ -38,10 +38,10 @@ Specify an integer value for the number of records to return
     ;
     end;
 
-#### usage example 2
-`$: sb Drosophila.nex -prr -p 4`
+#### Usage example 2
+`$: sb Drosophila.nex -prr 4`
 
-#### output 
+#### Output 
     #NEXUS
     begin data;
         dimensions ntax=4 nchar=316;

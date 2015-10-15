@@ -141,6 +141,8 @@ ORIGIN
 `$: sb Mle-Panxα3.fa N-terminal_mrna.gb -fn2p`
     
 #### Output
+Note that the size mismatch warning indicates that the amino acid sequence is 200 residues and the translated nucleotide sequence is 412 residues. This is expected in our example, but could reveal an issue with your data.
+
 ```genbank
 Warning: Mle-Panxα4 is in the cDNA file, but not in the protein file
 Warning: size mismatch between aa and nucl seqs for Mle-Panxα3 --> 200, 412

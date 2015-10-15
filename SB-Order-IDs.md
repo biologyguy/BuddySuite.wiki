@@ -3,12 +3,12 @@
 ### Description
 Sort all sequences by ID in alpha-numeric order.
 
-### Modifiers
-#### --params/-p 'rev'
-Pass in the word 'rev' will reverse the sort order.
+### Argument
+#### Reverse ( _str_ )
+**Optional**. Passing in the word 'rev' will reverse the sort order.
 
 ### Examples
-#### input file: Drosophila.nex
+#### Input file: Drosophila.nex
     #NEXUS
     begin data;
         dimensions ntax=8 nchar=316;
@@ -25,10 +25,10 @@ Pass in the word 'rev' will reverse the sort order.
     ;
     end;   
 
-#### usage example 1
+#### Usage example 1
 `$: sb Drosophila.nex -oi`
 
-#### output 
+#### Output 
     #NEXUS
     begin data;
         dimensions ntax=8 nchar=316;
@@ -45,10 +45,10 @@ Pass in the word 'rev' will reverse the sort order.
     ;
     end;
 
-#### usage example 2
-`$: sb Drosophila.nex -oi -p rev`
+#### Usage example 2
+`$: sb Drosophila.nex -oi rev`
 
-#### output
+#### Output
     #NEXUS
     begin data;
         dimensions ntax=8 nchar=316;

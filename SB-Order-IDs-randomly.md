@@ -1,10 +1,10 @@
 ## --order_ids_randomly, -oir
 
 ### Description
-Randomly change the relative order of sequences. 
+Randomly change the order of sequences. 
 
-### Examples
-#### input file: Drosophila.nex
+### Example
+#### Input file: Drosophila.nex
     #NEXUS
     begin data;
         dimensions ntax=8 nchar=316;
@@ -21,10 +21,10 @@ Randomly change the relative order of sequences.
     ;
     end;   
 
-#### usage example 1
+#### Usage example
 `$: sb Drosophila.nex -oir`
 
-#### output 
+#### Output 
     #NEXUS
     begin data;
         dimensions ntax=8 nchar=316;

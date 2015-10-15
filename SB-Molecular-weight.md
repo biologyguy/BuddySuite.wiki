@@ -5,7 +5,7 @@ Calculates the molecular weight, in daltons, of all protein, DNA, or RNA molecul
 
 ### Examples
 #### Example 1
-##### input file: Mnemiopsis_pep.fa
+#### Input file: Mnemiopsis_pep.fa
     >Mle-Panxα12 cDNA - ML25997a.
     MVIDILSGFKGITPFKGITLDDGWDQINRSFMFVLCVLMGTVVTVRQYAGGIISCDGFTK
     YSGSFSEDYCWTQGLYTIKEAYDLLTMNVPYPGVIPEDMPTCIERELINGGRVSCPDPET
@@ -30,17 +30,17 @@ Calculates the molecular weight, in daltons, of all protein, DNA, or RNA molecul
     SGIEEEQGMCVLAPNVINQYLFLILWFCLVFVMFCNIVSIFASLIKLLFTYGSYRRLLST
     AFLRDDSAIKHMYFNVGSSGRLILHVLANNTAPRVFEDILLTLAPKLIQRKLRAKDYD*
 
-##### usage example 1
+#### Usage
 `$: sb Mnemiopsis_pep.fa -mw`
 
-##### output 
+#### Output 
     Protein     ID
     45692.99	Mle-Panxα12
     45619.81	Mle-Panxα9
     40727.33	Mle-Panxα10B
 
 #### Example 2
-##### input file: Mnemiopsis_cds.fa
+#### Input file: Mnemiopsis_cds.fa
     >Mle-Panxα9 cDNA - ML47742a.
     ATGTTAGACATACTTTCAAAGTTTAAAGGAGTTACTCCTTTTAAAGGTATAACGATAGAT
     GACGGGTGGGATCAACTCAATCGGAGTTTTATGTTCGTCCTGCTCGTTGTCATGGGAACG
@@ -121,9 +121,10 @@ Calculates the molecular weight, in daltons, of all protein, DNA, or RNA molecul
     GGGATGGTTCCTCAGAATCTACCAGAACCTAAAATTCAGAATATCCAACGGTCGCAGAAA
     AAAGTACGGTTTCTGGTTTAA
 
-##### usage example 2
+#### Usage
     `$: sb Mnemiopsis_cds.fa -mw`
-##### output
+
+#### Output
     ssDNA		dsDNA		ID
     371260.62	743495.12	Mle-Panxα9
     579978.02	1158636.92	Mle-Panxα7A

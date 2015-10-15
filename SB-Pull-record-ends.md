@@ -3,15 +3,15 @@
 ### Description
 Return a given number of residues from either the front or back of each sequence.  
 
-### Positional arguments
-#### First
-A positive integer amount, for the number of residues to return.
+### Arguments
+#### Amount ( _int_ )
+The number of residues to return.
 
-#### Second
-The word 'front' or 'rear', to denote which end of the sequence to return.
+#### Which end ( _{front, rear}_ )
+Specify which end of the sequence to return (short forms of each word will also work).
 
 ### Examples
-#### input file: Mnemiopsis.fa
+#### Input file: Mnemiopsis.fa
     >Mle-Panxα2 ML25998a.
     MVLDLISGSLNGFLKIKSVSIDDQWDQINRTYLVMFCILSGTIMTFKQNLGSIIHCISDA
     RGDDSSFADAHATFVQDYCAAQGLYTLKEVYDKSWPDEIPYPGILQMKTIGCFPGRQFKN
@@ -48,10 +48,10 @@ The word 'front' or 'rear', to denote which end of the sequence to return.
     GGSGRVILHHLADNLHPCTFEKLIRRYWWLKRNEYVQYNGHLKTS*
 
 
-#### usage example 1
-`$: sb Mnemiopsis.fa -pre 50 'front'`
+#### Usage example 1
+`$: sb Mnemiopsis.fa -pre 50 front`
 
-#### output 
+#### Output 
     >Mle-Panxα2 ML25998a.
     MVLDLISGSLNGFLKIKSVSIDDQWDQINRTYLVMFCILSGTIMTFKQNL
     >Mle-Panxα3 ML036514a.
@@ -62,10 +62,10 @@ The word 'front' or 'rear', to denote which end of the sequence to return.
     MIYWVWAVFKRMAPFKVVTLDDRWDQMNRSFMMPLTMSFAYLIDYGIIAG
 
 
-#### usage example 2
-`$: sb Mnemiopsis.fa -pre 10 'rear'`
+#### Usage example 2
+`$: sb Mnemiopsis.fa -pre 10 r`
 
-#### output 
+#### Output 
     >Mle-Panxα2 ML25998a.
     GLSFVDSTV*
     >Mle-Panxα3 ML036514a.

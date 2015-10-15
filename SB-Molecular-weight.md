@@ -34,11 +34,12 @@ Calculates the molecular weight, in daltons, of all protein, DNA, or RNA molecul
 `$: sb Mnemiopsis_pep.fa -mw`
 
 #### Output 
-    Protein     ID
-    45692.99	Mle-Panxα12
-    45619.81	Mle-Panxα9
-    40727.33	Mle-Panxα10B
-
+```text
+ID			   Protein
+Mle-Panxα12	45692.99
+Mle-Panxα9		45619.81
+Mle-Panxα10B	40727.33
+```
 #### Example 2
 #### Input file: Mnemiopsis_cds.phy
 ```phylip
@@ -52,7 +53,9 @@ Mle-Panxα1   atgtactggatatttgagatttgtcaagagataaagcgagctcaatcct---gccgaaagttcgcg
     `$: sb Mnemiopsis_cds.phy -mw`
 
 #### Output
-    ssDNA		dsDNA		ID
-    371260.62	743495.12	Mle-Panxα9
-    579978.02	1158636.92	Mle-Panxα7A
-    414477.22	828738.32	Mle-Panxα1
+```text
+ID			   ssDNA	   dsDNA
+Mle-Panxα9		371242.6	743477.1
+Mle-Panxα7A	579960.0	1158618.9
+Mle-Panxα1		414459.2	828720.3
+```

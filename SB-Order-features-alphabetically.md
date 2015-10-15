@@ -5,8 +5,7 @@ Re-order all sequence features alpha-numerically.
 
 ### Argument
 #### Reverse ( _str_ )
-**Optional**.
-Passing in the word 'rev' will reverse the sort order.
+**Optional**. Passing in the word 'rev' will reverse the sort order.
 
 ### Examples
 #### Input file: Mle-Panxα3.gb

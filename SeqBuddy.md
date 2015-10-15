@@ -46,8 +46,8 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [list_features](https://github.com/biologyguy/BuddySuite/wiki/SB-List-feature) | -lf | None | Print a pretty list of sequence annotations
 [list_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-List-IDs) | -li | [columns (int)] | Output list of sequence identifiers in one (default) or more columns
 [lowercase](https://github.com/biologyguy/BuddySuite/wiki/SB-Lowercase) | -lc | None | Convert sequences to lowercase
-[map_features_dna2prot](https://github.com/biologyguy/BuddySuite/wiki/SB-Map-features-nucl2prot) | -fd2p | None | Take the features annotated onto cDNA sequences and map to protein sequences. Both a protein and cDNA file must be passed in
-[map_features_prot2dna](https://github.com/biologyguy/BuddySuite/wiki/SB-Map-features-prot2nucl) | -fp2d | None | Take the features annotated onto protein sequences and map to cDNA sequences. Both a protein and cDNA file must be passed in
+[map_features_nucl2prot](https://github.com/biologyguy/BuddySuite/wiki/SB-Map-features-nucl2prot) | -fn2p | None | Transfer annotations from cDNA/mRNA sequences onto protein sequences
+[map_features_prot2nucl](https://github.com/biologyguy/BuddySuite/wiki/SB-Map-features-prot2nucl) | -fp2n | None | Transfer annotations from protein sequences onto cDNA/mRNA sequences
 [merge](https://github.com/biologyguy/BuddySuite/wiki/SB-Merge) | -mrg | None | Group a sequence files together
 [molecular_weight](https://github.com/biologyguy/BuddySuite/wiki/SB-Molecular-weight) | -mw | None | Computes the molecular weight of each sequence
 [num_seqs](https://github.com/biologyguy/BuddySuite/wiki/SB-Number-of-sequences) | -ns | None | Counts how many sequences are present

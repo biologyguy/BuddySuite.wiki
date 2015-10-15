@@ -4,7 +4,7 @@
 Count how many individual sequence records are present
 
 ### Example
-#### input file: Drosophila.nex
+#### Input file: Drosophila.nex
     #NEXUS
     begin data;
         dimensions ntax=8 nchar=316;
@@ -21,8 +21,8 @@ Count how many individual sequence records are present
     ;
     end;    
 
-#### usage example
+#### Usage example
 `$: sb Drosophila.nex -ns`
 
-#### output 
+#### Output 
     8

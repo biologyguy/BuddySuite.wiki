@@ -85,45 +85,47 @@ SeqBuddy will throw a warning if it finds sequences in either file that are not 
     //
 
 #### Example 2
-#### Input file 1: N-terminal_cds.gb
-    LOCUS       Mle-Panxα4               200 bp    DNA              UNA 02-JAN-2015
-    DEFINITION  cDNA and genomic - ML129317a.
-    ACCESSION   Mle-Panxα4
-    VERSION     Mle-Panxα4
-    KEYWORDS    .
-    SOURCE
-      ORGANISM  . . . .
-                .
-    FEATURES             Location/Qualifiers
-         N-Term          1..81
-         TMD1            82..144
-         ECL1            145..200
-    ORIGIN
-            1 atggttattg agctgctagc tggatacaaa ggtctgtccc cgtttaaaga cgcgactgtt
-           61 gacgactcat gggaccaaat aaaccgatgt tacgtgttca tcgccatggt ggtgatgggt
-          121 gctgtgacta caatgaggca atactctgga acattgattg catgtgacgg gttcacgaag
-          181 ttccaccctc agtttgcaga
-    //
-    LOCUS       Mle-Panxα3               200 bp    DNA              UNA 02-JAN-2015
-    DEFINITION  cDNA - ML036514a.
-    ACCESSION   Mle-Panxα3
-    VERSION     Mle-Panxα3
-    KEYWORDS    .
-    SOURCE
-      ORGANISM  . . . .
-                .
-    FEATURES             Location/Qualifiers
-         CDS             order(1..151,152..200)
-                         /label="ML036514a"
-         N-term          1..84
-         TMD1            85..147
-         ECL1            148..200
-    ORIGIN
-            1 atgttgttgc tcggctcact cggaacgatc aagaacttga gcatcttcaa agacctgtcc
-           61 ttggacgact ggctggatca gatgaacagg accttcatgt ttctactgct ctgtttcatg
-          121 ggaacaattg tcgccgttag tcagtacact ggtaaaaaca tatcttgcga tggctttacg
-          181 aagttcggag aagatttctc
-    //
+#### Input file 1: N-terminal_mrna.gb
+```genbank
+LOCUS       Mle-Panxα4               200 bp    RNA              UNA 02-JAN-2015
+DEFINITION  cDNA and genomic - ML129317a.
+ACCESSION   Mle-Panxα4
+VERSION     Mle-Panxα4
+KEYWORDS    .
+SOURCE      
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     N-Term          1..81
+     TMD1            82..144
+     ECL1            145..200
+ORIGIN
+        1 augguuauug agcugcuagc uggauacaaa ggucuguccc cguuuaaaga cgcgacuguu
+       61 gacgacucau gggaccaaau aaaccgaugu uacguguuca ucgccauggu ggugaugggu
+      121 gcugugacua caaugaggca auacucugga acauugauug caugugacgg guucacgaag
+      181 uuccacccuc aguuugcaga
+//
+LOCUS       Mle-Panxα3               200 bp    RNA              UNA 02-JAN-2015
+DEFINITION  cDNA - ML036514a.
+ACCESSION   Mle-Panxα3
+VERSION     Mle-Panxα3
+KEYWORDS    .
+SOURCE      
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     CDS             order(1..151,152..200)
+                     /label="ML036514a"
+     N-term          1..84
+     TMD1            85..147
+     ECL1            148..200
+ORIGIN
+        1 auguuguugc ucggcucacu cggaacgauc aagaacuuga gcaucuucaa agaccugucc
+       61 uuggacgacu ggcuggauca gaugaacagg accuucaugu uucuacugcu cuguuucaug
+      121 ggaacaauug ucgccguuag ucaguacacu gguaaaaaca uaucuugcga uggcuuuacg
+      181 aaguucggag aagauuucuc
+//
+```
 
 #### Input file 2: Mle-Panxα3.fa
     >Mle-Panxα3 ML036514a.
@@ -139,28 +141,31 @@ SeqBuddy will throw a warning if it finds sequences in either file that are not 
 `$: sb Mle-Panxα3.fa N-terminal_cds.gb -fn2p`
     
 #### Output
-    Warning: Mle-Panxα4 is in the cDNA file, but not in the protein file
+```genbank
+Warning: Mle-Panxα4 is in the cDNA file, but not in the protein file
+Warning: size mismatch between aa and nucl seqs for Mle-Panxα3 --> 200, 412
 
-    LOCUS       Mle-Panxα3                66 aa                     UNK 01-JAN-1980
-    DEFINITION  Mle-Panxα3 cDNA - ML036514a.
-    ACCESSION   Mle-Panxα3
-    VERSION     Mle-Panxα3
-    KEYWORDS    .
-    SOURCE      .
-      ORGANISM  .
-                .
-    FEATURES             Location/Qualifiers
-         CDS             order(1..50,51..66)
-                         /label="ML036514a"
-         N-term          1..28
-         TMD1            29..49
-         ECL1            50..66
-    ORIGIN
-            1 mlllgslgti knlsifkdls lddwldqmnr tfmflllcfm gtivavsqyt gkniscdgft
-           61 kfgedfsqdy cwtqglytik eaydlpesqi pypgiipenv pacrehalkn ggkivcpped
-          121 qvkpltrarh lwyqwipfyf wviapvfylp ymfvkrmgld rmkpllkims dyyhcttetp
-          181 seeiivkcad wvynsivdrl segsswtswr nrhglglavl vskfmylggs vlvmmmttlm
-          241 fqvgdfktyg iewlrqfpnp enystsvkhk lfpkmvacei krwgttglee engmcvlapn
-          301 viyqyiflim wfalaitict nfgniffylf kltatrytyn klvatghfsh khpgwkfmyy
-          361 rigtsgrvll nivaqntnpi ifgaimeklt psvikhlrig hvpgeyltdp a*
-    //
+LOCUS       Mle-Panxα3               412 aa                     UNK 01-JAN-1980
+DEFINITION  Mle-Panxα3 ML036514a.
+ACCESSION   Mle-Panxα3
+VERSION     Mle-Panxα3
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     CDS             order(1..50,51..66)
+                     /label="ML036514a"
+     N-term          1..28
+     TMD1            29..49
+     ECL1            50..66
+ORIGIN
+        1 mlllgslgti knlsifkdls lddwldqmnr tfmflllcfm gtivavsqyt gkniscdgft
+       61 kfgedfsqdy cwtqglytik eaydlpesqi pypgiipenv pacrehalkn ggkivcpped
+      121 qvkpltrarh lwyqwipfyf wviapvfylp ymfvkrmgld rmkpllkims dyyhcttetp
+      181 seeiivkcad wvynsivdrl segsswtswr nrhglglavl vskfmylggs vlvmmmttlm
+      241 fqvgdfktyg iewlrqfpnp enystsvkhk lfpkmvacei krwgttglee engmcvlapn
+      301 viyqyiflim wfalaitict nfgniffylf kltatrytyn klvatghfsh khpgwkfmyy
+      361 rigtsgrvll nivaqntnpi ifgaimeklt psvikhlrig hvpgeyltdp a*
+//
+```

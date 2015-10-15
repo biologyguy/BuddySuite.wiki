@@ -1,13 +1,14 @@
 ## --pull_records, -pr
 
 ### Description
-Return all sequences with IDs containing a regular expression pattern match.
+Return all sequences with IDs containing a regular expression pattern match. The search will also look in the 'description' fields if present in your records.
 
-### Positional argument
-A simple string or [regular expression](https://docs.python.org/3.4/library/re.html#regular-expression-syntax). To avoid issues with special characters, make a habit of adding 'single quotes' around the search term.
+### Argument
+#### One or more search strings ( _regex_ )
+As many simple strings or [regular expressions](https://docs.python.org/3.4/library/re.html#regular-expression-syntax) as you want. To avoid issues with special characters, make a habit of adding 'single quotes' around the search terms.
 
 ### Examples
-#### input file: C-terms.fa
+#### Input file: C-terms.fa
     >Dme-Panxδ1
     YKLLGSLKSYLKWQIQTDNAVFRLHNSFTTVLLLTCSLIITATQYVGQPI
     >Dme-Panxδ2
@@ -24,10 +25,10 @@ A simple string or [regular expression](https://docs.python.org/3.4/library/re.h
     MLLEILANFKGATPFKEIVLDDKWDQINRCYMFLLCVIFGTVVTFRQYTG
     >Mle-Panxα9 cDNA - ML47742a.
     MLDILSKFKGVTPFKGITIDDGWDQLNRSFMFVLLVVMGTTVTVRQYTGS
-#### usage example 1
+#### Usage example 1
 `$: sb C-terms.fa -pr 'Dme'`
 
-#### output 
+#### Output 
     >Dme-Panxδ1
     YKLLGSLKSYLKWQIQTDNAVFRLHNSFTTVLLLTCSLIITATQYVGQPI
     >Dme-Panxδ2
@@ -37,10 +38,10 @@ A simple string or [regular expression](https://docs.python.org/3.4/library/re.h
     >Dme-Panxδ4
     MAAVKPLSKYLQFKVHIYDAIFTLHSKVTVALLLACTFLLSSKQYFGDPI
 
-#### usage example 2
+#### Usage example 2
 `$: sb C-terms.fa -pr '.*Panx[αδ][1-2]'`
 
-#### output 
+#### Output 
     >Dme-Panxδ1
     YKLLGSLKSYLKWQIQTDNAVFRLHNSFTTVLLLTCSLIITATQYVGQPI
     >Dme-Panxδ2

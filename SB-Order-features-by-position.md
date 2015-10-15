@@ -5,8 +5,7 @@ Re-order all sequence features by their start position.
 
 ### Argument
 #### Reverse ( _str_ )
-**Optional**. Explanation
-Passing in the word 'rev' will reverse the sort order.
+**Optional**. Passing in the word 'rev' will reverse the sort order.
 
 ### Examples
 #### Input file: Mle-Panxα3.gb
@@ -75,7 +74,7 @@ Passing in the word 'rev' will reverse the sort order.
     //
     
 #### Usage example 2
-`$: sb Mle-Panxα3.gb -ofp -p 'rev'`
+`$: sb Mle-Panxα3.gb -ofp 'rev'`
 
 #### Output
     LOCUS       Mle-Panxα3               412 aa                     UNA 02-JAN-2015

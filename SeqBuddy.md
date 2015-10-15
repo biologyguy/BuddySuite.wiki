@@ -56,7 +56,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [order_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Order-IDs) | -oi | ['rev'] | Sort all sequences by id in alpha-numeric order (reverse with 'rev')
 [order_ids_randomly](https://github.com/biologyguy/BuddySuite/wiki/SB-Order-IDs-randomly) | -oir | None | Randomly reorder the position of records in the file
 [pull_random_record](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-random-record) | -prr | [number (int)] | Extract random sequence(s)
-[pull_records](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-records) | -pr | \<regex pattern\> | Get all the records with ids containing a given string
+[pull_records](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-records) | -pr | \<regex\> [regex ...] | Get all the records with ids containing a given string
 [pull_record_ends](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-record-ends) | -pre | \<amount (int)\> \<{'front', 'rear'}\> | Get the ends (front or rear) of all sequences
 [purge](https://github.com/biologyguy/BuddySuite/wiki/SB-Purge) | -prg | \<Max BLAST bit-score (int)\> | Delete sequences with high similarity
 [raw_seq](https://github.com/biologyguy/BuddySuite/wiki/SB-Raw-sequence) | -rs | None | Return line break separated sequences

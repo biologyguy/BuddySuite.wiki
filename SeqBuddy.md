@@ -59,7 +59,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [pull_records](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-records) | -pr | \<regex\> [regex ...] | Get all the records with ids containing a given string
 [pull_record_ends](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-record-ends) | -pre | \<amount (int)\> | Get the ends of all sequences
 [purge](https://github.com/biologyguy/BuddySuite/wiki/SB-Purge) | -prg | \<Max BLAST bit-score (int)\> | Delete sequences with high similarity
-[rename_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs) | -ri | \<regex pattern\> \<new string\> | Replace some pattern in ids with something else
+[rename_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs) | -ri | \<regex\> \<subs (str)\> | Replace a pattern in IDs with a new string
 [reverse_complement](https://github.com/biologyguy/BuddySuite/wiki/SB-Reverse-complement) | -rc | None | Return reverse complement of nucleotide sequences
 [screw_formats](https://github.com/biologyguy/BuddySuite/wiki/SB-Screw-formats) | -sf | \<new format\> | Change the file format to something else
 [select_frame](https://github.com/biologyguy/BuddySuite/wiki/SB-Select-frame) | -sfr | \<frame {1, 2, 3}\> | Change the reading frame of sequences by deleting characters from the front

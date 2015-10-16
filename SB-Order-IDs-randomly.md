@@ -1,7 +1,7 @@
 ## --order_ids_randomly, -oir
 
 ### Description
-Randomly change the order of sequences. 
+Randomly changes the order of sequences. This function is implemented to guarantee a new order if more than 1 record is present, therefore should not be used to generate a pool of 'randomly' ordered sequence sets (i.e., the input order will never be observed in the pool). 
 
 ### Example
 #### Input file: Drosophila.nex

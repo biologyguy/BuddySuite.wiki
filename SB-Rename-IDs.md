@@ -10,6 +10,8 @@ The query is a regular expression that searches inside every ID for any sub-stri
 #### Substitution ( _str_ )
 All matches to the query will be replaced with this exact string. If you want to retain part of the query in the substitution, you can do so by enclosing the proper part of the query in parentheses () and then using a back slash followed by a number (e.g., \1). Use '\1' for the first set of parentheses, '\2' for the second, etc ([see example 4](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs#usage-example-4)). 
 
+#### Max replacements ( _int_ )
+**Optional**. If a pattern is present in the IDs more than once but only some of those matches should be replaced, set a maximum number of replacements ([see examples 5](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs#usage-example-5)). The default is '0', which corresponds to 'all'. To match/replace from right-to-left, instead of left-to-right, provide a negative number ([see examples 6](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs#usage-example-6)).
 ### Examples
 #### Input file: C-terms.fa
 ```fasta
@@ -128,5 +130,55 @@ MIYWVWAVFKRMAPFKVVTLDDRWDQMNRSFMMPLTMSFAYLIDYGIIAG
 >Ml-Inxα6
 MLLEILANFKGATPFKEIVLDDKWDQINRCYMFLLCVIFGTVVTFRQYTG
 >Ml-Inxα9
+MLDILSKFKGVTPFKGITIDDGWDQLNRSFMFVLLVVMGTTVTVRQYTGS
+```
+
+#### Usage example 5
+Limit the number of matches
+
+`$: sb C-terms.fa -ri '[a-z]' '?' 2`
+
+#### Output
+```fasta
+>D??-Panxδ1
+YKLLGSLKSYLKWQIQTDNAVFRLHNSFTTVLLLTCSLIITATQYVGQPI
+>D??-Panxδ11
+MDVFGSVKGLLKIDQVDNNVFRMHYKATVIILIAFSLLVTSRQYIGDPID
+>D??-Panxδ3
+GFIKIDNMVFRCHYRITAILFTCCIIVTANNLIGDPISCIIPMHVINTFC
+>D??-Panxδ4  Description line
+MAAVKPLSKYLQFKVHIYDAIFTLHSKVTVALLLACTFLLSSKQYFGDPI
+>M??-Panxα1
+MYWIFEICQEIKRAQSCRKFAIDGPFDWTNRIIMPTLMVICCFLQTFTFM
+>M??-Panxα5
+MIYWVWAVFKRMAPFKVVTLDDRWDQMNRSFMMPLTMSFAYLIDYGIIAG
+>M??-Panxα6
+MLLEILANFKGATPFKEIVLDDKWDQINRCYMFLLCVIFGTVVTFRQYTG
+>M??-Panxα9
+MLDILSKFKGVTPFKGITIDDGWDQLNRSFMFVLLVVMGTTVTVRQYTGS
+```
+
+#### Usage example 6
+Match from right-to-left
+
+`$: sb C-terms.fa -ri '[a-z]' '?' -2`
+
+#### Output
+```fasta
+>Dme-Pa??δ1
+YKLLGSLKSYLKWQIQTDNAVFRLHNSFTTVLLLTCSLIITATQYVGQPI
+>Dme-Pa??δ11
+MDVFGSVKGLLKIDQVDNNVFRMHYKATVIILIAFSLLVTSRQYIGDPID
+>Dme-Pa??δ3
+GFIKIDNMVFRCHYRITAILFTCCIIVTANNLIGDPISCIIPMHVINTFC
+>Dme-Pa??δ4  Description line
+MAAVKPLSKYLQFKVHIYDAIFTLHSKVTVALLLACTFLLSSKQYFGDPI
+>Mle-Pa??α1
+MYWIFEICQEIKRAQSCRKFAIDGPFDWTNRIIMPTLMVICCFLQTFTFM
+>Mle-Pa??α5
+MIYWVWAVFKRMAPFKVVTLDDRWDQMNRSFMMPLTMSFAYLIDYGIIAG
+>Mle-Pa??α6
+MLLEILANFKGATPFKEIVLDDKWDQINRCYMFLLCVIFGTVVTFRQYTG
+>Mle-Pa??α9
 MLDILSKFKGVTPFKGITIDDGWDQLNRSFMFVLLVVMGTTVTVRQYTGS
 ```

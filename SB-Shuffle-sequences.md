@@ -1,9 +1,9 @@
 ## --shuffle_seqs, -ss
 ### Description
-Shuffles the letters in all the sequences.
+Randomly rearrange the residues in each record (the total composition remains unchanged). This may be useful if performing statistical tests where overall composition may influence the significance of your result. 
 
 ### Example
-#### input file: sequences.fa
+#### Input file: Mle-Panxα2.fa
     >Mle-Panxα2 - ML25998a.
     MVLDLISGSLNGFLKIKSVSIDDQWDQINRTYLVMFCILSGTIMTFKQNLGSIIHCISDA
     RGDDSSFADAHATFVQDYCAAQGLYTLKEVYDKSWPDEIPYPGILQMKTIGCFPGRQFKN
@@ -14,10 +14,10 @@ Shuffles the letters in all the sequences.
     ERYKLVFTHVGTTGRYILLLCADHSNPKIFEDLLEIVCSLLIANYHKRKRSRDKGHSRAE
     GVGTKGRHGLSFVDSTV
 
-#### usage
+#### Usage
 `$: sb sequences.fa -ss`
 
-#### output
+#### Output
     >Mle-Panxα2 cDNA - ML25998a.
     TLSIFWGVLWYYAFSPTKPEKQTISWQVKVLLKDVQVIALIYVVACCHEDNVFYSPLPFA
     LHSEAVHQRFTVGGVILVSLMSLARISVEDSHTNIGDYYFNYITGCTAISSLGGGHYLPG

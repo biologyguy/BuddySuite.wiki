@@ -15,7 +15,7 @@ Randomly rearrange the residues in each record (the total composition remains un
     GVGTKGRHGLSFVDSTV
 
 #### Usage
-`$: sb sequences.fa -ss`
+`$: sb Mle-Panxα2.fa -ss`
 
 #### Output
     >Mle-Panxα2 cDNA - ML25998a.

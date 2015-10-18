@@ -5,7 +5,7 @@ Given that the genetic code is composed of codons three residues in length, nucl
 
 ### Argument
 #### Frame ( _{1, 2, 3}_ )
-Choose among the possible frames. Frame 1 is the original state of your records, while 2 and 3 will shift the sequences 1 or 2 residues to the left, respectively. Note that formats with description lines and/or rich annotations will record frame shifts, allowing you to revert back to frame 1 at a later date.
+Choose among the possible frames. Frame 1 is the original state of your records, while 2 and 3 will shift the sequences 1 or 2 residues to the left, respectively. Note that file formats with description lines and/or rich annotations will record frame shifts, allowing you to [revert back to frame 1](https://github.com/biologyguy/BuddySuite/wiki/SB-Select-frame/_edit#usage-example-2) if desired.
 
 ### Example
 #### Input file: Mle-Panxα9.gb

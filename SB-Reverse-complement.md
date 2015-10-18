@@ -4,7 +4,7 @@
 Reverse compliment sequences and features.
 
 ### Example
-#### input file: Mle-Panxα2.gb
+#### Input file: Mle-Panxα2.gb
     LOCUS       Mle-Panxα2              1314 bp    DNA              UNA 02-JAN-2015
     DEFINITION  cDNA - ML25998a.
     ACCESSION   Mle-Panxα2
@@ -44,10 +44,10 @@ Reverse compliment sequences and features.
          1261 ggggtaggga ctaaagggcg acacggtctg tcttttgtgg actcaaccgt gtga
     //
 
-#### usage
+#### Usage
 `$: sb Mle-Panxα2.gb -rc`
 
-#### output
+#### Output
     LOCUS       Mle-Panxα2              1314 bp    DNA              UNA 02-JAN-2015
     DEFINITION  cDNA - ML25998a.
     ACCESSION   Mle-Panxα2

@@ -1,4 +1,4 @@
-## --make_unique_ids, -mui
+## --make_ids_unique, -miu
 
 ### Description
 It is often problematic if multiple records in a single file have the exact same ID, so use this tool to prepend numbers to the ends of repeated IDs to make them unique.
@@ -23,7 +23,7 @@ sfrseafvdeycwtqgiytlreaydlentkipypgiipegfpncmpyerw
 ```
 #### Usage example
 
-`$: sb Duplicates.fa -mui`
+`$: sb Duplicates.fa -miu`
 
 #### Output
 ```fasta

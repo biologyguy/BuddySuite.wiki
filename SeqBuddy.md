@@ -64,8 +64,8 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [screw_formats](https://github.com/biologyguy/BuddySuite/wiki/SB-Screw-formats) | -sf | \<new format\> | Change the file format to something else
 [select_frame](https://github.com/biologyguy/BuddySuite/wiki/SB-Select-frame) | -sfr | \<frame {1, 2, 3}\> | Change the reading frame of sequences by deleting characters from the front
 [shuffle_seqs](https://github.com/biologyguy/BuddySuite/wiki/SB-Shuffle-sequences) | -ss | None | Randomly reorder primary sequence
-[split_by_taxa](https://github.com/biologyguy/BuddySuite/wiki/SB-Split-by-taxa) | -sbt | \<split character (str)\>, [Output folder (path)] | Create new files for all sequences from each taxa
-[split_to_file](https://github.com/biologyguy/BuddySuite/wiki/SB-Split-to-file) | -stf | [Output folder (path)] | Create new files for every sequence
+[split_by_taxa](https://github.com/biologyguy/BuddySuite/wiki/SB-Split-by-taxa) | -sbt | [Split Pattern [Split pattern ...]] [Out dir (path)] | Group sequences by taxa and write to files
+[split_to_files](https://github.com/biologyguy/BuddySuite/wiki/SB-Split-to-files) | -stf | [Out dir (path)] | Create a new file for every sequence
 [translate](https://github.com/biologyguy/BuddySuite/wiki/SB-Translate) | -tr | None | Convert coding sequences into amino acid sequences
 [translate6frames](https://github.com/biologyguy/BuddySuite/wiki/SB-Translate-6-frames) | -tr6 | None | Translate nucleotide sequences into all six reading frames
 [transcribe](https://github.com/biologyguy/BuddySuite/wiki/SB-Transcribe) | -d2r | None | Convert DNA sequences to RNA

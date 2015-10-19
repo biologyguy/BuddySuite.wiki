@@ -83,7 +83,7 @@ New file: /path/to/cwd/Dδ.fa
 #### Usage example 5
 Write every single record out to its own file by passing in the empty string ""
 
-`$: sb C-terms.fa -gbp "^.*$"`
+`$: sb C-terms.fa -gbr "^.*$"`
 
 #### Output
 ```text
@@ -100,7 +100,7 @@ New file: /path/to/cwd/Mle-Panxα9.fa
 #### Usage example 6
 Specify a pre-existing folder to change where the files are written to
 
-`$: sb C-terms.fa -gbp "~/foo/bar/" "Mle"`
+`$: sb C-terms.fa -gbr "~/foo/bar/" "Mle"`
 
 #### Output
 ```text

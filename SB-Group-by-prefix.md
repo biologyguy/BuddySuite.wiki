@@ -5,7 +5,7 @@ Group sequences together based on a prefix (e.g., by taxa). The prefix can be a 
 
 ### Arguments
 #### Split pattern(s) ( _regex_ )
-**Optional**. One or more characters, strings, or regular expressions can be used to specify how to split IDs. The first substring after the split will be used as the prefix for grouping purposes. If the ID is split multiple times by the split pattern(s), only the first substring is considered. Any records that do not contain the split character will be sent to a separate file called 'Unknown'.
+**Optional**. One or more characters, strings, or regular expressions can be used to specify how to split IDs. The first substring after the split will be used as the prefix for grouping purposes. If the ID is split multiple times by the split pattern(s), only the first substring is considered. If no record IDs contain any of your split patterns, then the first 5 characters of each ID will be used; otherwise, any records that do not contain the split character will be sent to a separate file called 'Unknown'.
 
 If you wish to split the ID on an integer, please use a regular expression pattern instead of a raw integer. Otherwise the number will be interpreted as the 'Number of leading characters' argument ([see example 3]()).
 

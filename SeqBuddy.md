@@ -22,7 +22,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [back_translate](https://github.com/biologyguy/BuddySuite/wiki/SB-Back-translate) | -btr | None | Convert amino acid sequences into codons. Select mode/species with -p flag [{'random', 'optimized'}] [{'human', 'mouse', 'yeast', 'ecoli'}]
 [bl2seq](https://github.com/biologyguy/BuddySuite/wiki/SB-Blast-2-seqs) | -bl2s | None | All-by-all blast among sequences using bl2seq. Only Returns top hit from each search
 [blast](https://github.com/biologyguy/BuddySuite/wiki/SB-BLAST) | -bl | \<BLAST database\> | BLAST your sequence file using common blast settings, return the hits from blastdb
-[clean_seq](https://github.com/biologyguy/BuddySuite/wiki/SB-Clean-sequence) | -cs | None | Strip out non-sequence characters, such as stops (*) and gaps (-)
+[clean_seq](https://github.com/biologyguy/BuddySuite/wiki/SB-Clean-sequence) | -cs | ['strict'] [replacement character] | Strip out non-sequence characters, such as stops (*) and gaps (-)
 [complement](https://github.com/biologyguy/BuddySuite/wiki/SB-Complement) | -cmp | None | Return complement of nucleotide sequence
 [concat_seqs](https://github.com/biologyguy/BuddySuite/wiki/SB-Concatinate-sequences) | -cts | ['clean'] | Concatenate a bunch of sequences into a single solid string
 [count_codons](https://github.com/biologyguy/BuddySuite/wiki/SB-Count-codons) | -cc | ['concatenate'] | Return codon frequency statistics.

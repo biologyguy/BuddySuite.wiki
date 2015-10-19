@@ -1,11 +1,11 @@
 ## --split_to_files, -stf
 
 ### Description
-
+Write every single record to its own file. The name of the file will be the record id. 
 
 ### Argument
 #### Output directory ( _path_ )
-
+**Optional**. Specify where you want the new files written to. Default is the current working directory.
 
 ### Examples
 #### Input file: C-terms.fa
@@ -33,15 +33,15 @@ MLDILSKFKGVTPFKGITIDDGWDQLNRSFMFVLLVVMGTTVTVRQYTGS
 `$: sb C-terms.fa -stf`
 
 #### Output
-```fasta
+```text
 
 ```
 
 #### Usage example 2
 
-`$: sb C-terms.fa -stf`
+`$: sb C-terms.fa -stf '~/path/to/dir'`
 
 #### Output
-```fasta
+```text
 
 ```

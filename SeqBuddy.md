@@ -39,6 +39,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [find_repeats](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-repeats) | -frp | [columns (int)] | Identify whether a file contains repeat sequences and/or sequence ids
 [find_restriction_sites](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-restriction-sites) | -frs | [enzymes {'commercial', 'all', \<specific\>} ...] [min cuts (int)] [max cuts (int)] [order {'position', 'alpha'}]| Returns a dictionary of all of the restriction sites and their indices for each sequence in the file
 [group_by_prefix](https://github.com/biologyguy/BuddySuite/wiki/SB-Group-by-prefix) | -gbp | [Split Pattern [Split pattern ...]] [length (int)] [out dir] | Sort sequences into separate files based on prefix
+[group_by_regex](https://github.com/biologyguy/BuddySuite/wiki/SB-Split-to-files) | -stf | \<regex\> [regex ...] [Out dir (path)] | Group sequences by ID into new files based on some search criteria
 [guess_alphabet](https://github.com/biologyguy/BuddySuite/wiki/SB-Guess-alphabet) | -ga | None | Return the alphabet type found in the input file
 [guess_format](https://github.com/biologyguy/BuddySuite/wiki/SB-Guess-format) | -gf | None | Guess the flatfile format of the input file
 [hash_seq_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Hash-sequence-IDs) | -hsi | [hash length (int)] | Rename all identifiers to random hashes
@@ -66,7 +67,6 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [screw_formats](https://github.com/biologyguy/BuddySuite/wiki/SB-Screw-formats) | -sf | \<new format\> | Change the file format to something else
 [select_frame](https://github.com/biologyguy/BuddySuite/wiki/SB-Select-frame) | -sfr | \<frame {1, 2, 3}\> | Change the reading frame of sequences by deleting characters from the front
 [shuffle_seqs](https://github.com/biologyguy/BuddySuite/wiki/SB-Shuffle-sequences) | -ss | None | Randomly reorder primary sequence
-[split_to_files](https://github.com/biologyguy/BuddySuite/wiki/SB-Split-to-files) | -stf | [Out dir (path)] | Create a new file for every sequence
 [translate](https://github.com/biologyguy/BuddySuite/wiki/SB-Translate) | -tr | None | Convert coding sequences into amino acid sequences
 [translate6frames](https://github.com/biologyguy/BuddySuite/wiki/SB-Translate-6-frames) | -tr6 | None | Translate nucleotide sequences into all six reading frames
 [transcribe](https://github.com/biologyguy/BuddySuite/wiki/SB-Transcribe) | -d2r | None | Convert DNA sequences to RNA

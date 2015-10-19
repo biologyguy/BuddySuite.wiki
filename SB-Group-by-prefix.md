@@ -96,29 +96,41 @@ New file: /path/to/cwd/Dme~Panxδ.fa
 New file: /path/to/cwd/Mle-Panxα.fa
 ```
 
-#### Usage example 2
+#### Usage example 6
+Combine split characters and maximum number of characters to further customize the groups
 
-`$: sb C-terms.fa -gbp`
+`$: sb C-terms.fa -gbp "α" "m" 4`
 
 #### Output
 ```text
-
+New file: /path/to/cwd/D.fa
+New file: /path/to/cwd/Mle-.fa
 ```
 
-#### Usage example 2
+#### Usage example 7
+Write every single record out to its own file by passing in the empty string ""
 
-`$: sb C-terms.fa -gbp`
+`$: sb C-terms.fa -gbp ""`
 
 #### Output
 ```text
-
+New file: /path/to/cwd/Dme~Panxδ1.fa
+New file: /path/to/cwd/Dme~Panxδ2.fa
+New file: /path/to/cwd/Dme~Panxδ3.fa
+New file: /path/to/cwd/Dme~Panxδ4.fa
+New file: /path/to/cwd/Mle-Panxα1.fa
+New file: /path/to/cwd/Mle-Panxα5.fa
+New file: /path/to/cwd/Mle-Panxα6.fa
+New file: /path/to/cwd/Mle-Panxα9.fa
 ```
 
-#### Usage example 2
+#### Usage example 8
+Specify a pre-existing folder to change where the files are written to
 
-`$: sb C-terms.fa -gbp`
+`$: sb C-terms.fa -gbp "~/foo/bar/"`
 
 #### Output
 ```text
-
+New file: /home/foo/bar/Unknown.fa
+New file: /home/foo/bar/Mle.fa
 ```

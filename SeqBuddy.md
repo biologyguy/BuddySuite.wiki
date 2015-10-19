@@ -46,6 +46,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [list_features](https://github.com/biologyguy/BuddySuite/wiki/SB-List-feature) | -lf | None | Print a pretty list of sequence annotations
 [list_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-List-IDs) | -li | [columns (int)] | Output list of sequence identifiers in one (default) or more columns
 [lowercase](https://github.com/biologyguy/BuddySuite/wiki/SB-Lowercase) | -lc | None | Convert sequences to lowercase
+[make_ids_unique](https://github.com/biologyguy/BuddySuite/wiki/SB-Make-ids-unique) | -miu | None | Add a number at the end of replicate ids to make them unique
 [map_features_nucl2prot](https://github.com/biologyguy/BuddySuite/wiki/SB-Map-features-nucl2prot) | -fn2p | None | Transfer annotations from cDNA/mRNA sequences onto protein sequences
 [map_features_prot2nucl](https://github.com/biologyguy/BuddySuite/wiki/SB-Map-features-prot2nucl) | -fp2n | None | Transfer annotations from protein sequences onto cDNA/mRNA sequences
 [merge](https://github.com/biologyguy/BuddySuite/wiki/SB-Merge) | -mrg | None | Group a sequence files together

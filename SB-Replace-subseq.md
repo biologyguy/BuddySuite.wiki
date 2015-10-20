@@ -5,7 +5,7 @@ Search through the sequences in all records and replace matches with something n
 
 ### Arguments
 #### Search pattern ( _regex_ )
-Provide a sequences or regular expression pattern to search sequences with.
+Provide a sequences or regular expression pattern to search sequences with (case insensitive).
 
 #### Replacement ( _str_ )
 **Optional**. If provided, this string will replace any matches found, otherwise matches will be deleted.

@@ -10,7 +10,7 @@ Provide a sequences or regular expression pattern to search sequences with.
 #### Replacement ( _str_ )
 **Optional**. If provided, this string will replace any matches found, otherwise matches will be deleted.
 
-### Example(s)
+### Examples
 #### Input file: C-terms.fa
 ```fasta
 >Dme-Panxδ1

@@ -7,11 +7,10 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 ### Modifying flags
 *Flag* | *Brief Description*
 ------ | ----------
--f --format | Force read a [specific BioPython format](http://biopython.org/wiki/SeqIO#File_Formats). This may allow you to use some of the tools on some formats not auto-read by SeqBuddy, but no promises.
+-f --format | Force read a [specific BioPython format](http://biopython.org/wiki/SeqIO#File_Formats). This _may_ allow you to use some of the tools on some formats not auto-read by SeqBuddy (no promises)
 -i --in_place | Rewrites the FIRST input file with the final output. Be careful!
--o --out_format | Specify the format you want the output returned in.
--p --params | Some functions can be uniquely modified by -p; see function for details.
--q --quiet | Suppress stderr messages (not fully implemented yet).
+-o --out_format | Specify the format you want the output returned in
+-q --quiet | Suppress stderr messages (not fully implemented yet)
 
 ### Functions
 *Function* | *Flag* | *Parameters* | *Brief Description*

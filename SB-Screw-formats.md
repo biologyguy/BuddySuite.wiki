@@ -7,7 +7,15 @@ The **'raw'** format is specific to SeqBuddy, and strip all information from the
 
 ### Argument
 #### Format ( _str_ )
-The desired [output format](http://biopython.org/wiki/SeqIO#File_Formats).  
+The desired [output format](http://biopython.org/wiki/SeqIO#File_Formats). The following formats are currently officially supported, and if you encounter any errors reading or writing them, please contact the developers.
+- FASTA
+- GenBank
+- EMBL
+- SeqXML
+- PHYLIP
+- NEXUS
+- Stockholm
+- CLUSTAL
 
 ### Modifier
 #### --in_place/-i

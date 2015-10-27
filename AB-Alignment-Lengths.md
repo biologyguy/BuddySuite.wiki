@@ -21,14 +21,13 @@ Mle-Panxα9
 Mle-Panxα6 
 -m--lleilanf------------kgatpfkeivlddkwdqinrcymfllcvifgtvvtfr-qytggiiac--------dgltkfs--aafaedycwtqglytikeaydiv-dnslp---------ypgl---lpedappcl--------s-rrlvsggriecppadlyleptrvhhtwyqwipfyfwvisiafigpyivykql-gvnelkpilamlhn--pvdg--ddvtkdqiskvsrwlaikln-ifiqekstyakitqshrmfilifltkifylgvslatmyftdtmfesgr--yltygsew----fasldk-qsnytsfvrdrlfpkmvaceikrwgpsgmeeeqgmcvlapnvmnqylflifwfalvftifsntfsiffsvsthcfidggyqrfiqsc-flkensk---lkfiyfncgttgrtylhliaknvnprifeqliiklsadlveekn-kqhlkgskd------------------------------------------------------------------------------------------------------ilv-------------------------------------------------------------------------------------------------------------
 ```
-#### usage example 1
+#### Usage example
 `$: alb Panx.phy -al`
 
-#### output 
+#### Output 
 ```text
 # Alignment 1
 481
-
 # Alignment 2
 683
 ```

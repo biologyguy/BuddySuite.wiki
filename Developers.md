@@ -54,7 +54,7 @@ $: py.test alignbuddy_test.py -m "not generate_alignments"
 ```
 
 ####PhyloBuddy
-PhyloBuddy depends on the third party python packages [DendroPy](https://pythonhosted.org/DendroPy/) and [ETE3](https://github.com/jhcepas/ete/tree/3.0), and also wraps the following phylogenetic inference packages.
+PhyloBuddy depends on the third party python packages [DendroPy](https://pythonhosted.org/DendroPy/) and [ETE3](http://etetoolkit.org/download/) (which depends on PyQt and six, ugh...), and also wraps the following phylogenetic inference packages.
 
 - [RAxML](http://sco.h-its.org/exelixis/web/software/raxml/index.html)
 - [PhyML](http://www.atgc-montpellier.fr/phyml/binaries.php)

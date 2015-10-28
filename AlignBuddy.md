@@ -21,9 +21,9 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 [alignment_lengths](https://github.com/biologyguy/BuddySuite/wiki/AB-Alignment-Lengths) | -al | None | Returns a list of alignment lengths.
 [back_transcribe](https://github.com/biologyguy/BuddySuite/wiki/AB-Back-transcribe) | -r2d | None | Convert RNA alignments to DNA
 [clean_seq](https://github.com/biologyguy/BuddySuite/wiki/AB-Clean-sequence) | -cs | None | Strip out non-sequence characters, such as stops (*) and gaps (-)
-[codon_alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Codon-Alignment) | -ca | None | Shift all gaps so that all sequences are organized by triplet 
 [concat_alignments](https://github.com/biologyguy/BuddySuite/wiki/AB-Concatenate-Alignments) | -cta | \<regex pattern\>) | Concatenates two or more alignments by splitting and matching the sequence identifiers.
 [delete_rows](https://github.com/biologyguy/BuddySuite/wiki/AB-Delete-Rows) | -dr | \<regex pattern(s)\> | Remove selected rows from alignments
+[enforce_triplets](https://github.com/biologyguy/BuddySuite/wiki/AB-Enforce-Triplets) | -et | None | Shift all gaps so that all sequences are organized by triplet 
 [extract_range](https://github.com/biologyguy/BuddySuite/wiki/AB-Extract-range) | -er | \<start (int)\> \<end (int)\> | Pull out sub-sequences
 [generate_alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Generate-alignment) | -ga | \<align_tool\> -p\<params\> | Generate an alignment using the provided sequences.
 [list_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-List-IDs) | -li | \<columns (int)\> optional | Output all the sequence identifiers in a file. Supply an integer value to organize IDs into that many columns.

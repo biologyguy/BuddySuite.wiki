@@ -9,10 +9,10 @@ Records from each alignment are grouped together based on some shared identifier
 If you pass in no arguments, this tool will analyze the IDs of each sequence and select a prefix with the minimum length necessary to ensure unique identification _within_ each alignment, and then use these prefixes to group records _among_ alignments ([see example 1](https://github.com/biologyguy/BuddySuite/wiki/AB-Concatenate-Alignments#Usage-example-1)).
 
 #### Grouping pattern ( _regex_ or _int_ )
-**Optional**. Passing in a positive integer will use a fixed-length prefix from each record ID to group sequences among alignments. If the defining string is at the end of each sequence ID pass in a negative number to specify a fixed-length suffix. Alternatively, passing in a [regular expression](https://docs.python.org/3/library/re.html) allows for very precise control of the groupings, in cases were a simple prefix/suffix cannot be used.
+**Optional**. Passing in a positive integer will use a fixed-length prefix from each record ID to group sequences among alignments. If the defining string is at the end of each sequence ID, pass in a negative number to specify a fixed-length suffix. Alternatively, passing in a [regular expression](https://docs.python.org/3/library/re.html) allows for very precise control of the groupings in cases were a simple prefix/suffix is insufficient.
 
 #### Alignment names ( _regex_ or _int_ )
-**Optional**. The position of each subsequence is annotated onto the final concatenated sequence by AlignBuddy, and this information will be written to certain rich formats like GenBank and EMBL. By default the original record ID will be added as the annotation but this can be overridden with some sub-identifier, specified by integer or regular expression, if you prefer. This works the same as the grouping pattern described above, but note that order matters and you cannot specify an alignment name without first specifying a grouping pattern.
+**Optional**. The position of each subsequence is annotated onto the final concatenated sequence by AlignBuddy, and this information will be written to certain rich formats like GenBank and EMBL. By default the original record ID will be added as the annotation, although, this can be overridden with some sub-identifier (specified by integer or regular expression) if you prefer. This works the same as the grouping pattern described above, but note that order these arguments is passed in matters, so you cannot specify an alignment name without first specifying a grouping pattern.
 
 ### Examples
 #### Input file: Panx_C-term.physr
@@ -150,7 +150,7 @@ ORIGIN
 ```
 
 #### Usage example 6
-Note in the above example that each component is annotated with the original sequence ID. You can restrict this by passing in an integer as the second argument, and this number of trailing characters will be used as the alignment name. Note that passing in a negative number will take the characters from the front of the sequence ID (this is opposite of the Group Pattern argument). 
+Note in the above example that each component is annotated with the original sequence ID. You can restrict this by passing in an integer as the second argument, and this number of trailing characters will be used as the alignment name. Passing in a negative number will take the characters from the front of the sequence ID (this is opposite of the Group Pattern argument). 
 
 `$: alb Panx_C-term.physr -cta ".{3}" 6`
 

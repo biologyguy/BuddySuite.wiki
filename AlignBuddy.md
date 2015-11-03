@@ -26,8 +26,8 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 [delete_records](https://github.com/biologyguy/BuddySuite/wiki/AB-Delete-Records) | -dr | \<regex pattern(s)\> [columns (int)] | Remove selected rows from alignments
 [enforce_triplets](https://github.com/biologyguy/BuddySuite/wiki/AB-Enforce-Triplets) | -et | None | Shift all gaps so that all sequences are organized by triplet 
 [extract_range](https://github.com/biologyguy/BuddySuite/wiki/AB-Extract-range) | -er | \<start (int)\> \<end (int)\> | Pull out sub-sequences
-[generate_alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Generate-alignment) | -ga | \<align_tool\> -p\<params\> | Generate an alignment using the provided sequences.
-[list_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-List-IDs) | -li | \<columns (int)\> optional | Output all the sequence identifiers in a file. Supply an integer value to organize IDs into that many columns.
+[generate_alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Generate-alignment) | -ga | \<align_tool\> [arg [arg ...]] | Create a new alignment from unaligned sequences
+[list_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-List-IDs) | -li | [columns (int)] | Output list of all sequence identifiers
 [lowercase](https://github.com/biologyguy/BuddySuite/wiki/AB-Lowercase) | -lc | None | Convert all sequences to lowercase
 [num_seqs](https://github.com/biologyguy/BuddySuite/wiki/AB-Number-of-sequences) | -ns | None | Counts how many sequences are present in each alignment
 [order_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-Order-IDs) | -oi | None | Sort all sequences by id in alpha-numeric order. Use -p 'rev' for reverse order.

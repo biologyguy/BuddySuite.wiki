@@ -23,7 +23,7 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 [clean_seq](https://github.com/biologyguy/BuddySuite/wiki/AB-Clean-sequence) | -cs | None | Strip out non-sequence characters, such as stops (*) and gaps (-)
 [concat_alignments](https://github.com/biologyguy/BuddySuite/wiki/AB-Concatenate-Alignments) | -cta | \<regex pattern\> | Concatenates two or more alignments by splitting and matching the sequence identifiers
 [consensus](https://github.com/biologyguy/BuddySuite/wiki/AB-Consensus) | -con | None | Condense alignments into simple majority-rule consensus sequences
-[delete_rows](https://github.com/biologyguy/BuddySuite/wiki/AB-Delete-Rows) | -dr | \<regex pattern(s)\> | Remove selected rows from alignments
+[delete_records](https://github.com/biologyguy/BuddySuite/wiki/AB-Delete-Records) | -dr | \<regex pattern(s)\> [columns (int)] | Remove selected rows from alignments
 [enforce_triplets](https://github.com/biologyguy/BuddySuite/wiki/AB-Enforce-Triplets) | -et | None | Shift all gaps so that all sequences are organized by triplet 
 [extract_range](https://github.com/biologyguy/BuddySuite/wiki/AB-Extract-range) | -er | \<start (int)\> \<end (int)\> | Pull out sub-sequences
 [generate_alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Generate-alignment) | -ga | \<align_tool\> -p\<params\> | Generate an alignment using the provided sequences.

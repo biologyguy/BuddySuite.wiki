@@ -5,7 +5,7 @@ Output a list of all sequence identifiers
 
 ### Argument
 #### Columns ( _int_ )
-Specify how many columns the ids should be arranged in (default=1)
+**Optional**. Specify how many columns the ids should be arranged in (default=1)
 
 ### Examples
 #### Input file: Drosophila.nex

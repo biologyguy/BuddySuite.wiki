@@ -8,15 +8,15 @@ Condense alignments down to a single majority-rule consensus sequence. If two or
 ```stockholm
 # STOCKHOLM 1.0
 #=GF SQ 3
-Mle-Panxα9 ---atgttaga------catactttcaaagtttaaaggagttactccttttaaaggtataacgatag
+Mle-Panxα9  ---atgttaga------catactttcaaagtttaaaggagttactccttttaaaggtataacgatag
 Mle-Panxα7A atgggggtggaaattctgtttcccataatcaacagagccaccgctccgatcaagtctgttaacatcg
-Mle-Panxα4 atggttattga------gctgctagctggatacaaaggtctgtccccgtttaaagacgcgactgttg
+Mle-Panxα4  atggttattga------gctgctagctggatacaaaggtctgtccccgtttaaagacgcgactgttg
 //
 # STOCKHOLM 1.0
 #=GF SQ 3
-Mle-Panxα9 -mldilskf--kgvtpfkgitiddgwdqlnrsfmfvllvvmgttvtvr-qytgsviscdgfkkfg--stfaedycwtqg
+Mle-Panxα9  -mldilskf--kgvtpfkgitiddgwdqlnrsfmfvllvvmgttvtvr-qytgsviscdgfkkfg--stfaedycwtqg
 Mle-Panxα7A mgveilfpiinratapiksvniddlssqlnrtfmfylsltfaititirqqlggayiacdgfsrdeeyerfaeewcwssg
-Mle-Panxα4 mviellagy--kglspfkdatvddswdqinrcyvfiamvvmgavttmr-qysgtliacdgftkfh--pqfaedycwsig
+Mle-Panxα4  mviellagy--kglspfkdatvddswdqinrcyvfiamvvmgavttmr-qysgtliacdgftkfh--pqfaedycwsig
 //
 ```
 #### Usage example

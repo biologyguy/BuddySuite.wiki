@@ -5,7 +5,7 @@ Convert between BioPython supported formats. Not all conversions are well suppor
 
 ### Argument
 #### Format ( _str_ )
-The desired [output format](http://biopython.org/wiki/SeqIO#File_Formats). The following formats are currently officially supported, and if you encounter any errors reading or writing them, please contact the developers.
+The desired [output format](http://biopython.org/wiki/AlignIO#File_Formats). The following formats are currently officially supported, and if you encounter any errors reading or writing them, please contact the developers.
 - FASTA
 - GenBank
 - EMBL

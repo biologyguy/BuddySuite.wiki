@@ -7,6 +7,9 @@ Extract and return entire rows from an alignment. The tool takes one or more str
 #### Search pattern ( _regex_ )
 At least one simple string or [regular expression](https://docs.python.org/3/library/re.html) is required. If the search pattern exists in a record ID, that row will be retained.
 
+#### 'full' ( _exact string_ )
+**Optional**. By default, only the record IDs are searched. If the records have a description field, then you can pass in the word 'full' to expand the search to this metadata. In the rare case that you must search for the word 'full' in your IDs, turn it into an explicit regular expression by enclosing it in parentheses --> '(full)'
+
 ### Examples
 #### Input file: Panx_C-terms.physr
 ```phylip

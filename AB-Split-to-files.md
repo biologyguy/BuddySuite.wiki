@@ -1,148 +1,62 @@
 ## --split_to_files, -stf
 
 ### Description
-Write individual files for each alignment.
+Write a new file for each alignment in a multi-alignment AlignBuddy object. Not all alignment formats support multiple alignments in a single file, nor do all downstream software packages that you may want to feed your alignments into.
+
+### Arguments
+#### Output directory ( _path_ )
+Specify where new files will be written to. If the path doesn't exist, it will be created for you.
+
+#### Prefix ( _str_ )
+**Optional**. By default, each new alignment file will be prefixed with the word 'Alignment_', followed by a zero-padded number. If you prefer a different prefix, provide it as the second argument.
+
 
 ### Examples
-#### input file: Alignments.phyr
-     8 100
-    Mle-Panxα9  ---------a tgttaga--- ---------- ---------- ----------
-    Mle-Panxα1  atgtactgga tatttga--- ---------- ---------- ----------
-    Mle-Panxα3  atg---ttgt tgctcgg--- ---------- ---------- ----------
-    Mle-Panxα4  atg------g ttattga--- ---------- ---------- ----------
-    Mle-Panxα8  atg------g tgctgga--- ---------- ---------- ----------
-    Mle-Panxα6  atg------t tattgga--- ---------- ---------- ----------
-    Mle-Panxα5  atg------a tctactg--- ---------- ---------- ----------
-    Mle-Panxα2  atg------g tattgga--- ---------- ---------- -------tct
-    
-                catactttca aagtttaaag gagttactcc ttttaaaggt ataacgatag
-                gatttgtcaa gagataaagc gagctcaatc ctgccgaaag ttcgcgatag
-                ctcactcgga acgatcaaga acttgagcat cttcaaagac ctgtccttgg
-                gctgctagct ggatacaaag gtctgtcccc gtttaaagac gcgactgttg
-                agtgctcgct ctcttccccc ggctagcccc cttcaaagtg ataactctgg
-                gatattagcg aacttcaaag gagcgacacc tttcaaagaa atagttctag
-                ggtgtgggcg gtgtttaaac ggatggcacc tttcaaggtg gtcactcttg
-                catttctgga agcttgaatg gctttttaaa gatcaagtca gttagcatcg
-    
+#### Input file: Alignments.physr
+```phylip
+ 7 75
+Mle-Panxα2   -MVLDLISGSLNGFL-KIKSVSIDDQWDQINRTYLVMFCILSGTIMTFKQNLGSI-IHCISDARGDDSSFAD--A
+Mle-Panxα3   MLLLGSLGT-IKNLS-IFKDLSLDDWLDQMNRTFMFLLLCFMGTIVAVSQYTGKN-ISC--------DGFTK--F
+Mle-Panxα4   -MVIELLAG-YKGLS-PFKDATVDDSWDQINRCYVFIAMVVMGAVTTMRQYSGTL-IAC--------DGFTK--F
+Mle-Panxα5   -MIYWVWAV-FKRMA-PFKVVTLDDRWDQMNRSFMMPLTMSFAYLIDYGIIAGST-IKC--------TGFEDSFR
+Mle-Panxα6   -MLLEILAN-FKGAT-PFKEIVLDDKWDQINRCYMFLLCVIFGTVVTFRQYTGGI-IAC--------DGLTK--F
+Mle-Panxα7   -MGVEILFPIINRATAPIKSVNIDDLSSQLNRTFMFYLSLTFAITITIRQQLGGAYIAC--------DGFSRDEE
+Mle-Panxα12  -MVIDILSG-FKGIT-PFKGITLDDGWDQINRSFMFVLCVLMGTVVTVRQYAGGI-ISC--------DGFTK--Y
 
+ 4 75
+Dre-Panxγ1a  ----------MAIAHAATEYVFADFVLKDPASENR-------YKGIRLDLALDKIVTCVAVGLPLLLISLAFAQE
+Dre-Panxγ1b  ----------MAIARVATEYVFSDFLLKE-QSDSK-------YKGVRLELATDKLVSFIAVGLPLLLISLAFAQE
+Dre-Panxγ2   MQNILEQNLDMATALLAGEK-LKELIMPGSTQDEKGGVLAGLMVQLKLELPFDRVVTIGTVIIPILLVTLVFTRN
+Dre-Panxγ3   ----------MSIANTAAQAILSDALLKESNGDNR-------IRHLELDLPLDKVIKFISVGLPLLLVSMAFARE
 
-     21 100
-    Ael_PanxβA___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβB___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβC___CDS  ATGCCCAACA ACATATACCC AAACAGACTA TTCGTGAAGA CTAATGATAT
-    Ael_PanxβD___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβE___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβG___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβF___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβK___CDS  ATG------- ---------- ---------- ---------- ----------
-    Ael_PanxβM___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβN___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβO___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβP___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβQ___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβR___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβS___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβT___CDS  ATG------- ---------- ---------- ---------- ----------
-    Ael_PanxβU___CDS  ATG------- ---------- ---------- ---------- ----------
-    Ael_PanxβH___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβI___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβJ___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβL___CDS  ---------- ---------- ---------- ---------- ----------
-    
-                      ---------- ---------- ---------- -------ATG GTAGTCATTC
-                      ---------- ---------- ---------- -------ATG GTTGTCATAC
-                      CCCGGAAAAA TTAAACACTC CGTGGTCATA CGAAAAAATG GTTGTAGTGC
-                      ---------- ---------- ---------- ---------- ------ATGG
-                      ---------- ---------- ---------- ---------- ATGATCGGAG
-                      ---------- ---------- ---------- ----ATGGCT TTATTAACAG
-                      ---------- ---------- ---------- ----ATGGGT CCGTTTGAAG
-                      ---------- ---------- ---------- ----GGGACT CTAATTACCG
-                      ---------- ---------- ---------- -------ATG GGTATAACGG
-                      ---------- ---------- ---------- ----ATGGGT TCTGCTACCG
-                      ---------- ---------- ---------- -------ATG GCAGTCACAG
-                      ---------- ---------- ---------- ---------- ATGATCACGG
-                      ---------- ---------- ---------- ---------- ----------
-                      ---------- ---------- ---------- ----ATGGCG TTCATAGCAA
-                      ---------- ---------- ---------- ----ATGTCG TTCATAGCAA
-                      ---------- ---------- ---------- ----GCGTCG AAAGTAGCGA
-                      ---------- ---------- ---------- ----GCGGGA ATGATTGCAG
-                      ---------- ---------- ---------- ----ATGTCC GGCGTTACAG
-                      ---------- ---------- ---------- ----ATGTCG GGGCTTACTG
-                      ---------- ---------- ---------- ----ATGTCT GGACAAATTG
-                      ---------- ---------- ---------- ---------- ATGGGTCCTC
+ 4 75
+Dme-Panxδ8  --MLDIFRGLKNLVKV----SHVKTDSIVFRLHYSITVMILMSFSLIITTRQYVGNPIDCVHTKDIPEDVLNTYC
+Dme-Panxδ5  --MFSAVKPLSKYLQF----KSIRIYDSVFTIHSRCTVVILLTCSLLLSARQYFGDPIQCI-SEEKNIEYIQSYC
+Dme-Panxδ7  --MLNTFSSVRQYLKF--DLTRVVIDNIVFKLHYRWTFVILLVATLLITSRQYIGEHIQCL-SDGVVSPVINTFC
+Dme-Panxδ3  MAVFGMVSAVSGFIKIRYLLDKAVIDNMVFRCHYRITTAILFTCCIIVTANNLIGDPISCINDGAIPMHVINTFC
 
+.... 16 more alignments ...
 
-#### usage example 1
-    $: alb Alignments.phyr -stf ~/mle_alignments 'Mle'
-    $: ls ~/mle_alignments
+ 7 75
+Sra-Panxε10  --MVLTTVLSMI--RYVSEIDD--RDFVDRLHGFFTTNILIGLAVLVSFKQFGGKPIECLVPDIFTSSWEQYAEN
+Sra-Panxε11  --MMIESLVGMI--KYLSPRED--DDWSDRMNYLYTPNILLAFSVLISFKQFGGRPIECMFPNKFPGSWEQYAEN
+Sra-Panxε12  ----MNFVTSLL--SAISPLSD--GDFVDRLNYCYTTTILIVCSVFISGWSFVGQPIQCWFPAYYKGWWMEYALD
+Sra-Panxε13  -------------------MRS--NDLLRQ--------------VLTSAKQYVGQPIQCWIPAQFTGAWEQYSEN
+Sra-Panxε14  ----MLTLPDIV-KDYTALASDVIDDHFDRINCAYSVWILM-FAVIATTTAVYDKPIQCFHKLDHPENWVQGLNN
+Sra-Panxε15  MNHQLGSQLGLLINKTKNSGHD--DDAVDRINYAKTAFILAGFALFVMAIQNIGDPITCWVPAEYPETWNRYIRQ
+Sra-Panxε19  MFFHATLARAFI--QSLHLRGD--DDFTDRLNYYYTPIMLAVACLLISAKQYGGTPIECWINPHSKESMEQYIES
+```
 
-#### output
-    Mle-0001.phyr
-    Mle-0002.phyr
+#### Usage example 1
+`$: alb Alignments.phyr -stf ~/Panx_alignments 'Pannexin_'`
 
-#### output file: Mle-0001.phyr
-     8 100
-    Mle-Panxα9  ---------a tgttaga--- ---------- ---------- ----------
-    Mle-Panxα1  atgtactgga tatttga--- ---------- ---------- ----------
-    Mle-Panxα3  atg---ttgt tgctcgg--- ---------- ---------- ----------
-    Mle-Panxα4  atg------g ttattga--- ---------- ---------- ----------
-    Mle-Panxα8  atg------g tgctgga--- ---------- ---------- ----------
-    Mle-Panxα6  atg------t tattgga--- ---------- ---------- ----------
-    Mle-Panxα5  atg------a tctactg--- ---------- ---------- ----------
-    Mle-Panxα2  atg------g tattgga--- ---------- ---------- -------tct
-    
-                catactttca aagtttaaag gagttactcc ttttaaaggt ataacgatag
-                gatttgtcaa gagataaagc gagctcaatc ctgccgaaag ttcgcgatag
-                ctcactcgga acgatcaaga acttgagcat cttcaaagac ctgtccttgg
-                gctgctagct ggatacaaag gtctgtcccc gtttaaagac gcgactgttg
-                agtgctcgct ctcttccccc ggctagcccc cttcaaagtg ataactctgg
-                gatattagcg aacttcaaag gagcgacacc tttcaaagaa atagttctag
-                ggtgtgggcg gtgtttaaac ggatggcacc tttcaaggtg gtcactcttg
-                catttctgga agcttgaatg gctttttaaa gatcaagtca gttagcatcg
+#### Output
+```text
+New file: /home/Panx_alignments/Pannexin_01.physr
+New file: /home/Panx_alignments/Pannexin_01.physr
+New file: /home/Panx_alignments/Pannexin_01.physr
+```
+
+#### Output file Mle-0001.phyr
 
 #### output file: Mle-0002.phyr
-     21 100
-    Ael_PanxβA___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβB___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβC___CDS  ATGCCCAACA ACATATACCC AAACAGACTA TTCGTGAAGA CTAATGATAT
-    Ael_PanxβD___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβE___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβG___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβF___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβK___CDS  ATG------- ---------- ---------- ---------- ----------
-    Ael_PanxβM___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβN___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβO___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβP___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβQ___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβR___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβS___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβT___CDS  ATG------- ---------- ---------- ---------- ----------
-    Ael_PanxβU___CDS  ATG------- ---------- ---------- ---------- ----------
-    Ael_PanxβH___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβI___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβJ___CDS  ---------- ---------- ---------- ---------- ----------
-    Ael_PanxβL___CDS  ---------- ---------- ---------- ---------- ----------
-    
-                      ---------- ---------- ---------- -------ATG GTAGTCATTC
-                      ---------- ---------- ---------- -------ATG GTTGTCATAC
-                      CCCGGAAAAA TTAAACACTC CGTGGTCATA CGAAAAAATG GTTGTAGTGC
-                      ---------- ---------- ---------- ---------- ------ATGG
-                      ---------- ---------- ---------- ---------- ATGATCGGAG
-                      ---------- ---------- ---------- ----ATGGCT TTATTAACAG
-                      ---------- ---------- ---------- ----ATGGGT CCGTTTGAAG
-                      ---------- ---------- ---------- ----GGGACT CTAATTACCG
-                      ---------- ---------- ---------- -------ATG GGTATAACGG
-                      ---------- ---------- ---------- ----ATGGGT TCTGCTACCG
-                      ---------- ---------- ---------- -------ATG GCAGTCACAG
-                      ---------- ---------- ---------- ---------- ATGATCACGG
-                      ---------- ---------- ---------- ---------- ----------
-                      ---------- ---------- ---------- ----ATGGCG TTCATAGCAA
-                      ---------- ---------- ---------- ----ATGTCG TTCATAGCAA
-                      ---------- ---------- ---------- ----GCGTCG AAAGTAGCGA
-                      ---------- ---------- ---------- ----GCGGGA ATGATTGCAG
-                      ---------- ---------- ---------- ----ATGTCC GGCGTTACAG
-                      ---------- ---------- ---------- ----ATGTCG GGGCTTACTG
-                      ---------- ---------- ---------- ----ATGTCT GGACAAATTG
-                      ---------- ---------- ---------- ---------- ATGGGTCCTC
-

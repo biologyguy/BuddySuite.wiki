@@ -30,11 +30,11 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 [list_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-List-IDs) | -li | [columns (int)] | Output list of all sequence identifiers
 [lowercase](https://github.com/biologyguy/BuddySuite/wiki/AB-Lowercase) | -lc | None | Convert all sequences to lowercase
 [num_seqs](https://github.com/biologyguy/BuddySuite/wiki/AB-Number-of-sequences) | -ns | None | Count sequences in each alignment
-[order_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-Order-IDs) | -oi | None | Sort all sequences by id in alpha-numeric order. Use -p 'rev' for reverse order.
-[pull_rows](https://github.com/biologyguy/BuddySuite/wiki/AB-Keep-Rows) | -pr | \<regex pattern(s)\> | Keep selected rows from alignments
-[rename_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-Rename-IDs) | -ri | \<regex pattern\> \<subst string\> | Replace some pattern in ids with something else.
+[order_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-Order-IDs) | -oi | ['rev'] | Sort sequences by ID in alpha-numeric order (specify 'rev' to reverse order)
+[pull_records](https://github.com/biologyguy/BuddySuite/wiki/AB-Keep-Rows) | -pr | \<regex pattern(s)\> | Extract selected rows from alignments
+[rename_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-Rename-IDs) | -ri | \<regex pattern\> \<subst string\> | Replace some pattern in IDs with something else
 [screw_formats](https://github.com/biologyguy/BuddySuite/wiki/AB-Screw-formats) | -sf | \<new format\> | Change the file format to something else
-[split_to_files](https://github.com/biologyguy/BuddySuite/wiki/AB-Split-to-files) | -stf | \<out_dir\> \<out file\> | Put each alignment into its own file.
+[split_to_files](https://github.com/biologyguy/BuddySuite/wiki/AB-Split-to-files) | -stf | \<out_dir\> \<out file\> | Put each alignment into its own file
 [transcribe](https://github.com/biologyguy/BuddySuite/wiki/AB-Transcribe) | -d2r | None | Convert DNA alignments to RNA
 [translate](https://github.com/biologyguy/BuddySuite/wiki/AB-Translate) | -tr | None | Convert coding sequences into amino acids
 [trimal](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl) | -trm | \<Threshold (int or float) \| "all" \| "clean" \| "gappyout" \| "strict" \| "strictplus"\> | Trim away columns containing gaps (set a threshold, or use an automatic method)

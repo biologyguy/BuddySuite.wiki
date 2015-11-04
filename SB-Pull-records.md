@@ -7,6 +7,9 @@ Return all sequences with IDs containing a regular expression pattern match. The
 #### One or more search strings ( _regex_ )
 As many simple strings or [regular expressions](https://docs.python.org/3.4/library/re.html#regular-expression-syntax) as you want. To avoid issues with special characters, make a habit of adding 'single quotes' around the search terms.
 
+#### 'full' ( _exact string_ )
+**Optional**. By default, only the record IDs are searched. If the records have a description field, then you can pass in the word 'full' to expand the search to this metadata. In the rare case that you must search for the word 'full' in your IDs, turn it into an explicit regular expression by enclosing it in parentheses --> '(full)'
+
 ### Examples
 #### Input file: C-terms.fa
 ```fasta
@@ -61,4 +64,21 @@ MLDILSKFKGVTPFKGITIDDGWDQLNRSFMFVLLVVMGTTVTVRQYTGS
 YKLLGSLKSYLKWQIQTDNAVFRLHNSFTTVLLLTCSLIITATQYVGQPI
 >Mle-Panxα5 cDNA - ML223536a.
 MIYWVWAVFKRMAPFKVVTLDDRWDQMNRSFMMPLTMSFAYLIDYGIIAG
+```
+
+#### Usage example 4
+Include the description metadata in the search with the `'full'` keyword
+
+`$: sb C-terms.fa -pr 'δ1' 'ML[0-9]*a' 'full'`
+
+#### Output 
+```fasta
+>Dme-Panxδ1
+YKLLGSLKSYLKWQIQTDNAVFRLHNSFTTVLLLTCSLIITATQYVGQPI
+>Mle-Panxα5 cDNA - ML223536a.
+MIYWVWAVFKRMAPFKVVTLDDRWDQMNRSFMMPLTMSFAYLIDYGIIAG
+>Mle-Panxα6 cDNA - ML25993a.
+MLLEILANFKGATPFKEIVLDDKWDQINRCYMFLLCVIFGTVVTFRQYTG
+>Mle-Panxα9 cDNA - ML47742a.
+MLDILSKFKGVTPFKGITIDDGWDQLNRSFMFVLLVVMGTTVTVRQYTGS
 ```

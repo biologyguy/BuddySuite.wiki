@@ -12,7 +12,7 @@ Specify where new files will be written to. If the path doesn't exist, it will b
 
 
 ### Examples
-#### Input file: Alignments.physr
+#### Input file: Pannexins.physr
 ```phylip
  7 75
 Mle-Panxα2   -MVLDLISGSLNGFL-KIKSVSIDDQWDQINRTYLVMFCILSGTIMTFKQNLGSI-IHCISDARGDDSSFAD--A
@@ -35,7 +35,7 @@ Dme-Panxδ5  --MFSAVKPLSKYLQF----KSIRIYDSVFTIHSRCTVVILLTCSLLLSARQYFGDPIQCI-SEEKN
 Dme-Panxδ7  --MLNTFSSVRQYLKF--DLTRVVIDNIVFKLHYRWTFVILLVATLLITSRQYIGEHIQCL-SDGVVSPVINTFC
 Dme-Panxδ3  MAVFGMVSAVSGFIKIRYLLDKAVIDNMVFRCHYRITTAILFTCCIIVTANNLIGDPISCINDGAIPMHVINTFC
 
-.... 16 more alignments ...
+.... 15 more alignments ...
 
  7 75
 Sra-Panxε10  --MVLTTVLSMI--RYVSEIDD--RDFVDRLHGFFTTNILIGLAVLVSFKQFGGKPIECLVPDIFTSSWEQYAEN
@@ -48,15 +48,31 @@ Sra-Panxε19  MFFHATLARAFI--QSLHLRGD--DDFTDRLNYYYTPIMLAVACLLISAKQYGGTPIECWINPHSK
 ```
 
 #### Usage example 1
-`$: alb Alignments.phyr -stf ~/Panx_alignments 'Pannexin_'`
+`$: alb Pannexins.physr -stf ~/Panx_alignments`
+
+#### Output
+```text
+New file: /home/Panx_alignments/Alignment_01.physr
+New file: /home/Panx_alignments/Alignment_02.physr
+New file: /home/Panx_alignments/Alignment_03.physr
+
+.... 15 more files ...
+
+New file: /home/Panx_alignments/Alignment_19.physr
+```
+
+#### Usage example 2
+Specify a custom prefix with a second argument
+
+`$: alb Pannexins.physr -stf ~/Panx_alignments 'Pannexin_'`
 
 #### Output
 ```text
 New file: /home/Panx_alignments/Pannexin_01.physr
-New file: /home/Panx_alignments/Pannexin_01.physr
-New file: /home/Panx_alignments/Pannexin_01.physr
+New file: /home/Panx_alignments/Pannexin_02.physr
+New file: /home/Panx_alignments/Pannexin_03.physr
+
+.... 15 more files ...
+
+New file: /home/Panx_alignments/Pannexin_19.physr
 ```
-
-#### Output file Mle-0001.phyr
-
-#### output file: Mle-0002.phyr

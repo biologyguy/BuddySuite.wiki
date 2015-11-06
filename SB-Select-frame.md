@@ -81,8 +81,7 @@ FEATURES             Location/Qualifiers
      TMD2            386..448
      TMD3            638..700
      TMD4            899..991
-     frame_shift     0
-                     /residues="AT"
+     
 ORIGIN
         1 gttagacata ctttcaaagt ttaaaggagt tactcctttt aaaggtataa cgatagatga
        61 cgggtgggat caactcaatc ggagttttat gttcgtcctg ctcgttgtca tgggaacgac

@@ -1,142 +1,42 @@
 ## --generate_alignment, -ga
 
 ### Description
-Generate a multiple sequence alignment using the provided sequences and tool. Use the '-p' flag to include additional parameters to pass to the program. Use the '-k' flag followed by a directory name to save any additional files created by the alignment tool.
+Generate a multiple sequence alignment using third party alignment tools. Basic default parameters are built into the wrapper for quick-and-dirty alignments, or you can refine the result by including further instructions. All necessary format conversions are handled by AlignBuddy and the output will be retuned in the same format as the input (unless over-ridden with the -o flag, as is normal). This is particularly useful if aligning sequences in a richly annotated format like GenBank, as the annotations are re-mapped back onto the new alignment at the end of the job.
+
+As the job runs, any output the tool normally generates will be streamed to stderr for your reference (suppressible with the '-q' flag). If the tool generates files as part of its normal operation, these are sent to a temporary directory and deleted once AlignBuddy finishes the job. To save these files, use the '-k' flag to specify the directory they should be moved into.
 
 ### Supported Tools 
-Binaries not included. Tools must be in $PATH so that 'which [toolname]' returns something.
-* [MAFFT](http://mafft.cbrc.jp/alignment/software/)
-* [PRANK](http://wasabiapp.org/software/prank/prank_installation/)
-* [PAGAN](http://wasabiapp.org/software/pagan/pagan_installation/)
-* [MUSCLE](http://www.drive5.com/muscle/downloads.htm)
-* [ClustalW2](http://www.clustal.org/clustal2/#Download)
-* [ClustalOmega](http://www.clustal.org/omega/#Download)
+The following alignment programs are currently supported by AlignBuddy:
+
+*Program* | *$PATH names *
+------ | ----------
+[MAFFT](http://mafft.cbrc.jp/alignment/software/)|mafft
+[PRANK](http://wasabiapp.org/software/prank/prank_installation/)|prank
+[PAGAN](http://wasabiapp.org/software/pagan/pagan_installation/)|pagan
+[MUSCLE](http://www.drive5.com/muscle/downloads.htm)|muscle
+[ClustalW2](http://www.clustal.org/clustal2/#Download)|clustal, clustalw, clustal2, or clustalw2
+[ClustalOmega](http://www.clustal.org/omega/#Download)|clustalomega or clustalo
+
+The binaries for these programs are not included with the BuddySuite, so must be installed separately and resolve as part of the system $PATH. AlignBuddy will attempt to run tools not officially supported, but please tread carefully if attempting this. It would be better to let us know if you are regularly using a non-supported tool; we can probably start supporting you.
 
 ### Examples
-#### input file: Mnemiopsis.fa
-    >Mle-Panxα6 cDNA - ML25993a.
-    atgttattggagatattagcgaacttcaaaggagcgacacctttcaaagaaatagttcta
-    gatgacaagtgggaccagattaaccgatgttacatgttcctgctgtgtgtgattttcgga
-    actgtcgtgacattcagacagtataccggtggtatcattgcttgtgacggtctgacaaag
-    ttctcagctgcctttgcggaggactattgctggacgcagggtctttataccataaaggag
-    gcgtatgacatagtggataattccttaccttacccaggactgctaccggaagatgcgcct
-    >Mle-Panxα9 cDNA - ML47742a.
-    atgttagacatactttcaaagtttaaaggagttactccttttaaaggtataacgatagat
-    gacgggtgggatcaactcaatcggagttttatgttcgtcctgctcgttgtcatgggaacg
-    actgtcactgtccggcaatacaccggcagtgtcatcagttgtgacggcttcaaaaagttt
-    ggatccacttttgcggaggattactgttggacccagggactgtacacagttttagaagga
-    tatgaccaacccagccaaaatatcccttacccaggcctccttccagacgaggcaccaccc
-    >Mle-Panxα11 cDNA - ML25999a.
-    atgctgatctcgagcttagttcagttcagcaggttatctccttttaaggagataactata
-    gatgacgggtgggaccaacttaacaggagtttcatgttcgttctgatggttatctgtgga
-    actatcgtcactgtccgacaacatacaggtaacatcatctcgtgtaacggtttcacaaaa
-    tacgacggatccttctccgaggactactgctggacgcagggactctacacgatcagggag
-    gcgtaccacgtgagcgacgtcaacgtcccttatcccggagttatcccggaggagatccca
-    >Mle-Panxα3 cDNA - ML036514a.
-    atgttgttgctcggctcactcggaacgatcaagaacttgagcatcttcaaagacctgtcc
-    ttggacgactggctggatcagatgaacaggaccttcatgtttctactgctctgtttcatg
-    ggaacaattgtcgccgttagtcagtacactggtaaaaacatatcttgcgatggctttacg
-    aagttcggagaagatttctcgcaagactactgctggacccagggcttgtacacgattaaa
-    gaagcgtacgacttgcccgagtcccagatcccgtatcctgggattatccctgaaaacgtg
-    >Mle-Panxα2 cDNA - ML25998a.
-    atggtattggatctcatttctggaagcttgaatggctttttaaagatcaagtcagttagc
-    atcgacgatcagtgggaccagattaacagaacctatttggtcatgttttgtattttatct
-    ggtacaatcatgacctttaaacagaatttaggatcaataatacactgtatatcggatgca
-    agaggcgacgacagttcgtttgcggatgctcatgcgacatttgtgcaagactattgtgct
-    gctcaagggctgtacactttaaaagaagtgtatgacaagtcttggccagatgaaattcct
+#### input file: Mnemiopsis_Panxs.gb
+```genbank
 
-#### usage example 1
-`$: alb Mnemiopsis.fa -ga mafft`
+```
 
-#### output 
-    > Mle-Panxα6 cDNA - ML25993a.
-    ---atgttattggagatattagc---gaacttcaaaggagcgacacctttcaaagaaata
-    gttctagatgacaagtgggaccagattaaccgatgttacatgttcctgctgtgtgtgatt
-    ttcggaactgtcgtgacattcagacagtataccgg--tggtatcattgcttgtgacggtc
-    tgacaaagt----------------------tctcagctgcctttgcggaggactattgc
-    tggacgcagggtctttataccataaaggaggcgtatgacatagtggataattccttacct
-    tacccaggactgctaccggaagatgcgcct---
-    > Mle-Panxα9 cDNA - ML47742a.
-    ------atgttagacatactttc---aaagtttaaaggagttactccttttaaaggtata
-    acgatagatgacgggtgggatcaactcaatcggagttttatgttcgtcctgctcgttgtc
-    atgggaacgactgtcactgtccggcaatacaccgg--cagtgtcatcagttgtgacggct
-    tcaaaaagt----------------------ttggatccacttttgcggaggattactgt
-    tggacccagggactgtacacagttttagaaggatatgaccaacccagccaaaatatccct
-    tacccaggcctccttccagacgaggcaccaccc
-    > Mle-Panxα11 cDNA - ML25999a.
-    atgctgatctcgagcttagttc------agttcagcaggttatctccttttaaggagata
-    actatagatgacgggtgggaccaacttaacaggagtttcatgttcgttctgatggttatc
-    tgtggaactatcgtcactgtccgacaacatacagg--taacatcatctcgtgtaacggtt
-    tcacaaaat----------------------acgacggatccttctccgaggactactgc
-    tggacgcagggactctacacgatcagggaggcgtaccacgtgagcgacgtcaacgtccct
-    tatcccggagttatcccggaggagatccca---
-    > Mle-Panxα3 cDNA - ML036514a.
-    atgttgttgctcggctcactcgg---aacgatcaagaacttgagcatcttcaaagacctg
-    tccttggacgactggctggatcagatgaacaggaccttcatgtttctactgctctgtttc
-    atgggaacaattgtcgccgttagtcagtacactgg--taaaaacatatcttgcgatggct
-    ttacgaagt----------------------tcggagaagatttctcgcaagactactgc
-    tggacccagggcttgtacacgattaaagaagcgtacgacttgcccgagtcccagatcccg
-    tatcctgggattatccctgaaaacgtg------
-    > Mle-Panxα2 cDNA - ML25998a.
-    ---atggtattggatctcatttctggaagcttgaatggctttttaaagatcaagtcagtt
-    agcatcgacgatcagtgggaccagattaacagaacctatttggtcatgttttgtatttta
-    tctggtacaatcatgacctttaaacagaatttaggatcaataatacactgtatatcggat
-    gcaagaggcgacgacagttcgtttgcggatgctcatgcgacatttgtgcaagactattgt
-    gctgctcaagggctgtacactttaaaagaagtgtatgacaag---------------tct
-    tggccagatgaaattcct---------------
-    
-#### usage example 2
-`$: alb Mnemiopsis.fa -ga clustalomega -p '--outfmt=clustal --iter=2'`
+#### Usage example 1
+`$: alb Mnemiopsis_Panxs.gb -ga mafft`
 
-#### output 
-    CLUSTAL X (1.81) multiple sequence alignment
+#### Output 
+```genbank
+
+```
     
-    
-    Mle-Panxα6                          ---atgttattggagatattagcgaacttcaaaggagcgacacctttcaa
-    Mle-Panxα9                          ------atgttagacatactttcaaagtttaaaggagttactccttttaa
-    Mle-Panxα11                         ---atgctgatctcgagcttagttcagttcagcaggttatctccttttaa
-    Mle-Panxα3                          atgttgttgctcggctcactcggaacgatcaagaacttgagcatcttcaa
-    Mle-Panxα2                          atggtattggatctcatttctggaagcttgaatggctttttaaagatcaa
-                                               *                    * *               * **
-    
-    Mle-Panxα6                          agaaatagttctagatgacaagtgggaccagattaaccgatgttacatgt
-    Mle-Panxα9                          aggtataacgatagatgacgggtgggatcaactcaatcggagttttatgt
-    Mle-Panxα11                         ggagataactatagatgacgggtgggaccaacttaacaggagtttcatgt
-    Mle-Panxα3                          agacctgtccttggacgactggctggatcagatgaacaggaccttcatgt
-    Mle-Panxα2                          gtcagttagcatcgacgatcagtgggaccagattaacagaacctatttgg
-                                             *     * ** **   *  *** **  * **  *    *   ** 
-    
-    Mle-Panxα6                          tcctgctgtgtgtgattttcggaactgtcgtgacattcagacagtatacc
-    Mle-Panxα9                          tcgtcctgctcgttgtcatgggaacgactgtcactgtccggcaatacacc
-    Mle-Panxα11                         tcgttctgatggttatctgtggaactatcgtcactgtccgacaacataca
-    Mle-Panxα3                          ttctactgctctgtttcatgggaacaattgtcgccgttagtcagtacact
-    Mle-Panxα2                          tcatgttttgtattttatctggtacaatcatgacctttaaacagaattta
-                                        *  *  *        *    ** **     *  *  *    **  *    
-    
-    Mle-Panxα6                          ggtggtatcattgcttgtgacggtctgacaaagttctcagctgcc-----
-    Mle-Panxα9                          ggcagtgtcatcagttgtgacggcttcaaaaagtttggatccact-----
-    Mle-Panxα11                         ggtaacatcatctcgtgtaacggtttcacaaaatacgacggatcc-----
-    Mle-Panxα3                          ggtaaaaacatatcttgcgatggctttacgaagttcggagaagat-----
-    Mle-Panxα2                          ggatcaataatacactgtatatcggatgcaagaggcgacgacagttcgtt
-                                        **       **    **             *                   
-    
-    Mle-Panxα6                          -------------------tttgcggaggactattgctggacgcagggtc
-    Mle-Panxα9                          -------------------tttgcggaggattactgttggacccagggac
-    Mle-Panxα11                         -------------------ttctccgaggactactgctggacgcagggac
-    Mle-Panxα3                          -------------------ttctcgcaagactactgctggacccagggct
-    Mle-Panxα2                          tgcggatgctcatgcgacatttgtgcaagactattgtgctgctcaagggc
-                                                           **     * ** ** **     * ** **  
-    
-    Mle-Panxα6                          tttataccataaaggaggcgtatgacatagtggataattccttaccttac
-    Mle-Panxα9                          tgtacacagttttagaaggatatgaccaacccagccaaaatatcccttac
-    Mle-Panxα11                         tctacacgatcagggaggcgtaccacgtgagcgacgtcaacgtcccttat
-    Mle-Panxα3                          tgtacacgattaaagaagcgtacgacttgcccgagtcccagatcccgtat
-    Mle-Panxα2                          tgtacactttaaaagaagtgtatgacaagtcttggccagatgaaattcct
-                                        * ** **  *    ** *  **  **                        
-    
-    Mle-Panxα6                          ccaggactgctaccggaagatgcgcct---
-    Mle-Panxα9                          ccaggcctccttccagacgaggcaccaccc
-    Mle-Panxα11                         cccggagttatcccggaggagatccca---
-    Mle-Panxα3                          cctgggattatccctgaaaacgtg------
-    Mle-Panxα2                          ------------------------------
-                                                                      
+#### Usage example 2
+`$: alb Mnemiopsis.fa -ga clustalomega -p '--iter=2' -o clustal`
+
+#### Output 
+```clustal
+
+```                                                                

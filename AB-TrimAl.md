@@ -5,15 +5,17 @@ This essentially reimplements portions of the excellent [software trimAl](dx.doi
 
 ### Arguments
 #### Mode ( { _float_, _int_, _mode\_str_ } )
-Currently, the trimal function contains four distinct modes: 'clean', 'all' (or 'no_gaps"), 'gappyout', and a threshold mode controlled by a specific number.
+The trimal function contains four distinct modes: 'clean', 'all' (or 'no_gaps'), 'gappyout', and a threshold mode controlled by supplying number.
 
 **clean:** Removes any columns that are 100% gaps ([example 1](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl#usage-example-1)).
 
-**all::** Removes any columns with any number of gaps ([example 2](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl#usage-example-2)).
+**all:** Removes all columns with any number of gaps ([example 2](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl#usage-example-2)).
 
 **gappyout:** A more involved algorithm that takes into account the distribution of alignment gaps to automatically select the most appropriate threshold ([example 3](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl#usage-example-3)).
 
-**Threshold (int \| float):** Specifically set the maximum number of gaps a column may contain without being removed with a whole number, or use a fractional proportion (0.05, 0.65, 0.99, etc) to set the maximum percentage of columns with gaps ([example 4](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl#usage-example-4) and [example 5](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl#usage-example-5)). 
+**Threshold ( _int_ ):** Specifically set the maximum number of gaps a column may contain without being removed ([example 4](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl#usage-example-4)).
+
+**Threshold ( _float_ ):** Use a fractional proportion (0.05, 0.65, 0.99, etc) less than 1 to set the maximum percentage of columns with gaps ([example 5](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl#usage-example-5)).
 
 ### Examples
 #### Input file: Mnemiopsis.nex
@@ -118,7 +120,7 @@ Mle_Panxα6  MLLEIANFKGAT-FKERQYTGIIAGLTKFSAAFAEDYLAMLHNPVDGDDVTFESGRYLTYGSEWFAS
 end;
 ```
 
-#### Usage example 1
+#### Usage example 5
 `$: alb Mnemiopsis.nex -trm 0.75`
 
 #### Output

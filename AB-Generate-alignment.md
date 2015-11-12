@@ -22,7 +22,86 @@ The binaries for these programs are not included with the BuddySuite, so must be
 ### Examples
 #### input file: Mnemiopsis_Panxs.gb
 ```genbank
-
+LOCUS       Mle-Panxα3               200 aa                     UNA 02-JAN-2015
+DEFINITION  cDNA - ML036514a.
+ACCESSION   Mle-Panxα3
+VERSION     Mle-Panxα3
+KEYWORDS    .
+SOURCE      
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     CDS             order(1..50,51..111,112..152,153..183,184..200)
+                     /created_by="User"
+                     /label="ML036514a"
+                     /modified_by="User"
+     TMD1            29..49
+     TMD2            132..152
+ORIGIN
+        1 mlllgslgti knlsifkdls lddwldqmnr tfmflllcfm gtivavsqyt gkniscdgft
+       61 kfgedfsqdy cwtqglytik eaydlpesqi pypgiipenv pacrehalkn ggkivcpped
+      121 qvkpltrarh lwyqwipfyf wviapvfylp ymfvkrmgld rmkpllkims dyyhcttetp
+      181 seeiivkcad wvynsivdrl
+//
+LOCUS       Mle-Panxα4               200 aa                     UNA 02-JAN-2015
+DEFINITION  cDNA and genomic - ML129317a.
+ACCESSION   Mle-Panxα4
+VERSION     Mle-Panxα4
+KEYWORDS    .
+SOURCE      
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     TMD1            28..48
+     TMD2            131..151
+ORIGIN
+        1 mviellagyk glspfkdatv ddswdqinrc yvfiamvvmg avttmrqysg tliacdgftk
+       61 fhpqfaedyc wsigmytvre aydlpssmva ypgvipwdmp acvprllkng trtkcgsekd
+      121 vmpsekiyhl wyqwasfyfw ivailyyapy imfkqlggge ykplikllcl asgspeqqmq
+      181 diqervvkwl ffrfktyifa
+//
+LOCUS       Mle-Panxα6               200 aa                     UNA 02-JAN-2015
+DEFINITION  cDNA - ML25993a.
+ACCESSION   Mle-Panxα6
+VERSION     Mle-Panxα6
+KEYWORDS    .
+SOURCE      
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     CDS             order(1..42,43..92,93..125,126..171,172..200)
+                     /created_by="User"
+                     /label="ML25993"
+                     /modified_by="User"
+     TMD1            28..48
+     TMD2            131..151
+ORIGIN
+        1 mlleilanfk gatpfkeivl ddkwdqinrc ymfllcvifg tvvtfrqytg giiacdgltk
+       61 fsaafaedyc wtqglytike aydivdnslp ypgllpedap pclsrrlvsg griecppadl
+      121 yleptrvhht wyqwipfyfw visiafigpy ivykqlgvne lkpilamlhn pvdgddvtkd
+      181 qiskvsrwla iklnifiqek
+//
+LOCUS       Mle-Panxα5               200 aa                     UNA 02-JAN-2015
+DEFINITION  cDNA - ML223536a.
+ACCESSION   Mle-Panxα5
+VERSION     Mle-Panxα5
+KEYWORDS    .
+SOURCE      
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     CDS             order(1..49,50..94,95..135,136..200)
+                     /created_by="User"
+                     /label="ML223536a"
+                     /modified_by="User"
+     TMD1            28..48
+     TMD2            133..153
+ORIGIN
+        1 miywvwavfk rmapfkvvtl ddrwdqmnrs fmmpltmsfa ylidygiiag stikctgfed
+       61 sfrseafvde ycwtqgiytl reaydlentk ipypgiipeg fpncmpyerw dgmkvecpke
+      121 eqylkptrvy hlyyqhiqly fwlvctlfyl pymvgiclgf nytkplinll hnpltrdeee
+      181 lealldkaar slrlrldiys
+//
 ```
 
 #### Usage example 1
@@ -30,10 +109,147 @@ The binaries for these programs are not included with the BuddySuite, so must be
 
 #### Output 
 ```genbank
+nseq =  4
+distance =  ktuples
+iterate =  0
+cycle =  2
+nguidetree = 2
+nthread = 0
+sueff_global = 0.100000
+done.
+scoremtx = 1
+Gap Penalty = -1.53, +0.00, +0.00
 
+tuplesize = 6, dorp = p
+
+
+Making a distance matrix ..
+    1 / 4
+done.
+
+Constructing a UPGMA tree ...
+    0 / 4
+done.
+
+Progressive alignment 1/2...
+STEP     1 / 3 f
+Reallocating..done. *alloclen = 1404
+STEP     3 / 3 d
+done.
+
+Constructing a UPGMA tree ...
+    0 / 4
+done.
+
+Progressive alignment 2/2...
+STEP     1 / 3 f
+Reallocating..done. *alloclen = 1404
+STEP     3 / 3 d
+done.
+
+disttbfast (aa) Version 7.186 alg=A, model=BLOSUM62, 1.53, -0.00, -0.00, noshift, amax=0.0
+0 thread(s)
+
+
+Strategy:
+ FFT-NS-2 (Fast but rough)
+ Progressive method (guide trees were built 2 times.)
+
+If unsure which option to use, try 'mafft --auto input > output'.
+For more information, see 'mafft --help', 'mafft --man' and the mafft page.
+
+The default gap scoring scheme has been changed in version 7.110 (2013 Oct).
+It tends to insert more gaps into gap-rich regions than previous versions.
+To disable this change, add the --legacygappenalty option.
+
+
+Returning to AlignBuddy...
+
+LOCUS       Mle-Panxα3               212 aa                     UNK 01-JAN-1980
+DEFINITION
+ACCESSION   Mle-Panxα3
+VERSION     Mle-Panxα3
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     CDS             order(1..50,51..113,114..154,155..192,193..209)
+                     /created_by="User"
+                     /label="ML036514a"
+                     /modified_by="User"
+     TMD1            29..49
+     TMD2            134..154
+ORIGIN
+        1 mlllgslgti knlsifkdls lddwldqmnr tfmflllcfm gtivavsqyt gkniscdgft
+       61 k--fgedfsq dycwtqglyt ikeaydlpes qipypgiipe nvpacrehal knggkivcpp
+      121 edqvkpltra rhlwyqwipf yfwviapvfy lpymfvkrmg ldrmkpllki msdyyhctte
+      181 tp-------s eeiivkcadw vynsivdrl- --
+//
+LOCUS       Mle-Panxα4               212 aa                     UNK 01-JAN-1980
+DEFINITION
+ACCESSION   Mle-Panxα4
+VERSION     Mle-Panxα4
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     TMD1            29..49
+     TMD2            134..154
+ORIGIN
+        1 -mviellagy kglspfkdat vddswdqinr cyvfiamvvm gavttmrqys gtliacdgft
+       61 k--fhpqfae dycwsigmyt vreaydlpss mvaypgvipw dmpacvprll kngtrtkcgs
+      121 ekdvmpseki yhlwyqwasf yfwivailyy apyimfkqlg ggeykplikl lc----lasg
+      181 sp----eqqm qdiqervvkw lffrfktyif a-
+//
+LOCUS       Mle-Panxα6               212 aa                     UNK 01-JAN-1980
+DEFINITION
+ACCESSION   Mle-Panxα6
+VERSION     Mle-Panxα6
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     CDS             order(2..43,44..95,96..128,129..182,183..212)
+                     /created_by="User"
+                     /label="ML25993"
+                     /modified_by="User"
+     TMD1            29..49
+     TMD2            134..154
+ORIGIN
+        1 -mlleilanf kgatpfkeiv lddkwdqinr cymfllcvif gtvvtfrqyt ggiiacdglt
+       61 k--fsaafae dycwtqglyt ikeaydivdn slpypgllpe dappclsrrl vsggriecpp
+      121 adlyleptrv hhtwyqwipf yfwvisiafi gpyivykqlg vnelkpilam l--------h
+      181 npv-dgddvt kdqiskvsrw laiklnifiq ek
+//
+LOCUS       Mle-Panxα5               212 aa                     UNK 01-JAN-1980
+DEFINITION
+ACCESSION   Mle-Panxα5
+VERSION     Mle-Panxα5
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     CDS             order(2..50,51..95,96..136,137..209)
+                     /created_by="User"
+                     /label="ML223536a"
+                     /modified_by="User"
+     TMD1            29..49
+     TMD2            134..154
+ORIGIN
+        1 -miywvwavf krmapfkvvt lddrwdqmnr sfmmpltmsf aylidygiia gstikctgfe
+       61 dsfrseafvd eycwtqgiyt lreaydlent kipypgiipe gfpncmpyer wdgmkvecpk
+      121 eeqylkptrv yhlyyqhiql yfwlvctlfy lpymvgiclg fnytkplinl l--------h
+      181 npltrdeeel ealldkaars lrlrldiys- --
+//
 ```
     
 #### Usage example 2
+Extra parameters can be passed to the alignment tool with the `-p` flag.  
+
 `$: alb Mnemiopsis.fa -ga clustalomega -p '--iter=2' -o clustal`
 
 #### Output 

@@ -37,5 +37,5 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 [split_to_files](https://github.com/biologyguy/BuddySuite/wiki/AB-Split-to-files) | -stf | \<out dir\> [prefix] | Put each alignment into its own file
 [transcribe](https://github.com/biologyguy/BuddySuite/wiki/AB-Transcribe) | -d2r | None | Convert DNA alignments to RNA
 [translate](https://github.com/biologyguy/BuddySuite/wiki/AB-Translate) | -tr | None | Convert coding sequences into amino acids
-[trimal](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl) | -trm | \<{Threshold (int or float) \| "all" \| "clean" \| "gappyout" \| "strict" \| "strictplus"\}> | Trim away columns containing gaps (set a threshold, or use an automatic method)
+[trimal](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl) | -trm | [{Threshold (int or float) \| "all" \| "clean" \| "gappyout"}] | Trim away columns containing gaps based on a threshold value or one of the automatic methods (default=gappyout)
 [uppercase](https://github.com/biologyguy/BuddySuite/wiki/AB-Uppercase) | -uc | None | Convert all sequences to uppercase

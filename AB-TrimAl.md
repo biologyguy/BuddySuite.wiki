@@ -7,13 +7,13 @@ This essentially reimplements portions of the excellent [software trimAl](dx.doi
 #### Mode ( { _float_, _int_, _mode\_str_ } )
 Currently, the trimal function contains four distinct modes: 'clean', 'all' (or 'no_gaps"), 'gappyout', and a threshold mode controlled by a specific number.
 
-**clean:** Removes any columns that are 100% gaps ([example 1]()).
+**clean:** Removes any columns that are 100% gaps ([example 1](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl#usage-example-1)).
 
-**all::** Removes any columns with any number of gaps ([example 2]()).
+**all::** Removes any columns with any number of gaps ([example 2](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl#usage-example-2)).
 
-**gappyout:** A more involved algorithm that takes into account the distribution of alignment gaps to automatically select the most appropriate threshold ([example 3]()).
+**gappyout:** A more involved algorithm that takes into account the distribution of alignment gaps to automatically select the most appropriate threshold ([example 3](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl#usage-example-3)).
 
-**Threshold (int \| float):** Specifically set the maximum number of gaps a column may contain without being removed with a whole number, or use a fractional proportion (0.05, 0.65, 0.99, etc) to set the maximum percentage of columns with gaps ([example 4]() and [example 5]()). 
+**Threshold (int \| float):** Specifically set the maximum number of gaps a column may contain without being removed with a whole number, or use a fractional proportion (0.05, 0.65, 0.99, etc) to set the maximum percentage of columns with gaps ([example 4](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl#usage-example-4) and [example 5](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl#usage-example-5)). 
 
 ### Examples
 #### Input file: Mnemiopsis.nex
@@ -102,7 +102,20 @@ end;
 
 #### Output
 ```nexus
- 
+ #NEXUS
+begin data;
+	dimensions ntax=7 nchar=110;
+	format datatype=protein missing=? gap=-;
+matrix
+Mle_Panxα9  -ML-ISKFKGVTPFKGRQYTSVISGFKKFGSTFAEDYVRLLHNPVESDQELFSIGDFKTYGSEWIKKLKLEDNLATEAFLRDDSAIKHMYFQRKLRGNGKAL--------
+Mle_Panxα7A MGV-IFPIRATAP-KSRQLGAYIAGFSRDEERFAEEWVAMLQNPVEDGFEKFKFGSFAEYGLLWDTRNP-LNNVQSLSSLDRSPAISKLYLKDESRAEVLKRRSVLDSEY
+Mle_Panxα8  MVL-VALFPRLAPFKVRSYTSVIEGFLKVPVEFAKDYISMLHNPVETAEELFHIGSFFSYGVDWAAEEPEGEDYKTLAFLRDEPAYSEIWRVGGE---------SLNRPH
+Mle_Panxα5  MIYWVAVFKRMAPFKVGIIASTIKGFEDSFEAFVDEYINLLHNPLTREEELFKIGNFVTYGFEWVGSQVPNGSTYTLTFWND-WNLRHLYWNEYVQYNGHLKTS------
+Mle_Panxα4  MVIELAGYKGLSPFKDRQYSTLIAGFTKFHPQFAEDYIKLLCLASGSEQQMFEYGSWYRYGADWFSSYHETNNSITLGMLPDKPSYRYVFMTTSKNADVIENLSKLDSSV
+Mle_Panxα3  LLLGSGTIKNLS-FKDSQYTKNISGFTKFGEDFSQDYLKIMSDHCTTETPSFQVGDFKTYGIEWLRQFPNPENYSTSGFSHKHPGWKFMYYKHLRIGHVPGE--YLTDPA
+Mle_Panxα6  MLLEIANFKGAT-FKERQYTGIIAGLTKFSAAFAEDYLAMLHNPVDGDDVTFESGRYLTYGSEWFASLDKQSNYTSFCFLKENSKLKFIYFEEKNKQHLKGSKDILV---
+;
+end;
 ```
 
 #### Usage example 1

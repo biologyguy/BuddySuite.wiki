@@ -8,7 +8,7 @@ As the job runs, any output the tool normally generates will be streamed to stde
 ### Supported Tools 
 The following alignment programs are currently supported by AlignBuddy:
 
-*Program* | *$PATH names *
+*Program* | *$PATH names*
 ------ | ----------
 [MAFFT](http://mafft.cbrc.jp/alignment/software/)|mafft
 [PRANK](http://wasabiapp.org/software/prank/prank_installation/)|prank

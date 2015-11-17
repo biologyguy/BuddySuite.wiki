@@ -1,9 +1,9 @@
 ## --generate_alignment, -ga
 
 ### Description
-Generate a multiple sequence alignment using third party alignment tools. Basic default parameters are built into the wrapper for quick-and-dirty alignments, or you can refine the result by including further instructions. All necessary format conversions are handled by AlignBuddy and the output will be retuned in the same format as the input (unless over-ridden with the -o flag, as is normal). This is particularly useful if aligning sequences in a richly annotated format like GenBank, as the annotations are re-mapped back onto the new alignment at the end of the job.
+Generate a multiple sequence alignment using third party alignment tools. Basic default parameters are built into the wrapper for 'quick-and-dirty' alignments with any of the supported tools, or you can specify further parameters as desired. All necessary format conversions are handled by AlignBuddy and the output will be returned in the same format as the input (unless over-ridden with the -o flag, as is normal). This is particularly useful if aligning sequences in a richly annotated format like GenBank, as the annotations are re-mapped back onto the new alignment at the end of the job.
 
-As the job runs, any output the tool normally generates will be streamed to stderr for your reference (suppressible with the '-q' flag). If the tool generates files as part of its normal operation, these are sent to a temporary directory and deleted once AlignBuddy finishes the job. To save these files, use the '-k' flag to specify the directory they should be moved into.
+As the job runs, any output the tool normally generates will be streamed to stderr for your reference (suppressible with the '-q' flag). If the tool generates files as part of its normal operation, these are sent to a temporary directory and deleted once AlignBuddy finishes the job. To save these files, specify a directory with the '-k' flag.
 
 ### Supported Tools 
 The following alignment programs are currently supported by AlignBuddy:
@@ -17,10 +17,19 @@ The following alignment programs are currently supported by AlignBuddy:
 [ClustalW2](http://www.clustal.org/clustal2/#Download)|clustal, clustalw, clustal2, or clustalw2
 [ClustalOmega](http://www.clustal.org/omega/#Download)|clustalomega or clustalo
 
-The binaries for these programs are not included with the BuddySuite, so must be installed separately and resolve as part of the system $PATH. AlignBuddy will attempt to run tools not officially supported, but please tread carefully if attempting this. It would be better to let us know if you are regularly using a non-supported tool; we can probably start supporting you.
+The binaries for these programs are not included with the BuddySuite, so must be installed separately and resolve as part of the system $PATH. AlignBuddy will attempt to run tools not officially supported, but please tread carefully if attempting this. It would be better to let us know you are regularly using a non-supported tool; we can probably start supporting you.
+
+### Arguments
+While optional, the 'Tool' argument must be present if using the 'Arguments' argument. They must also be in order.  
+ 
+#### Tool ( _str_ )
+**Optional**. If not set, AlignBuddy will try to find an alignment program on your system and will execute the first one it detects. Otherwise, specify the name of the alignment tool you wish to run. 
+
+#### Arguments ( _str_ )
+**Optional**. This can only be used if an alignment tool is specified as the first argument. Enclose all additional tool specific arguments in double quotes (so AlignBuddy doesn't try to interpret them itself).
 
 ### Examples
-#### input file: Mnemiopsis_Panxs.gb
+#### Input file: Mnemiopsis_Panxs.gb
 ```genbank
 LOCUS       Mle-Panxα3               200 aa                     UNA 02-JAN-2015
 DEFINITION  cDNA - ML036514a.
@@ -105,7 +114,9 @@ ORIGIN
 ```
 
 #### Usage example 1
-`$: alb Mnemiopsis_Panxs.gb -ga mafft`
+If no arguments are passed in, AlignBuddy will try to find an alignment program on your system. In this example, MAFFT is found.
+
+`$: alb Mnemiopsis_Panxs.gb -ga`
 
 #### Output 
 ```genbank
@@ -248,11 +259,86 @@ ORIGIN
 ```
     
 #### Usage example 2
-Extra parameters can be passed to the alignment tool with the `-p` flag.  
+Pass in extra parameters to further refine your alignment.  
 
-`$: alb Mnemiopsis.fa -ga clustalomega -p '--iter=2' -o clustal`
+`$: alb Mnemiopsis_Panxs.gb -ga clustalomega "--iter=2" -o clustal`
 
 #### Output 
 ```clustal
+Using 24 threads
+Read 4 sequences (type: Protein) from /Volumes/Zippy/.sysTemp/tmpijrd7orz/tmp.fa
+not more sequences (4) than cluster-size (100), turn off mBed
+Calculating pairwise ktuple-distances...
+Ktuple-distance calculation progress done. CPU time: 0.00u 0.01s 00:00:00.01 Elapsed: 00:00:00
+Guide-tree computation done.
+Progressive alignment progress done. CPU time: 0.02u 0.00s 00:00:00.02 Elapsed: 00:00:00
+Iteration step 1 out of 2
+Computing new guide tree (iteration step 1032320)
+Calculating pairwise aligned identity distances...
+Pairwise identity calculation progress done. CPU time: 0.00u 0.00s 00:00:00.00 Elapsed: 00:00:00
+Guide-tree computation done.
+Computing HMM from alignment
+Progressive alignment progress done. CPU time: 0.06u 0.01s 00:00:00.06 Elapsed: 00:00:00
+Iteration step 2 out of 2
+Computing new guide tree (iteration step 1032320)
+Calculating pairwise aligned identity distances...
+Pairwise identity calculation progress done. CPU time: 0.00u 0.00s 00:00:00.00 Elapsed: 00:00:00
+Guide-tree computation done.
+Computing HMM from alignment
+Progressive alignment progress done. CPU time: 0.07u 0.00s 00:00:00.07 Elapsed: 00:00:00
+Alignment written to /Volumes/Zippy/.sysTemp/tmpijrd7orz/result
 
+Returning to AlignBuddy...
+
+CLUSTAL X (1.81) multiple sequence alignment
+
+
+Mle-Panxα3                          MLLLGSLGTIKNLSIFKDLSLDDWLDQMNRTFMFLLLCFMGTIVAVSQYT
+Mle-Panxα4                          -MVIELLAGYKGLSPFKDATVDDSWDQINRCYVFIAMVVMGAVTTMRQYS
+Mle-Panxα6                          -MLLEILANFKGATPFKEIVLDDKWDQINRCYMFLLCVIFGTVVTFRQYT
+Mle-Panxα5                          -MIYWVWAVFKRMAPFKVVTLDDRWDQMNRSFMMPLTMSFAYLIDYGIIA
+
+Mle-Panxα3                          GKNISCDGFTK--FGEDFSQDYCWTQGLYTIKEAYDLPESQIPYPGIIPE
+Mle-Panxα4                          GTLIACDGFTK--FHPQFAEDYCWSIGMYTVREAYDLPSSMVAYPGVIPW
+Mle-Panxα6                          GGIIACDGLTK--FSAAFAEDYCWTQGLYTIKEAYDIVDNSLPYPGLLPE
+Mle-Panxα5                          GSTIKCTGFEDSFRSEAFVDEYCWTQGIYTLREAYDLENTKIPYPGIIPE
+
+Mle-Panxα3                          NVPACREHALKNGGKIVCPPEDQVKPLTRARHLWYQWIPFYFWVIAPVFY
+Mle-Panxα4                          DMPACVPRLLKNGTRTKCGSEKDVMPSEKIYHLWYQWASFYFWIVAILYY
+Mle-Panxα6                          DAPPCLSRRLVSGGRIECPPADLYLEPTRVHHTWYQWIPFYFWVISIAFI
+Mle-Panxα5                          GFPNCMPYERWDGMKVECPKEEQYLKPTRVYHLYYQHIQLYFWLVCTLFY
+
+Mle-Panxα3                          LPYMFVKRMGLDRMKPLLKIMSDYYHCTTETPSEEIIVKCADWVYNSIVD
+Mle-Panxα4                          APYIMFKQLGGGEYKPLIKLLCLAS-GSPEQQMQDIQERVVKWLFFRFKT
+Mle-Panxα6                          GPYIVYKQLGVNELKPILAMLHNPVDGDD--VTKDQISKVSRWLAIKLNI
+Mle-Panxα5                          LPYMVGICLGFNYTKPLINLLHNPLTRDE-EELEALLDKAARSLRLRLDI
+
+Mle-Panxα3                          RL---
+Mle-Panxα4                          YIFA-
+Mle-Panxα6                          FIQEK
+Mle-Panxα5                          YS---
 ```                                                                
+
+#### Usage example 3
+Keep all temporary files  
+
+`$: alb Mnemiopsis_Panxs.gb -ga clustalw2 -o phylip-sequential -k ~/alignment_files`
+
+#### Output 
+
+```phylip
+
+Returning to AlignBuddy...
+
+ 4 205
+Mle-Panxα4  -MVIELLAGYKGLSPFKDATVDDSWDQINRCYVFIAMVVMGAVTTMRQYSGTLIACDGFTK--FHPQFAEDYCWSIGMYTVREAYDLPSSMVAYPGVIPWDMPACVPRLLKNGTRTKCGSEKDVMPSEKIYHLWYQWASFYFWIVAILYYAPYIMFKQLGGGEYKPLIKLLCLAS-GSPEQQMQDIQERVVKWLFFRFKTYIFA-
+Mle-Panxα6  -MLLEILANFKGATPFKEIVLDDKWDQINRCYMFLLCVIFGTVVTFRQYTGGIIACDGLTK--FSAAFAEDYCWTQGLYTIKEAYDIVDNSLPYPGLLPEDAPPCLSRRLVSGGRIECPPADLYLEPTRVHHTWYQWIPFYFWVISIAFIGPYIVYKQLGVNELKPILAMLHNPVDGDD--VTKDQISKVSRWLAIKLNIFIQEK
+Mle-Panxα3  MLLLGSLGTIKNLSIFKDLSLDDWLDQMNRTFMFLLLCFMGTIVAVSQYTGKNISCDGFTK--FGEDFSQDYCWTQGLYTIKEAYDLPESQIPYPGIIPENVPACREHALKNGGKIVCPPEDQVKPLTRARHLWYQWIPFYFWVIAPVFYLPYMFVKRMGLDRMKPLLKIMSDYYHCTTETPSEEIIVKCADWVYNSIVDRL---
+Mle-Panxα5  -MIYWVWAVFKRMAPFKVVTLDDRWDQMNRSFMMPLTMSFAYLIDYGIIAGSTIKCTGFEDSFRSEAFVDEYCWTQGIYTLREAYDLENTKIPYPGIIPEGFPNCMPYERWDGMKVECPKEEQYLKPTRVYHLYYQHIQLYFWLVCTLFYLPYMVGICLGFNYTKPLINLLHNPLTRDE-EELEALLDKAARSLRLRLDIYS---
+```
+
+A new directory was created:
+```bash
+$: ls ~/alignment_file
+>>> result  tmp.dnd tmp.fa
+```

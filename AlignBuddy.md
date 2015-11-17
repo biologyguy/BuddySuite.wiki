@@ -11,7 +11,6 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 -i --in_place | Rewrites the FIRST input file with the final output. Be careful!
 -k --keep_temp | Specify a directory to store files produced by an alignment tool (for generate_alignment)
 -o --out_format | Specify the format you want the output returned in.
--p --params | Specify additional parameters (for generate_alignment) as a string containing flags
 -q --quiet | Suppress stderr messages.
 -t --test | Run the function and return any stderr/stdout other than the alignment
 
@@ -26,7 +25,7 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 [delete_records](https://github.com/biologyguy/BuddySuite/wiki/AB-Delete-Records) | -dr | \<regex\> [regex] [columns (int)] | Remove selected rows from alignments
 [enforce_triplets](https://github.com/biologyguy/BuddySuite/wiki/AB-Enforce-Triplets) | -et | None | Shift all gaps so that all sequences are organized by triplet 
 [extract_range](https://github.com/biologyguy/BuddySuite/wiki/AB-Extract-range) | -er | \<start (int)\> \<end (int)\> | Pull out sub-sequences
-[generate_alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Generate-alignment) | -ga | \<align_tool\> [arg [arg ...]] | Create a new alignment from unaligned sequences
+[generate_alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Generate-alignment) | -ga | [align_tool] [args] | Create a new alignment from unaligned sequences
 [list_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-List-IDs) | -li | [columns (int)] | Output list of all sequence identifiers
 [lowercase](https://github.com/biologyguy/BuddySuite/wiki/AB-Lowercase) | -lc | None | Convert all sequences to lowercase
 [num_seqs](https://github.com/biologyguy/BuddySuite/wiki/AB-Number-of-sequences) | -ns | None | Count sequences in each alignment

@@ -1,5 +1,22 @@
 The goal is to cover over 90% of the BuddySuite code base. We have selected [pytest](http://pytest.org/latest/) as our testing suite, and have implemented an output hashing paradigm to compare test runs against expected results. Hashes were chosen instead of full string comparisons to keep the amount of test data to manageable levels; other options included many hundreds of individual files or many thousands of lines within the actual test scripts. The unfortunate tradeoff with our hashing system is a less informative error message when tests fail, but there are workarounds ([see below](https://github.com/biologyguy/BuddySuite/wiki/Unit-tests#dealing-with-test-failures)). 
 
+##Installing pytest
+If you installed the Anaconda version of Python3, you likely already have pytest. Try updating it, and install if need be.
+
+`conda update pytest`
+
+or
+
+`conda install pytest`
+ 
+If you are not using Anaconda, then pip is the way to go.
+
+`pip install pytest`
+
+There are also a number of add-ons that make life better. I recommend installing them as well.
+
+`pip install pytest-xdist; pip install pytest-cov; pip install pytest-colordots`
+
 ##General structure of test scripts
 - Headers: Hashbang, encoding lines, and any notes 
 - Imports

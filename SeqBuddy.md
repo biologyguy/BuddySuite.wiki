@@ -17,7 +17,6 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 ---------- | -------- | ---------- | ----------
 [annotate](https://github.com/biologyguy/BuddySuite/wiki/SB-Annotate) | -ano | \<name\> \<location\> [strand] [qualifiers] [regex_pattern] | Add a feature (annotation) to selected sequences.
 [ave_seq_length](https://github.com/biologyguy/BuddySuite/wiki/SB-Average-sequence-length) | -asl | ['clean'] | Find the average length of all sequences in an input file
-[back_transcribe](https://github.com/biologyguy/BuddySuite/wiki/SB-Back-transcribe) | -r2d | None | Convert RNA sequences to DNA
 [back_translate](https://github.com/biologyguy/BuddySuite/wiki/SB-Back-translate) | -btr | None | Convert amino acid sequences into codons. Select mode/species with -p flag [{'random', 'optimized'}] [{'human', 'mouse', 'yeast', 'ecoli'}]
 [bl2seq](https://github.com/biologyguy/BuddySuite/wiki/SB-Blast-2-seqs) | -bl2s | None | All-by-all blast among sequences using bl2seq. Only Returns top hit from each search
 [blast](https://github.com/biologyguy/BuddySuite/wiki/SB-BLAST) | -bl | \<BLAST database\> | BLAST your sequence file using common blast settings, return the hits from blastdb
@@ -64,6 +63,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [rename_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs) | -ri | \<regex\> \<subs (str)\> [num] | Replace a pattern in IDs with a new string
 [replace_subseq](https://github.com/biologyguy/BuddySuite/wiki/SB-Replace-subseq) | -rs | \<regex\> [regex ...] [replacement] | Replace a sequence pattern with something new
 [reverse_complement](https://github.com/biologyguy/BuddySuite/wiki/SB-Reverse-complement) | -rc | None | Return reverse complement of nucleotide sequences
+[reverse_transcribe](https://github.com/biologyguy/BuddySuite/wiki/SB-Reverse-transcribe) | -r2d | None | Convert RNA sequences to DNA
 [screw_formats](https://github.com/biologyguy/BuddySuite/wiki/SB-Screw-formats) | -sf | \<new format\> | Change the file format to something else
 [select_frame](https://github.com/biologyguy/BuddySuite/wiki/SB-Select-frame) | -sfr | \<frame {1, 2, 3}\> | Change the reading frame of sequences by deleting characters from the front
 [shuffle_seqs](https://github.com/biologyguy/BuddySuite/wiki/SB-Shuffle-sequences) | -ss | None | Randomly reorder primary sequence

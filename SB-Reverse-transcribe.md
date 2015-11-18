@@ -1,4 +1,4 @@
-## --back_transcribe, -r2d
+## --reverse_transcribe, -r2d
 
 ### Description
 Convert RNA to cDNA.

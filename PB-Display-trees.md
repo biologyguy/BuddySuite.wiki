@@ -16,4 +16,4 @@ Close each window to progress to the next tree (if multiple trees are in your fi
 
 #### Output
 
-<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/images/ETE_tree_browser.png" width=75% />
+<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/workshop/images/ETE_tree_browser.png" width=75% />

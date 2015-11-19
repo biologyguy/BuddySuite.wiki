@@ -21,6 +21,7 @@ PhyloBuddy is intended to assist in the management and manipulation of phylogene
 [display_trees](https://github.com/biologyguy/BuddySuite/wiki/PB-Display-trees) | -dt | None | Visualize trees graphically
 [distance](https://github.com/biologyguy/BuddySuite/wiki/PB-Distance) | -cd | [{'wrf'\|'uwrf'\|'ed'}] | Calculates tree distance using weighted/unweighted Robinson-Foulds, or euclidean distance (default wrf)
 [generate_tree](https://github.com/biologyguy/BuddySuite/wiki/PB-Generate-tree) | -gt | [{'raxml' \| 'phyml' \| 'fasttree'}, \<tool specific parameters\>] | Accept alignment file as input, and perform phylogenetic inference with a third party program
+[hash_ids](https://github.com/biologyguy/BuddySuite/wiki/PB-Hash-IDs) | -hi | [hash length (int)] | Rename all identifiers to random hashes
 [list_ids](https://github.com/biologyguy/BuddySuite/wiki/PB-List-IDs) | -li | [num columns (int)] | Output all taxa/leaf identifiers in columns (default 1 column)
 [print_trees](https://github.com/biologyguy/BuddySuite/wiki/PB-Print-trees) | -ptr | None | Prints an ASCII representation of each tree.
 [prune_taxa](https://github.com/biologyguy/BuddySuite/wiki/PB-Prune-taxa) | -pt | \<regex, [regex, ...]\> | Remove taxa with matching labels/IDs

@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/images/PhyloBuddy-logo.gif" width=40%/></p>
+<p align="center"><img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/workshop/images/PhyloBuddy-logo.gif" width=40%/></p>
 ___
 ## A friend to tend to your trees 
 PhyloBuddy is intended to assist in the management and manipulation of phylogenetic trees and as a wrapper for common phylogenetic inference programs. Currently supported formats are [Newick](https://en.wikipedia.org/wiki/Newick_format), [NEXUS](https://en.wikipedia.org/wiki/Nexus_file), and [NeXML](http://www.nexml.org/).

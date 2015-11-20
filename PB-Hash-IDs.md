@@ -3,13 +3,16 @@
 ### Description
 Rename all taxon labels to a hash string selected randomly from the [ascii_letters](https://docs.python.org/3.4/library/string.html#string.ascii_letters) set. 
 
-A hash-map table is written to stderr above the trees which are written to stdout. This can be silenced with the -q flag
+A hash-map table is written to stderr, while the trees are written to stdout. Note that any labels that are identical, within or among trees, will also be given the same hash value. The hash-map can be silenced with the -q flag.
 
-For developers; an attribute is appended to the PhyloBuddy object named `hash_map`. It is an OrderedDict(), of the form `{hash: original_id}`
+For developers: An attribute is appended to the PhyloBuddy object named `hash_map`. It is a list of OrderedDict() objects of the form `{hash: original_id}`, with one OrderedDict per tree. 
 
 ### Argument
 #### Hash length ( _int_ )
 **Optional**. Specify the length of the new hash strings IDs (default = 10). If the number of possible hashes is smaller than twice the total number of taxon labels, then a warning will be printed to stderr and the hash length will be increased automatically until it meets this criteria.  
+
+#### nodes ( _exact string_ )
+**Optional**. Internal node labels will not be hashed by default, but you can choose to hash them by passing in the word 'nodes' ([see example 3](https://github.com/biologyguy/BuddySuite/wiki/PB-Hash-IDs/#Usage-example-3))
 
 ### Examples
 #### Input file: Animals.nwk

@@ -12,7 +12,7 @@ For developers: An attribute is appended to the PhyloBuddy object named `hash_ma
 **Optional**. Specify the length of the new hash strings IDs (default = 10). If the number of possible hashes is smaller than twice the total number of taxon labels, then a warning will be printed to stderr and the hash length will be increased automatically until it meets this criteria.  
 
 #### nodes ( _exact string_ )
-**Optional**. Internal node labels will not be hashed by default, but you can choose to hash them by passing in the word 'nodes' ([see example 3](https://github.com/biologyguy/BuddySuite/wiki/PB-Hash-IDs/#Usage-example-3))
+**Optional**. Internal node labels will not be hashed by default, but you can choose to hash them by passing in the word 'nodes' ([see example 3](https://github.com/biologyguy/BuddySuite/wiki/PB-Hash-IDs#usage-example-3))
 
 ### Examples
 #### Input file: Animals.nwk

@@ -60,7 +60,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [pull_records](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-records) | -pr | \<regex\> [regex ...]['full'] | Get all the records with ids containing a given string
 [pull_record_ends](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-record-ends) | -pre | \<amount (int)\> | Get the ends of all sequences
 [purge](https://github.com/biologyguy/BuddySuite/wiki/SB-Purge) | -prg | \<Max BLAST bit-score (int)\> | Delete sequences with high similarity
-[rename_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs) | -ri | \<regex\> \<subs (str)\> [num] | Replace a pattern in IDs with a new string
+[rename_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs) | -ri | \<regex\> \<subs (str)\> [num] ['store'] | Replace a pattern in IDs with a new string
 [replace_subseq](https://github.com/biologyguy/BuddySuite/wiki/SB-Replace-subseq) | -rs | \<regex\> [regex ...] [replacement] | Replace a sequence pattern with something new
 [reverse_complement](https://github.com/biologyguy/BuddySuite/wiki/SB-Reverse-complement) | -rc | None | Return reverse complement of nucleotide sequences
 [reverse_transcribe](https://github.com/biologyguy/BuddySuite/wiki/SB-Reverse-transcribe) | -r2d | None | Convert RNA sequences to DNA

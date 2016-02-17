@@ -12,6 +12,9 @@ All matches to the query will be replaced with this exact string. If you want to
 
 #### Max replacements ( _int_ )
 **Optional**. If a pattern is present in the IDs more than once but only some of those matches should be replaced, set a maximum number of replacements ([see examples 5](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs#usage-example-5)). The default is '0', which corresponds to 'all'. To match/replace from right-to-left, instead of left-to-right, provide a negative number ([see examples 6](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs#usage-example-6)).
+
+#### Store old ID ( _'store'_ )
+**Optional**. Keep a copy of the original ID in the definition/description line. Include the exact string 'store' after the query and replace strings to turn on this option ([see examples 7](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs#usage-example-7)).
 ### Examples
 #### Input file: C-terms.fa
 ```fasta
@@ -180,5 +183,30 @@ MIYWVWAVFKRMAPFKVVTLDDRWDQMNRSFMMPLTMSFAYLIDYGIIAG
 >Mle-Pa??α6
 MLLEILANFKGATPFKEIVLDDKWDQINRCYMFLLCVIFGTVVTFRQYTG
 >Mle-Pa??α9
+MLDILSKFKGVTPFKGITIDDGWDQLNRSFMFVLLVVMGTTVTVRQYTGS
+```
+
+#### Usage example 6
+Include the original ID in the description line
+
+`$: sb C-terms.fa -ri '[a-z]' '?' -2 'store'`
+
+#### Output
+```fasta
+>Dme-Pa??δ1 Dme-Panxδ1
+YKLLGSLKSYLKWQIQTDNAVFRLHNSFTTVLLLTCSLIITATQYVGQPI
+>Dme-Pa??δ11 Dme-Panxδ11
+MDVFGSVKGLLKIDQVDNNVFRMHYKATVIILIAFSLLVTSRQYIGDPID
+>Dme-Pa??δ3 Dme-Panxδ3
+GFIKIDNMVFRCHYRITAILFTCCIIVTANNLIGDPISCIIPMHVINTFC
+>Dme-Pa??δ4 Dme-Panxδ4 Description line
+MAAVKPLSKYLQFKVHIYDAIFTLHSKVTVALLLACTFLLSSKQYFGDPI
+>Mle-Pa??α1 Mle-Panxα1
+MYWIFEICQEIKRAQSCRKFAIDGPFDWTNRIIMPTLMVICCFLQTFTFM
+>Mle-Pa??α5 Mle-Panxα5
+MIYWVWAVFKRMAPFKVVTLDDRWDQMNRSFMMPLTMSFAYLIDYGIIAG
+>Mle-Pa??α6 Mle-Panxα6
+MLLEILANFKGATPFKEIVLDDKWDQINRCYMFLLCVIFGTVVTFRQYTG
+>Mle-Pa??α9 Mle-Panxα9
 MLDILSKFKGVTPFKGITIDDGWDQLNRSFMFVLLVVMGTTVTVRQYTGS
 ```

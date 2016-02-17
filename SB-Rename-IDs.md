@@ -14,7 +14,8 @@ All matches to the query will be replaced with this exact string. If you want to
 **Optional**. If a pattern is present in the IDs more than once but only some of those matches should be replaced, set a maximum number of replacements ([see example 5](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs#usage-example-5)). The default is '0', which corresponds to 'all'. To match/replace from right-to-left, instead of left-to-right, provide a negative number ([see example 6](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs#usage-example-6)).
 
 #### Store old ID ( _'store'_ )
-**Optional**. Keep a copy of the original ID in the definition/description line. Include the exact string 'store' after the query and replace strings to turn on this option ([see example 7](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs#usage-example-7)).
+**Optional**. Keep a copy of the original ID in the definition/description line. Include the exact string 'store' after the query and substitution strings to turn on this option ([see example 7](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs#usage-example-7)).
+
 ### Examples
 #### Input file: C-terms.fa
 ```fasta

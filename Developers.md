@@ -1,3 +1,5 @@
+The [Git branching model outlined by Vincent Driessen](http://nvie.com/posts/a-successful-git-branching-model/) has been adopted for development of BuddySuite. In essence, all new work should be done on the 'develop' branch, and any new functions or significant modifications to core functionality should be worked on in a separate feature branch (to be merged with 'develop' once all unit tests pass). Merges with 'master' will be considered release versions, and will be handled by the core dev team.
+
 The Buddy tools are structured so they can be used as importable modules as well as command line programs. If you wish to contribute to the project (and we'd love the help!), new features require five components:
 
 1. A self contained function in the '[MAIN API FUNCTIONS](https://github.com/biologyguy/BuddySuite/wiki/API-functions)' section that accepts a buddy object as input and (usually) returns a new/modified buddy object as output.

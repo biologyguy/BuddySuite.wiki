@@ -1,7 +1,9 @@
 ## --trimal, -trm
 
 ### Description
-This essentially reimplements portions of the excellent [software trimAl](dx.doi.org/10.1093/bioinformatics/btp348), allowing the removal of poorly aligned regions to increase overall alignment quality.       
+This essentially reimplements portions of the excellent [software trimAl](dx.doi.org/10.1093/bioinformatics/btp348), allowing the removal of poorly aligned regions to increase overall alignment quality. 
+
+Note: If working from annotated genbank files, any features spanning columns that are removed will be truncated as is appropriate, and will be deleted completely if all of its columns are removed.      
 
 ### Arguments
 #### Mode ( { _float_, _int_, _mode\_str_ } )

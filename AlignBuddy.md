@@ -19,6 +19,7 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 ---------- | -------- | ---------- | ----------
 [alignment_lengths](https://github.com/biologyguy/BuddySuite/wiki/AB-Alignment-Lengths) | -al | None | Returns a list of alignment lengths.
 [back_transcribe](https://github.com/biologyguy/BuddySuite/wiki/AB-Back-transcribe) | -r2d | None | Convert RNA alignments to DNA
+[back_transcribe](https://github.com/biologyguy/BuddySuite/wiki/AB-Bootstrap) | -bts | [number bootstraps (int)] | Create bootstrap alignment(s)
 [clean_seq](https://github.com/biologyguy/BuddySuite/wiki/AB-Clean-sequence) | -cs | ['strict'][replacement char] | Strip out ambiguous and/or non-sequence characters
 [concat_alignments](https://github.com/biologyguy/BuddySuite/wiki/AB-Concatenate-Alignments) | -cta | \<regex\> | Concatenates two or more alignments by splitting and matching the sequence identifiers
 [consensus](https://github.com/biologyguy/BuddySuite/wiki/AB-Consensus) | -con | None | Condense alignments into simple majority-rule consensus sequences

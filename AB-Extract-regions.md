@@ -1,7 +1,7 @@
-## --extract_range, -er
+## --extract_regions, -er
 
 ### Description
-Extract a range of columns from your alignments. 
+Extract columns from your alignments. 
 
 ### Arguments
 #### Start ( _int_ )

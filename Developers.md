@@ -21,7 +21,6 @@ With the exception of DatabaseBuddy, all BuddySuite modules are sub-divided into
     - Third party packages
     - BuddySuite specific packages
 - [Wish list](https://github.com/biologyguy/BuddySuite/wiki/Wish-list)
-- [Change log](https://github.com/biologyguy/BuddySuite/wiki/Change-log)
 - [Globals](https://github.com/biologyguy/BuddySuite/wiki/Globals)
 - [Core buddy class](https://github.com/biologyguy/BuddySuite/wiki/Buddy-classes)
 - [Helper functions](https://github.com/biologyguy/BuddySuite/wiki/Helper-functions)

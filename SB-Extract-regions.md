@@ -4,11 +4,15 @@
 Pull out sub-sequences from each record. If using a richly annotated format, like GenBank, features are deleted or adjusted appropriately.  
 
 ### Arguments
-#### Start ( _int_ )
-The starting position of the returned sequence(s), inclusive. For the programmers out there, please note that the index starts at 1, not 0.
+#### Positions ( _str_ )
+SeqBuddy uses a custom syntax to specify what regions should be extracted from each sequence, and multiple regions can either be passed in as separate arguments or combined into a single comma-separated string.
 
-#### End ( _int_ )
-The final position of the returned sequence(s), inclusive.
+**Single positions**: This is the simplest syntax, consisting of a comma-separated list of each position you want extracted.
+
+e.g., `"1,2,4,45,79,305"`
+
+**Ranges**: 
+
 
 ### Example
 #### Input file: Mle-Panxα12.gb

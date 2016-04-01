@@ -33,7 +33,7 @@ TACCCAGGCATACTACAGATGAAAACAATAGGGTGTTTTCCAGGACGGCAGTTTAAAAAT
 ```
 
 #### Usage example 2
-`$: sb ML25998a.fa -btr -p 'ecoli' 'random'`
+`$: sb ML25998a.fa -btr 'ecoli' 'random'`
  
 #### Output
 ```fasta
@@ -47,7 +47,7 @@ TACCCGGGCATCTTGCAGATGAAAACCATTGGCTGCTTTCCTGGTCGACAGTTTAAAAAT
 ```
 
 #### Usage example 3
-`$: sb ML25998a.fa -btr -p 'o' 'h'`
+`$: sb ML25998a.fa -btr 'o' 'h'`
 
 #### Output
 ```fasta

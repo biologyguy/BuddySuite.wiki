@@ -59,39 +59,41 @@ ORIGIN
 `$: sb Mle-Panxα2.gb -tr`
 
 #### Output
-    LOCUS       Mle-Panxα2               437 aa                     UNA 02-JAN-2015
-    DEFINITION  cDNA - ML25998a.
-    ACCESSION   Mle-Panxα2
-    VERSION     Mle-Panxα2
-    KEYWORDS    .
-    SOURCE
-      ORGANISM  . . . .
-                .
-    FEATURES             Location/Qualifiers
-         CDS             1..438
-                         /label
-                         /modified_by="User"
-                         /created_by="User"
-         TMD1            29..49
-         splice_donor    100..103
-                         /created_by="User"
-                         /label="Donor"
-         TMD2            141..161
-         splice_acceptor 166..168
-                         /created_by="User"
-                         /label="Acceptor"
-         TMD3            228..248
-         TMD4            311..341
-    ORIGIN
-            1 mvldlisgsl ngflkiksvs iddqwdqinr tylvmfcils gtimtfkqnl gsiihcisda
-           61 rgddssfada hatfvqdyca aqglytlkev ydkswpdeip ypgilqmkti gcfpgrqfkn
-          121 gtpiqcpdek dlkpfttvyh vwymfvpfyf cavgiafyfp ytvfrhlsgi ydikpmlnsl
-          181 aldigaytee disrridnvs rwlyikldpy mnnmlpytqi vhkhsifytv mlvkvmylat
-          241 svsifyathr ifdqgnfaly gydvlmsipq etsykvmdti fpkmvgcein mwgrtgeqse
-          301 sllcvlpqni gnqyfflifw flliltilsn cisvivtifr fifvsgsykr flatsllnhe
-          361 eryklvfthv gttgryilll cadhsnpkif edlleivcsl lianyhkrkr srdkghsrae
-          421 gvgtkgrhgl sfvdstv
-    //
+```genbank
+LOCUS       Mle-Panxα2               437 aa                     UNA 02-JAN-2015
+DEFINITION  cDNA - ML25998a.
+ACCESSION   Mle-Panxα2
+VERSION     Mle-Panxα2
+KEYWORDS    .
+SOURCE
+  ORGANISM  . . . .
+            .
+FEATURES             Location/Qualifiers
+     CDS             1..438
+                     /label
+                     /modified_by="User"
+                     /created_by="User"
+     TMD1            29..49
+     splice_donor    100..103
+                     /created_by="User"
+                     /label="Donor"
+     TMD2            141..161
+     splice_acceptor 166..168
+                     /created_by="User"
+                     /label="Acceptor"
+     TMD3            228..248
+     TMD4            311..341
+ORIGIN
+        1 mvldlisgsl ngflkiksvs iddqwdqinr tylvmfcils gtimtfkqnl gsiihcisda
+       61 rgddssfada hatfvqdyca aqglytlkev ydkswpdeip ypgilqmkti gcfpgrqfkn
+      121 gtpiqcpdek dlkpfttvyh vwymfvpfyf cavgiafyfp ytvfrhlsgi ydikpmlnsl
+      181 aldigaytee disrridnvs rwlyikldpy mnnmlpytqi vhkhsifytv mlvkvmylat
+      241 svsifyathr ifdqgnfaly gydvlmsipq etsykvmdti fpkmvgcein mwgrtgeqse
+      301 sllcvlpqni gnqyfflifw flliltilsn cisvivtifr fifvsgsykr flatsllnhe
+      361 eryklvfthv gttgryilll cadhsnpkif edlleivcsl lianyhkrkr srdkghsrae
+      421 gvgtkgrhgl sfvdstv
+//
+```
 
 #### Possible warnings
 Internally, --translate uses BioPython's translate() function with the cds=True argument set, which causes errors to be thrown if the sequence is not a standard coding sequence. These errors are captured by SeqBuddy and sent to stderr as warnings (see list below), so you can see if things are not going quite right with your translation. To turn off this feature, pass in the -q flag and warnings will be silenced.

@@ -23,7 +23,7 @@ B.................C or G or T/U
 D.................A or G or T/U
 H.................A or C or T/U
 V.................A or C or G
-N.................any base
+N/X...............any base
 
 Amino Acid Code:  Three letter Code:  Amino Acids:
 ----------------  ------------------  -----------

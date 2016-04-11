@@ -8,6 +8,8 @@ Search for all occurrences of sub-sequence(s) within the input sequences. The st
 Simple strings (case insensitive) are acceptable input, but [regular expressions](https://docs.python.org/3.5/library/re.html) are also understood for more advanced searches. 
 
 #### ambig ( _exact string_ )
+**This feature will be released with V1.2. Currently available in the development branch of the git repo.**
+
 **Optional**: Both nucleotide and protein sequences have ambiguity codes (see below), which can be used in place of (or in combination with) regular expressions if desired. SeqBuddy will treat all characters as literal by default, which means the regular expression `ATGN{194,1994}(TGA|TAG|TAA)` will look for a sequence with a start codon, followed by 194 to 1994 literal 'N' characters, followed by a stop codon. In this case it would probably makes more sense for the 'N' character to be written [ATCG], which would match any open reading frames between 200 and 2000 residues long. Simply pass in the argument 'ambig' to allow ambiguous characters to represent any of their subset of residues (see [example 3](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-pattern#usage-example-3)). 
 
 ```

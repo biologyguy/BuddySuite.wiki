@@ -29,6 +29,7 @@ Amino Acid Code:  Three letter Code:  Amino Acids:
 ----------------  ------------------  -----------
 B.................Asx.................Aspartic acid or Asparagine
 Z.................Glx.................Glutamine or Glutamic acid
+X.....................................Any amino acid
 ```
  
 ### Examples

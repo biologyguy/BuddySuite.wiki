@@ -3,10 +3,34 @@
 ### Description
 Search for all occurrences of sub-sequence(s) within the input sequences. The start positions of all matches are returned to stderr, and depending on the output format selected, the matches will either be represented directly in the sequences using UPPERCASE (non-matches sequence will be in lowercase), or as annotated 'match' features (GenBank and EMBL format).
 
-### Argument
+### Arguments
 #### One or more sequence patterns ( _str_ )
 Simple strings (case insensitive) are acceptable input, but [regular expressions](https://docs.python.org/3.5/library/re.html) are also understood for more advanced searches. 
 
+#### ambig ( _exact string_ )
+**Optional**: Both nucleotide and protein sequences have ambiguity codes (see below), which can be used in place of (or in combination with) regular expressions if desired. SeqBuddy will treat all characters as literal by default, which means the regular expression `ATGN{194,1994}(TGA|TAG|TAA)` will look for a sequence with a start codon, followed by 194 to 1994 literal 'N' characters, followed by a stop codon. In this case it would probably makes more sense for the 'N' character to be written [ATCG], which would match any open reading frames between 200 and 2000 residues long. Simply pass in the argument 'ambig' to allow ambiguous characters to represent any of their subset of residues (see [example 3](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-pattern#usage-example-3)). 
+
+```
+Nucleotide Code:  Bases:
+----------------  -----
+R.................A or G
+Y.................C or T/U
+S.................G or C
+W.................A or T/U
+K.................G or T/U
+M.................A or C
+B.................C or G or T/U
+D.................A or G or T/U
+H.................A or C or T/U
+V.................A or C or G
+N.................any base
+
+Amino Acid Code:  Three letter Code:  Amino Acids:
+----------------  ------------------  -----------
+B.................Asx.................Aspartic acid or Asparagine
+Z.................Glx.................Glutamine or Glutamic acid
+```
+ 
 ### Examples
 #### Input file: Drosophila.fa
 ```
@@ -161,4 +185,38 @@ ORIGIN
       181 eykggpsgss niydylcllp lnilnekifa flwiwfilam lislkflyrl avlypmrlql
       241 lrpkkhlqva lncsfgdwfv lmrvgnnisp elfrklleel
 //
+```
+
+#### Usage example 3
+
+Include the argument `ambig` to search with IUPAC ambiguity codes instead of literal letters.
+
+`$: sb Drosophila.fa -fp "[bz]x{50,100}[bz]" "ambig"`
+
+#### Output 
+```fasta
+#### 7 matches found across 3 sequences for pattern '[bz]x{50,100}[bz]' ####
+Dme-Panxδ3: 5, 113
+Dme-Panxδ2: 1, 113, 218
+Dme-Panxδ4: 11, 117
+
+>Dme-Panxδ3
+gfikiDNMVFRCHYRITAILFTCCIIVTANNLIGDPISCIIPMHVINTFCWITYTYTVAG
+PGLEKHSYYQWVPFVLFFQGLMFYVPHWVWKMDGKIRMITGVDDRDrilkyfvNNTHNGY
+SFYFFCELLNFINVIVNIFMVDKFLGGAFMSYGTDVLKFSNMDQDRFDPMIEIFPRLTKC
+TFHKFGPSGSVQKHDTLCVLALNILNEkiyiflwfwfiilatisgvavlysvvitrtirk
+egdflilhflsqnlstrsysdmlq
+>Dme-Panxδ2
+mDVFGSVKGLLKIDQVDNNVFRMHYKATVIILIAFSLLVTSRQYIGDPIDCIVEIPLGVM
+DTYCWIYSTFTVPEGRDVQPGSEKYHKYYQWVCFVLFFQailfyvprylwkswEGGRLKM
+LVDLSVNDKDRKIVDYFGNLNRHNFYAFFFVCEALNFVNVIGQIYFVDFFLDGEFSTYGS
+DVLKFTELEPDERIDpmarvfpkvtkctfhkygpsgsvQTHDGLCVLPLNIVNEKIYVFL
+WFWFIILSIMSISLIYRIAVAPKLRHLLLRARSRAESEVEVAIGDWFLLYQLGKNIDPLI
+YKEVISDLEmg
+>Dme-Panxδ4
+maavkplskylQFKVHIYDAIFTLHSKVTVALLLACTFLLSSKQYFGDPIQCFGDKDMDA
+FCWIYGAYLQCAVSKVVENYITYYQWVVLVLLLESFVFYMPAFLWKIWEggrlkhlcDFK
+RTHRVLVNYFETHFRYFVYVFCEILNLSISILNFLLLDVFFGGFWGRYRNALYNQWIAVF
+PKCAKCEYKGGPSGSSNIYDYLCLLPLNILNEkifaflwiwfilamlislkflyrlavly
+pmrlqllrpkkhlqvalncsfgdwfvlmrvgnnispelfrklleel
 ```

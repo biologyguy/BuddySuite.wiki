@@ -33,7 +33,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [delete_small](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-small) | -dsm | \<threshold (int)\> | Delete sequences with length below threshold
 [extract_regions](https://github.com/biologyguy/BuddySuite/wiki/SB-Extract-regions) | -er | \<positions (str)\> [positions] ... | Pull out sub-sequences
 [find_CpG](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-CpG) | -fcpg | None | Predict regions under strong purifying selection based on high CpG content
-[find_pattern](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-pattern) | -fp | \<regex\> [regex ...] | Search for sub-sequences, returning match start positions. 
+[find_pattern](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-pattern) | -fp | \<regex\> [regex ...] ['ambig'] | Search for sub-sequences, returning match start positions. 
 [find_repeats](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-repeats) | -frp | [columns (int)] | Identify whether a file contains repeat sequences and/or sequence ids
 [find_restriction_sites](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-restriction-sites) | -frs | [enzymes {'commercial', 'all', \<specific\>} ...] [min cuts (int)] [max cuts (int)] [order {'position', 'alpha'}]| Returns a dictionary of all of the restriction sites and their indices for each sequence in the file
 [group_by_prefix](https://github.com/biologyguy/BuddySuite/wiki/SB-Group-by-prefix) | -gbp | [Split Pattern [Split pattern ...]] [length (int)] [out dir] | Sort sequences into separate files based on prefix

@@ -71,5 +71,5 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [translate](https://github.com/biologyguy/BuddySuite/wiki/SB-Translate) | -tr | None | Convert coding sequences into amino acid sequences
 [translate6frames](https://github.com/biologyguy/BuddySuite/wiki/SB-Translate-6-frames) | -tr6 | None | Translate nucleotide sequences into all six reading frames
 [transcribe](https://github.com/biologyguy/BuddySuite/wiki/SB-Transcribe) | -d2r | None | Convert DNA sequences to RNA
-[transmembrane_domains](https://github.com/biologyguy/BuddySuite/wiki/SB-Transmembrane-domains) | -tmd | None | Identify and annotate transmembrane domains using the TOPCONS web service
+[transmembrane_domains](https://github.com/biologyguy/BuddySuite/wiki/SB-Transmembrane-domains) | -tmd | [Job ID] | Identify and annotate transmembrane domains using the TOPCONS web service
 [uppercase](https://github.com/biologyguy/BuddySuite/wiki/SB-Uppercase) | -uc | None | Convert sequences to uppercase

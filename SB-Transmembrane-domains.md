@@ -68,7 +68,10 @@ ORIGIN
 `$: sb Mle-Panxα2.gb -tmd`
 
 #### Output
-```genbank
+```
+Job 'rst_AZGyW4' submitted
+************** Complete **************
+
 LOCUS       Mle-Panxα2              1314 bp    DNA              UNA 02-JAN-2015
 DEFINITION  cDNA - ML25998a.
 ACCESSION   Mle-Panxα2
@@ -121,7 +124,7 @@ ORIGIN
 #### Usage example 2
 Retrieve a previous run. Note that you still need to specify the input sequences.
 
-`$: sb Mle-Panxα2.gb -tmd rst_UmR49t`
+`$: sb Mle-Panxα2.gb -tmd rst_AZGyW4`
 
 #### Output
 ```genbank

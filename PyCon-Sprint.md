@@ -1,0 +1,2 @@
+- Migrate all of SeqBuddy tests to using the new resources class
+- Add function to check for new version, download, and install.

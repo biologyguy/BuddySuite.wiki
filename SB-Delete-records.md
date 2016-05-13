@@ -85,3 +85,24 @@ Suppress the stderr list of deleted IDs.
     GFIKIDNMVFRCHYRITAILFTCCIIVTANNLIGDPISCIIPMHVINTFC
     >Dme-Panxδ4
     MAAVKPLSKYLQFKVHIYDAIFTLHSKVTVALLLACTFLLSSKQYFGDPI
+
+#### Usage example 4
+Read from a file of search terms
+
+##### Search terms file: names.txt
+```text
+^Dme-Panxδ1$
+Dme-Panxδ[34]
+```
+`$: sb Panx-ends.fa -pr names.txt`
+
+#### Output 
+```fasta
+# ####################### Deleted records ######################## #
+Dme-Panxδ1
+Dme-Panxδ3
+Dme-Panxδ4
+# ################################################################ #
+>Dme-Panxδ2
+    MDVFGSVKGLLKIDQVDNNVFRMHYKATVIILIAFSLLVTSRQYIGDPID
+```

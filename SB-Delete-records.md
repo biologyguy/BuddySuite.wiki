@@ -7,9 +7,11 @@ Delete all sequences with IDs matching regular expression patterns. The remainin
 #### Pattern \[pattern ...\] ( _regex_ )
 One or more strings or [regular expressions](https://docs.python.org/3.4/library/re.html#regular-expression-syntax). To avoid issues with special characters, make a habit of adding 'single quotes' around the search term.
 
-#### Columns ( _int_ )
-**Optional**. The list of deleted IDs sent to stderr will be output as a single column by default. An integer passed in as the final argument will change the number of output columns.
+#### File path ( _path_ ) (Available in V 1.3)
+**Optional**. If searching for many different records, it can be easier to put the search terms in a separate file. Put each term on it's own line, but remember that SeqBuddy is searching for regular expressions! If you are looking for exact ID matches, it is good practice to include the '^' and '$' operator on each term (e.g., ^id_1234$).
 
+#### Columns ( _int_ )
+**Optional**. The list of deleted IDs sent to stderr will be output as a single column by default. An integer passed in as the **FINAL** argument will change the number of output columns. If you need to search with something that could be interpreted as an integer, make it an explicit regex (e.g., sb foo.fa -dr "foo|bar" "(4563)").
 
 ### Modifier
 #### --quiet/-q

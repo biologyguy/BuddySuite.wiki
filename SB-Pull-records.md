@@ -12,6 +12,7 @@ As many simple strings or [regular expressions](https://docs.python.org/3.4/libr
 
 #### File path ( _path_ ) (Available in V 1.3)
 **Optional**. If searching for many different records, it can be easier to put the search terms in a separate file. Put each term on it's own line, but remember that SeqBuddy is searching for regular expressions! If you are looking for exact ID matches, it is good practice to include the '^' and '$' operator on each term (e.g., ^id_1234$).
+
 ### Examples
 #### Input file: Panx-ends.fa
 ```fasta

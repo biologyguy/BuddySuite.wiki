@@ -1,10 +1,30 @@
 # Let's sprint!
 Welcome to the BuddySuite sprint page for PyCon 2016. BuddySuite is a collection of four distinct modules designed to be 'one-stop-shop' command line tools for common biological data file manipulations (written in Python 3). To get an overview of the functionality, I recommend browsing the individual wikis for a couple of the tools ([SeqBuddy](https://github.com/biologyguy/BuddySuite/wiki/SeqBuddy), [AlignBuddy](https://github.com/biologyguy/BuddySuite/wiki/AlignBuddy), [PhyloBuddy](https://github.com/biologyguy/BuddySuite/wiki/PhyloBuddy), and [DatabaseBuddy](https://github.com/biologyguy/BuddySuite/wiki/DatabaseBuddy)).
 
-I'm gearing this sprint to be beginner friendly, so even if you're not a computational biologist there will be plenty to sink your teeth into. Specific tasks are outlined below, but the primary goal will be to polish up the development branch for release of V1.3 by the end of PyCon.
+I'm gearing this sprint to be beginner friendly, so even if you're not a computational biologist there will be plenty to sink your teeth into. Specific tasks are outlined below, but the primary goal will be to polish up the development branch for release of V1.2 by the end of PyCon.
 
 # Sprint Tasks
-## 
+## Review of all function wiki pages to ensure accuracy and completeness
+**Skill level: Beginner** A great amount of care has been taken to build a comprehensive wiki for the BuddySuite, but documentation can almost always be made better!
+
+## Expand doc strings
+**Skill level: Beginner** 
+
+## Upload the project to PyPi (and possibly create a Docker container)
+**Skill level: Intermediate (probably?)** This is actually something I've considered doing for quite a while, but have been putting if off for the stupid reason that I just haven't spent the time to learn how to do it. It would be awesome if people could simply `$pip install buddysuite`, so if you have experience managing software on PyPi, I would love the help on this task.
+
+## Create 'New Version Available' check
+**Skill level: Intermediate** BuddySuite already talks to a server to report crashes and usage statistics (opt-in functionality), but it does not currently inform the user if their version is out of date.
+
+## Full implementation of unit tests (py.test)
+**Skill level: Intermediate/Advanced** This is high priority and I plan on closing it out before the end of the sprint. The Suite has good unit test coverage, but there a few tricky places that need monkey patching and many places that need to be switched to a new resource management class. Details for unit tests can be found [here](https://github.com/biologyguy/BuddySuite/wiki/Unit-tests).
+
+# Stretch goals
+## Switch to 'lazy-import'
+**Skill level: Beginner/Intermediate** I'm toying with the idea of breaking a PEP8 rule by moving certain imports into certain functions... Some heavy modules are required by a limited number of functions, which is slooooowwwing down execution time of the whole program. This will require some systematic analysis of every function to determine which modules are required where, and then some benchmarking. I'm also open to fancier ideas if anyone has them.
+
+## Implement FASTQ support
+**Skill level: Advanced** This would be an ambitious task, and may require more-than-passing familiarity with BioPython. SeqBuddy currently handles a decent number of file formats, but chokes on anything that involves per-residue annotation. If anyone thinks they may be interested in looking at this, please get in touch with me ahead of time (I'll do some extra prep-work to maximize the impact of your valuable time).
 
 
 

@@ -3,24 +3,36 @@ Welcome to the BuddySuite sprint page for PyCon 2016. BuddySuite is a collection
 
 While the software itself is targeted at computational biologists, a background in biology is not a prerequisite to participate in the sprint. Furthermore, the specific tasks [outlined below](https://github.com/biologyguy/BuddySuite/wiki/PyCon-Sprint#Sprint-Tasks) span the range of necessary programming prowess, so there's plenty for everyone to sink their teeth into. The primary goal is to polish up the development branch for release of V1.2.
 
-## Setting up your development environment
+# Setting up your development environment
 BuddySuite currently runs on Linux and Mac, but is poorly tested on Windows. If you're a Windows user, I highly recommend installing [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and creating a [Linux virtual machine](https://www.linuxmint.com/).
 
-1. [Clone/fork](https://help.github.com/articles/fork-a-repo/) the repository. 
+1) [Clone/fork](https://help.github.com/articles/fork-a-repo/) the repository. 
 
 `$: git clone https://github.com/biologyguy/BuddySuite.git`
 
-2. Move into the repo and switch to the 'development' branch:
+2) Move into the repo and switch to the 'development' branch:
 ```
 $: cd BuddySuite
 $: git checkout develop
 ```
 
-3. Run BuddySuite_Installer.py in developer mode
+3) Run BuddySuite_Installer.py in developer mode
 
 `$: ./BuddySuite_installer.py -d`
 
-4. Read the [developer page](https://github.com/biologyguy/BuddySuite/wiki/Developers) before doing anything else. It will explain how the project is organized and direct you to install a few more development version dependencies.
+4) Read the [developer page](https://github.com/biologyguy/BuddySuite/wiki/Developers) before doing anything else. It will explain how the project is organized and direct you to install a few more development version dependencies.
+
+# Getting started
+Once installed, you can access the modules from the command line using their full names:
+
+    $: SeqBuddy -h
+
+Or the shortcuts created by the installer:
+
+    $: sb -h
+
+For a detailed breakdown of the tools available within each module, check out the
+ [BuddySuite wiki](https://github.com/biologyguy/BuddySuite/wiki).
 
 # Sprint Tasks
 ### Review wiki pages to ensure accuracy and completeness
@@ -53,59 +65,3 @@ $: git checkout develop
 
 ### Windows support
 **Skill level: _Advanced_** — Supporting Windows has been a low priority because my target audience tends to be more Unix-oriented, but it would be nice to be fully cross-platform.
-
-## Dependencies
-This project has been written in Python3 and is not backwards compatible with Python2. If Python3 is not currently
- installed on your system, I highly recommend using the free [Anaconda manager](http://continuum.io/downloads#py34)
- from Continuum Analytics (if you experience any difficulty, 
- [click here](https://github.com/biologyguy/BuddySuite/wiki/anaconda)). Alternatively, the software can be downloaded 
- directly from the [Python Software Foundation](https://www.python.org/downloads/).
-
-AlignBuddy and PhyloBuddy can be used to launch a number of third party alignment and tree building programs, but
- installation of these optional programs is up to you. For example, if you wish to use PhyloBuddy to build a 
- phylogenetic tree with RAxML, you will first need to get RAxML into your system PATH. 
-
-All other dependencies come prepackaged with the installer, so you only need to worry about the following if you
- are using the unstable workshop version of BuddySuite.
-
-The SeqBuddy blast, bl2seq, and purge functions require access to the blastp, blastn, and blastdbcmd binaries from the
- [NCBI C++ toolkit](http://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/). If not already in your PATH, SeqBuddy.py will
- attempt to download the binaries if any BLAST dependant functions are called. [BioPython](http://biopython.org/) is
- used heavily by the entire suite; any version earlier than 16.6 will cause unit tests to fail. PhyloBuddy requires 
- [DendroPy](https://pythonhosted.org/DendroPy/) and version 3.0 (beta) of the
- [ETE toolkit](http://etetoolkit.org/download/).
- 
-## Standalone installation 
-The installer will only run on Mac and Linux. If you would like to try the BuddySuite on Windows,
- you will need to install the development version
- ([see below](https://github.com/biologyguy/BuddySuite#development-version-installation)).
-
-[Download the graphical installer](https://raw.github.com/biologyguy/BuddySuite/master/BuddySuite.py)
- and run it from the command line
-    
-    $: cd /path/to/download/folder
-    $: chmod +x BuddySuite.py
-    $: ./BuddySuite.py
-
-By default, the installer will create short-form symbolic links for the main tools in your PATH ('sb' for SeqBuddy, 'alb'
- for AlignBuddy, 'pb' for PhyloBuddy, and 'db' for DatabaseBuddy), so they can be accessed quickly ([examples in the
- wiki](https://github.com/biologyguy/buddysuite/wiki) use these short forms). The full names of each tool will also be
- added to PATH. If working outside the context of a graphical OS (on a cluster, for example), the installer will run
- in command-line mode (also accessible with the -cmd flag on graphical systems, if you prefer that).
-
-Once the BuddySuite moves out of beta, the installer will only bundle stable release versions of the BuddySuite. 
- If bugs are found they will be fixed, but the *expected* behavior will not be changed once the release is finalized. 
- Likewise, new features added to the development versions will not become available in the installer until the 
- next release. Versions of each tool or the installer can be displayed using the -v flag.
-
-## Getting started
-Once installed, you can access the modules from the command line using their full names:
-
-    $: SeqBuddy -h
-
-Or the shortcuts created by the installer:
-
-    $: sb -h
-
-For a detailed breakdown of the tools available within each module, check out the
- [BuddySuite wiki](https://github.com/biologyguy/BuddySuite/wiki).

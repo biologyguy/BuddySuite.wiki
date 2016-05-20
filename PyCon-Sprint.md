@@ -1,7 +1,26 @@
 # Let's sprint!
 Welcome to the BuddySuite sprint page for PyCon 2016. BuddySuite is a collection of four distinct modules designed to be 'one-stop-shop' command line tools for common biological data file manipulations (written in Python 3). To get an overview of the functionality, I recommend browsing the individual wikis for a couple of the tools ([SeqBuddy](https://github.com/biologyguy/BuddySuite/wiki/SeqBuddy), [AlignBuddy](https://github.com/biologyguy/BuddySuite/wiki/AlignBuddy), [PhyloBuddy](https://github.com/biologyguy/BuddySuite/wiki/PhyloBuddy), and [DatabaseBuddy](https://github.com/biologyguy/BuddySuite/wiki/DatabaseBuddy)).
 
-I'm gearing this sprint to be beginner friendly, so even if you're not a computational biologist there will be plenty to sink your teeth into. Specific tasks are outlined below, but the primary goal will be to polish up the development branch for release of V1.2 by the end of PyCon.
+While the software itself is targeted at computational biologists, a background in biology is not a prerequisite to participate in the sprint. Furthermore, the specific tasks [outlined below](https://github.com/biologyguy/BuddySuite/wiki/PyCon-Sprint#Sprint-Tasks) span the range of necessary programming prowess, so there's plenty for everyone to sink their teeth into. The primary goal is to polish up the development branch for release of V1.2.
+
+## Setting up your development environment
+BuddySuite currently runs on Linux and Mac, but is poorly tested on Windows. If you're a Windows user, I highly recommend installing [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and creating a [Linux virtual machine](https://www.linuxmint.com/).
+
+1. [Clone/fork](https://help.github.com/articles/fork-a-repo/) the repository. 
+
+`$: git clone https://github.com/biologyguy/BuddySuite.git`
+
+2. Move into the repo and switch to the 'development' branch:
+```
+$: cd BuddySuite
+$: git checkout develop
+```
+
+3. Run BuddySuite_Installer.py in developer mode
+
+`$: ./BuddySuite_installer.py -d`
+
+4. Read the [developer page](https://github.com/biologyguy/BuddySuite/wiki/Developers) before doing anything else. It will explain how the project is organized and direct you to install a few more development version dependencies.
 
 # Sprint Tasks
 ### Review wiki pages to ensure accuracy and completeness
@@ -20,7 +39,7 @@ I'm gearing this sprint to be beginner friendly, so even if you're not a computa
 **Skill level: _Beginner/Intermediate/Advanced_** — This is high priority and I plan on closing it out before the end of the sprint. The Suite has good unit test coverage, but there a few tricky places that need monkey patching (advanced sprinters) and many places that need to be switched to a new resource management class (less advanced). Details for how unit tests have been implemented can be found [here](https://github.com/biologyguy/BuddySuite/wiki/Unit-tests).
 
 ### Break s**t, then fix it (a.k.a. user testing)
-**Skill level: _toddler king kong_** — Aside from getting the unit test issue sorted out, I'd be fine if the entire sprint devolved into us rampaging through BuddySuite with ridiculous edge cases in an attempt to find weaknesses. Bonus points if we can also fix those problems.
+**Skill level: _toddler king kong_** — Aside from getting the unit test issue sorted out, I'd be fine if the entire sprint devolved into us rampaging through BuddySuite with ridiculous edge cases in an attempt to find weaknesses. Bonus points if we can also fix those weaknesses.
 
 # Stretch goals
 ### Flesh out pre-print manuscript for submission to BMC Bioinformatics
@@ -31,6 +50,9 @@ I'm gearing this sprint to be beginner friendly, so even if you're not a computa
 
 ### Implement FASTQ support
 **Skill level: _Advanced_** — This would be an ambitious task, and may require more-than-passing familiarity with BioPython. SeqBuddy currently handles a decent number of file formats, but chokes on anything that involves per-residue annotation. If anyone thinks they may be interested in looking at this, please get in touch with me ahead of time (I'll do some extra prep-work to maximize the impact of your valuable coding foo).
+
+### Windows support
+**Skill level: _Advanced_** — Supporting Windows has been a low priority because my target audience tends to be more Unix-oriented, but it would be nice to be fully cross-platform.
 
 ## Dependencies
 This project has been written in Python3 and is not backwards compatible with Python2. If Python3 is not currently
@@ -87,28 +109,3 @@ Or the shortcuts created by the installer:
 
 For a detailed breakdown of the tools available within each module, check out the
  [BuddySuite wiki](https://github.com/biologyguy/BuddySuite/wiki).
-
-## Development version installation
-The easiest way to get the development version up and running is to
- [clone/fork](https://help.github.com/articles/fork-a-repo/) the repository.
-
-    $: git clone https://github.com/biologyguy/BuddySuite.git
-
-Then move into the repo and switch to the 'development' branch:
-    
-    $: cd BuddySuite
-    $: git checkout develop
-
-All of the individual Buddy toolkits are located in the 'workshop' directory. The 
- ['development' branch](https://github.com/biologyguy/BuddySuite/tree/develop) is where all new features are created
- and tested, so things may be less stable here; it's usually pretty solid though. If you're interested in contributing
- to the project, please ensure you are working from this branch.
-  
-See the [developer page](https://github.com/biologyguy/BuddySuite/wiki/Developers) for further information on
- development version dependencies and how to contribute to the project.
-
-
-This project has been maturing for about a year and a half now, and is in a very usable state
-
-- Migrate all of SeqBuddy tests to using the new resources class
-- Add function to check for new version, download, and install.

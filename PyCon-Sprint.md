@@ -4,11 +4,11 @@ Welcome to the BuddySuite sprint page for PyCon 2016. BuddySuite is a collection
 I'm gearing this sprint to be beginner friendly, so even if you're not a computational biologist there will be plenty to sink your teeth into. Specific tasks are outlined below, but the primary goal will be to polish up the development branch for release of V1.2 by the end of PyCon.
 
 # Sprint Tasks
-### Review of all function wiki pages to ensure accuracy and completeness
-**Skill level: _Beginner_** — A great amount of care has been taken to build a comprehensive wiki for the BuddySuite, but documentation can almost always be made better! This task will involve systematically checking the wiki page for each function, ensuring that it is up to date, covers all major use cases, and that it is free of errors. This will be a great opportunity to learn how to use BuddySuite, as you'll need to kick the tires of each function.
+### Review wiki pages to ensure accuracy and completeness
+**Skill level: _Beginner_** — A great amount of care has been taken to build a comprehensive wiki for the BuddySuite, but documentation can almost always be made better! This task will involve systematically checking the wiki page for each function, ensuring that it is up to date, covers all major use cases, and is free of errors. This will be a great opportunity to learn how to use BuddySuite, as you'll need to kick the tires of each function.
 
 ### Expand doc strings
-**Skill level: _Beginner_** — RST syntax is being used for very basic in-line documentation, and at minimum every class/function/method should include a brief description and :param, :type, :return, and :rtype tags. Another excellent opportunity to familiarize yourself with the many features of the Suite.  
+**Skill level: _Beginner_** — [RST info fields](http://www.sphinx-doc.org/en/stable/domains.html#info-field-lists) are being used for very basic in-line documentation, and at minimum every class/function/method should include a brief description and :param, :type, :return, and :rtype tags (maybe get fancy with :raises?). This is another excellent opportunity to familiarize yourself with the many features of the Suite.  
 
 ### Upload the project to PyPi (and possibly create a Docker container)
 **Skill level: _Intermediate_ (probably?)** — This is actually something I've considered doing for quite a while, but have been putting if off for the stupid reason that I just haven't spent the time to learn how to do it. It would be awesome if users could simply `$pip install buddysuite`, so if you have experience managing software on PyPi, I would love the help on this task.
@@ -24,15 +24,13 @@ I'm gearing this sprint to be beginner friendly, so even if you're not a computa
 
 # Stretch goals
 ### Flesh out pre-print manuscript for submission to BMC Bioinformatics
-**Skill level: _Any_** — If you're in academia and publications matter to you, this may be an easy way to get yourself on a paper. I've already [written a short first draft](http://biorxiv.org/content/early/2016/02/22/040675), but want to flesh it out significantly for a July submission. If you're interested in this, we'll need to have a candid discussion about what will warrant sufficient contribution to be co-author before you commit any time. 
+**Skill level: _Any_** — If you're in academia and publications matter to you, this may be cool way to get yourself on a paper. I've already [written a short first draft](http://biorxiv.org/content/early/2016/02/22/040675), but want to flesh it out significantly for a July submission. If you're interested in this we'll need to have a candid discussion (before you commit any time to it) about what will warrant sufficient contribution to be co-author. 
 
 ### Switch to 'lazy-import'
-**Skill level: _Beginner/Intermediate_** — I'm toying with the idea of breaking a PEP8 rule by moving certain imports into certain functions... Some heavy modules are required by a limited number of functions, which is slooooowwwing down execution time of the whole program. This will require some systematic analysis of every function to determine which modules are required where, and then some benchmarking. I'm also open to fancier ideas if anyone has them.
+**Skill level: _Beginner/Intermediate_** — I'm toying with the idea of breaking a PEP8 rule by moving certain imports into certain functions... Some heavy modules are required by a limited number of functions, which is slooooowwwing down execution time of the whole program. This will require some systematic analysis of every function to determine which modules are required where, and then some benchmarking. I'm also open to fancier performance ideas if anyone has them.
 
 ### Implement FASTQ support
-**Skill level: _Advanced_** — This would be an ambitious task, and may require more-than-passing familiarity with BioPython. SeqBuddy currently handles a decent number of file formats, but chokes on anything that involves per-residue annotation. If anyone thinks they may be interested in looking at this, please get in touch with me ahead of time (I'll do some extra prep-work to maximize the impact of your valuable time).
-
-
+**Skill level: _Advanced_** — This would be an ambitious task, and may require more-than-passing familiarity with BioPython. SeqBuddy currently handles a decent number of file formats, but chokes on anything that involves per-residue annotation. If anyone thinks they may be interested in looking at this, please get in touch with me ahead of time (I'll do some extra prep-work to maximize the impact of your valuable coding foo).
 
 ## Dependencies
 This project has been written in Python3 and is not backwards compatible with Python2. If Python3 is not currently

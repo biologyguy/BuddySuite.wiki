@@ -6,21 +6,23 @@ While the software itself is targeted at computational biologists, a background 
 # Setting up your development environment
 BuddySuite currently runs on Linux and Mac, but is poorly tested on Windows. If you're a Windows user, I highly recommend installing [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and creating a [Linux virtual machine](https://www.linuxmint.com/).
 
-1) [Clone/fork](https://help.github.com/articles/fork-a-repo/) the repository. 
+1) [Fork](https://help.github.com/articles/fork-a-repo/) the primary GitHub repository at [https://github.com/biologyguy/BuddySuite/](https://github.com/biologyguy/BuddySuite/). 
 
-`$: git clone https://github.com/biologyguy/BuddySuite.git`
+2) Clone the repository to your local machine
 
-2) Move into the repo and switch to the 'development' branch:
+`$: git clone https://github.com/<your github id>/BuddySuite.git`
+
+3) Move into the repo and switch to the 'development' branch:
 ```
 $: cd BuddySuite
 $: git checkout develop
 ```
 
-3) Run BuddySuite_Installer.py
+4) Run BuddySuite_Installer.py
 
 `$: ./BuddySuite_installer.py`
 
-4) Create BuddySuite sym-links to point at your development environment
+5) Create BuddySuite sym-links to point at your development environment
 ```bash
 $: ln -s /path/to/git/repo/workshop/SeqBuddy.py /usr/local/bin/sb
 $: ln -s /path/to/git/repo/workshop/AlignBuddy.py /usr/local/bin/alb
@@ -28,7 +30,7 @@ $: ln -s /path/to/git/repo/workshop/PhyloBuddy.py /usr/local/bin/pb
 $: ln -s /path/to/git/repo/workshop/DatabaseBuddy.py /usr/local/bin/db
 ```
 
-5) Read the [developer page](https://github.com/biologyguy/BuddySuite/wiki/Developers) before doing anything else. It will explain how the project is organized and direct you to install a few more development version dependencies.
+6) Read the [developer page](https://github.com/biologyguy/BuddySuite/wiki/Developers) before doing anything else. It will explain how the project is organized and direct you to install a few more development version dependencies.
 
 # Getting started
 To access the development versions of the BuddySuite programs, use their shortcut names

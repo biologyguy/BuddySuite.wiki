@@ -58,7 +58,7 @@ Click on the links in the above table for a detailed breakdown of the tools avai
 **Skill level: _Intermediate_** — BuddySuite already talks to a server to report crashes and usage statistics (opt-in functionality), but it does not currently inform the user if their version is out of date. This task will involve hacking the usage statistics function to also do a version check.
 
 ### Full implementation of unit tests (py.test)
-**Skill level: _Beginner/Intermediate/Advanced_** — This is high priority and I plan on closing it out before the end of the sprint. The Suite has good unit test coverage, but there a few tricky places that need monkey patching (advanced sprinters) and many places that need to be switched to a new resource management class (less advanced). Details for how unit tests have been implemented can be found [here](https://github.com/biologyguy/BuddySuite/wiki/Unit-tests).
+**Skill level: _Beginner/Intermediate/Advanced_** — This is high priority and I plan on closing it out before the end of the sprint. The Suite has good unit test coverage, but there are a few tricky places that need monkey patching (advanced sprinters) and many places that need to be switched to a new resource management class (less advanced). Details for how unit tests have been implemented can be found [here](https://github.com/biologyguy/BuddySuite/wiki/Unit-tests).
 
 ### Break s**t, then fix it (a.k.a. user testing)
 **Skill level: _toddler king kong_** — Aside from getting the unit test issue sorted out, I'd be fine if the entire sprint devolved into us rampaging through BuddySuite with ridiculous edge cases in an attempt to find weaknesses. Bonus points if we can also fix those weaknesses.

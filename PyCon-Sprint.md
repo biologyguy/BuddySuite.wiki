@@ -16,23 +16,33 @@ $: cd BuddySuite
 $: git checkout develop
 ```
 
-3) Run BuddySuite_Installer.py in developer mode
+3) Run BuddySuite_Installer.py
 
-`$: ./BuddySuite_installer.py -d`
+`$: ./BuddySuite_installer.py`
 
-4) Read the [developer page](https://github.com/biologyguy/BuddySuite/wiki/Developers) before doing anything else. It will explain how the project is organized and direct you to install a few more development version dependencies.
+4) Create BuddySuite sym-links to point at your development environment
+```bash
+$: ln -s /path/to/git/repo/workshop/SeqBuddy.py /usr/local/bin/sb
+$: ln -s /path/to/git/repo/workshop/AlignBuddy.py /usr/local/bin/alb
+$: ln -s /path/to/git/repo/workshop/PhyloBuddy.py /usr/local/bin/pb
+$: ln -s /path/to/git/repo/workshop/DatabaseBuddy.py /usr/local/bin/db
+```
+
+5) Read the [developer page](https://github.com/biologyguy/BuddySuite/wiki/Developers) before doing anything else. It will explain how the project is organized and direct you to install a few more development version dependencies.
 
 # Getting started
-Once installed, you can access the modules from the command line using their full names:
+To access the development versions of the BuddySuite programs, use their shortcut names
 
-    $: SeqBuddy -h
+`$: sb -h`
 
-Or the shortcuts created by the installer:
+Program | shortcut
+------- | --------
+[SeqBuddy](https://github.com/biologyguy/BuddySuite/wiki/SeqBuddy) | sb
+[AlignBuddy]((https://github.com/biologyguy/BuddySuite/wiki/AlignBuddy) | alb
+[PhyloBuddy](https://github.com/biologyguy/BuddySuite/wiki/PhyloBuddy) | pb
+[DatabaseBuddy]((https://github.com/biologyguy/BuddySuite/wiki/DatabaseBuddy) | db
 
-    $: sb -h
-
-For a detailed breakdown of the tools available within each module, check out the
- [BuddySuite wiki](https://github.com/biologyguy/BuddySuite/wiki).
+Click on the links in the above table for a detailed breakdown of the tools available within each module.
 
 # Sprint Tasks
 ### Review wiki pages to ensure accuracy and completeness

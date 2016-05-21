@@ -38,9 +38,9 @@ To access the development versions of the BuddySuite programs, use their shortcu
 Program | shortcut
 ------- | --------
 [SeqBuddy](https://github.com/biologyguy/BuddySuite/wiki/SeqBuddy) | sb
-[AlignBuddy]((https://github.com/biologyguy/BuddySuite/wiki/AlignBuddy) | alb
+[AlignBuddy](https://github.com/biologyguy/BuddySuite/wiki/AlignBuddy) | alb
 [PhyloBuddy](https://github.com/biologyguy/BuddySuite/wiki/PhyloBuddy) | pb
-[DatabaseBuddy]((https://github.com/biologyguy/BuddySuite/wiki/DatabaseBuddy) | db
+[DatabaseBuddy](https://github.com/biologyguy/BuddySuite/wiki/DatabaseBuddy) | db
 
 Click on the links in the above table for a detailed breakdown of the tools available within each module.
 

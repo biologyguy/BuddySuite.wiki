@@ -63,7 +63,7 @@ Click on the links in the above table for a detailed breakdown of the tools avai
 **Skill level: _Beginner/Intermediate/Advanced_** — This is high priority and I plan on closing it out before the end of the sprint. The Suite has good unit test coverage, but there are a few tricky places that need monkey patching (advanced sprinters) and many places that need to be switched to a new resource management class (less advanced). Details for how unit tests have been implemented can be found [here](https://github.com/biologyguy/BuddySuite/wiki/Unit-tests).
 
 ### Break s**t, then fix it (a.k.a. user testing)
-**Skill level: _toddler king kong_** — Aside from getting the unit test issue sorted out, I'd be fine if the entire sprint devolved into us rampaging through BuddySuite with ridiculous edge cases in an attempt to find weaknesses. Bonus points if we can also fix those weaknesses.
+**Skill level: _Toddler King Kong_** — Aside from getting the unit test issue sorted out, I'd be fine if the entire sprint devolved into us rampaging through BuddySuite with ridiculous edge cases in an attempt to find weaknesses. Bonus points if we can also fix those weaknesses.
 
 # Stretch goals
 ### Flesh out pre-print manuscript for submission to BMC Bioinformatics

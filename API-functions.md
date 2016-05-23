@@ -9,22 +9,22 @@ Function output falls into two categories: 1) A new/modified buddy object, 2) so
 ####Example function
 
 ```python
-def pull_random_recs(_seqbuddy, count=1):
+def pull_random_recs(seqbuddy, count=1):
     """
     Return a random set of sequences (without replacement)
-    :param _seqbuddy: SeqBuddy object
+    :param seqbuddy: SeqBuddy object
     :param count: The number of random records to pull
     :return: The original SeqBuddy object with only the selected records remaining
     """
     if type(count) != int:
-        raise TypeError("_count parameter requires an integer as input.")
+        raise TypeError("count parameter requires an integer as input.")
     
-    count = abs(count) if abs(count) <= len(_seqbuddy.records) else len(_seqbuddy.records)
+    count = abs(count) if abs(count) <= len(seqbuddy.records) else len(seqbuddy.records)
     random_recs = []
     for i in range(count):
-        rand_index = randint(0, len(_seqbuddy.records) - 1)
-        random_recs.append(_seqbuddy.records.pop(rand_index))
+        rand_index = randint(0, len(seqbuddy.records) - 1)
+        random_recs.append(seqbuddy.records.pop(rand_index))
 
-    _seqbuddy.records = random_recs
-    return _seqbuddy
+    seqbuddy.records = random_recs
+    return seqbuddy
 ```

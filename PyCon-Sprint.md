@@ -66,9 +66,6 @@ Click on the links in the above table for a detailed breakdown of the tools avai
 **Skill level: _Toddler King Kong_** — Aside from getting the unit test issue sorted out, I'd be fine if the entire sprint devolved into us rampaging through BuddySuite with ridiculous edge cases in an attempt to find weaknesses. Bonus points if we can also fix those weaknesses.
 
 # Stretch goals
-### Flesh out pre-print manuscript for submission to BMC Bioinformatics
-**Skill level: _Any_** — If you're in academia and publications matter to you, this may be cool way to get yourself on a paper. I've already [written a short first draft](http://biorxiv.org/content/early/2016/02/22/040675), but want to flesh it out significantly for a July submission. If you're interested in this we'll need to have a candid discussion (before you commit any time to it) about what will warrant sufficient contribution to be co-author. 
-
 ### Switch to 'lazy-import'
 **Skill level: _Beginner/Intermediate_** — I'm toying with the idea of breaking a PEP8 rule by moving certain imports into certain functions... Some heavy modules are required by a limited number of functions, which is slooooowwwing down execution time of the whole program. This will require some systematic analysis of every function to determine which modules are required where, and then some benchmarking. I'm also open to fancier performance ideas if anyone has them.
 

@@ -56,6 +56,9 @@ Click on the links in the above table for a detailed breakdown of the tools avai
 ### Upload the project to PyPi (and possibly create a Docker container)
 **Skill level: _Intermediate_ (probably?)** — This is actually something I've considered doing for quite a while, but have been putting if off for the stupid reason that I just haven't spent the time to learn how to do it. It would be awesome if users could simply `$pip install buddysuite`, so if you have experience managing software on PyPi, I would love the help on this task.
 
+### Fix sys.path.insert() anti-patterns
+**Skill level: _Intermediate_** — There are several cases where sys.path has been hacked, and this nonsense needs to be fixed. 
+
 ### Create 'New Version Available' check
 **Skill level: _Intermediate_** — BuddySuite already talks to a server to report crashes and usage statistics (opt-in functionality), but it does not currently inform the user if their version is out of date. This task will involve hacking the usage statistics function to also do a version check.
 

@@ -70,7 +70,7 @@ Click on the links in the above table for a detailed breakdown of the tools avai
 
 # Stretch goals
 ### Switch to 'lazy-import'
-**Skill level: _Beginner/Intermediate_** — I'm toying with the idea of breaking a PEP8 rule by moving certain imports into certain functions... Some heavy modules are required by a limited number of functions, which is slooooowwwing down execution time of the whole program. This will require some systematic analysis of every function to determine which modules are required where, and then some benchmarking. I'm also open to fancier performance ideas if anyone has them.
+**Skill level: _Beginner/Intermediate_** — I'm toying with the idea of breaking a PEP8 rule by moving certain imports into certain functions... Some heavy modules are required by a limited number of functions, which is slooooowwwing down execution time of the whole program. This will require some systematic analysis of every function to determine which modules are required where, and then some benchmarking. I'm also open to fancier performance ideas if anyone has them. Possible alternatives are [py-demandimport](https://github.com/bwesterb/py-demandimport) and [limp](https://github.com/noahmorrison/limp).
 
 ### Implement FASTQ support
 **Skill level: _Advanced_** — This would be an ambitious task, and may require more-than-passing familiarity with BioPython. SeqBuddy currently handles a decent number of file formats, but chokes on anything that involves per-residue annotation. If anyone thinks they may be interested in looking at this, please get in touch with me ahead of time (I'll do some extra prep-work to maximize the impact of your valuable coding foo).

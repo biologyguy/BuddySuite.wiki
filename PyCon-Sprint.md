@@ -54,7 +54,9 @@ Click on the links in the above table for a detailed breakdown of the tools avai
 **Skill level: _Beginner_** — [RST info fields](http://www.sphinx-doc.org/en/stable/domains.html#info-field-lists) are being used for very basic in-line documentation, and at minimum every class/function/method should include a brief description and :param, :type, :return, and :rtype tags (maybe get fancy with :raises?). This is another excellent opportunity to familiarize yourself with the many features of the Suite.  
 
 ### Upload the project to PyPi (and possibly create a Docker container)
-**Skill level: _Intermediate_ (probably?)** — This is actually something I've considered doing for quite a while, but have been putting if off for the stupid reason that I just haven't spent the time to learn how to do it. It would be awesome if users could simply `$pip install buddysuite`, so if you have experience managing software on PyPi, I would love the help on this task.
+**Skill level: _Intermediate_ (probably?)** — This is actually something I've considered doing for quite a while, but have been putting if off for the stupid reason that I just haven't spent the time to learn how to do it. It would be awesome if users could simply `$pip install buddysuite`, so if you have experience managing software on PyPi, I would love the help on this task. 
+
+This task could also involve moving the entire installation directory to site-packages, which would be more in line with convention, and probably needs to occur at some point anyway.
 
 ### Fix sys.path.insert() anti-patterns
 **Skill level: _Intermediate_** — There are several cases where sys.path has been hacked, and this nonsense needs to be fixed. 

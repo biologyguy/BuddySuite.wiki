@@ -1,5 +1,21 @@
-### Installing Python3 with Anaconda from Continuum Analytics
+BuddySuite runs on Python 3 and the Anaconda package manager by Continuum Analytics is one of the easiest ways of getting up and running.
+
+### Installing Python3 with Anaconda
 Anaconda is a free Python distribution that bundles a package manager and virtual environment platform. Installation is usually straightforward, so begin by following the instructions on the main [Anaconda download page](https://www.continuum.io/downloads) for your specific operating system.
+
+### Getting started with conda
+Once installed, you should be able to access the `conda` program from the command line. It's usually a good idea to set up a virtual environment to prevent dependency conflicts, allowing you to safely experiment with new software without fear of interfering with other key system functionality. Assuming you installed the Python 3 version of Anaconda, there isn't much reason to create a whole new environment for BuddySuite, but let's assume you defaulted to Python 2; you can set up a new BuddySuite environment as follows:
+
+```
+$: conda create -n buddy python=3.5
+$: source activate buddy
+```
+
+Now BuddySuite tools will run from your command line. To go back to your original environment:
+
+```
+$: source deactivate
+```
 
 ### I've installed Anaconda on my Mac, but it doesn't seem to be working!
 Don't fret, we'll get you sorted out. The most common issue is that the new anaconda/bin directory isn't properly added to your system's PATH variable.

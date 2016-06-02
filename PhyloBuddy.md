@@ -4,16 +4,6 @@ ___
 PhyloBuddy is intended to assist in the management and manipulation of phylogenetic trees and as a wrapper for common phylogenetic inference programs. Currently supported formats are [Newick](https://en.wikipedia.org/wiki/Newick_format), [NEXUS](https://en.wikipedia.org/wiki/Nexus_file), and [NeXML](http://www.nexml.org/).
 
 ## Command line sequence manipulation tools
-### Modifying flags
-*Flag* | *Brief Description*
------- | ----------
--f --format | Force read a specific tree format (very rarely necessary)
--i --in_place | Rewrites the FIRST input file with the final output. Be careful!
--k --keep_temp | Specify a directory to send temporary files to (if any)
--o --out_format | Specify the format you want the output returned in.
--q --quiet | Suppress stderr messages.
--t --test | Run the function and return any stderr/stdout other than the alignment
-
 ### Functions
 *Function* | *Flag* | *Parameters* | *Brief Description*
 ---------- | -------- | ---------- | ----------
@@ -31,3 +21,13 @@ PhyloBuddy is intended to assist in the management and manipulation of phylogene
 [show_unique](https://github.com/biologyguy/BuddySuite/wiki/PB-Show-unique) | -su | None | Color leaf branches based on whether the taxa is present in both trees
 [split_polytomies](https://github.com/biologyguy/BuddySuite/wiki/PB-Split-polytomies) | -sp | None | Randomly resolves polytomies
 [unroot](https://github.com/biologyguy/BuddySuite/wiki/PB-Unroot) | -ur | None | Make trees unrooted
+
+### Modifying flags
+*Flag* | *Brief Description*
+------ | ----------
+-f --format | Force read a specific tree format (very rarely necessary)
+-i --in_place | Rewrites the FIRST input file with the final output. Be careful!
+-k --keep_temp | Specify a directory to send temporary files to (if any)
+-o --out_format | Specify the format you want the output returned in.
+-q --quiet | Suppress stderr messages.
+-t --test | Run the function and return any stderr/stdout other than the alignment

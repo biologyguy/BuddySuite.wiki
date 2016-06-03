@@ -48,7 +48,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [order_features_by_position](https://github.com/biologyguy/BuddySuite/wiki/SB-Order-features-by-position) | -ofp | ['rev'] | Change the output order of sequence features, based on sequence position
 [order_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Order-IDs) | -oi | ['rev'] | Sort all sequences by id in alpha-numeric order (reverse with 'rev')
 [order_ids_randomly](https://github.com/biologyguy/BuddySuite/wiki/SB-Order-IDs-randomly) | -oir | None | Randomly reorder the position of records in the file
-[prosite_scan](https://github.com/biologyguy/BuddySuite/wiki/SB)| -psc | None | None
+[prosite_scan](https://github.com/biologyguy/BuddySuite/wiki/SB)| -psc | None | Annotate a DNA, RNA or protein sequence using ExPASy PROSITE website
 [pull_random_record](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-random-record) | -prr | [number (int)] | Extract random sequence(s)
 [pull_records](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-records) | -pr | \<regex\> [regex ...]['full'][path] | Get all the records with ids containing a given string
 [pull_record_ends](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-record-ends) | -pre | \<amount (int)\> | Get the ends of all sequences

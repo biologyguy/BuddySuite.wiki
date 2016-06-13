@@ -1,0 +1,9 @@
+- **[mafft](http://mafft.cbrc.jp/alignment/software/)**
+- **[prank](http://wasabiapp.org/software/prank/prank_installation/)**
+- **[pagan](http://wasabiapp.org/software/pagan/pagan_installation/)**
+- **[muscle](http://www.drive5.com/muscle/downloads.htm)**
+- **[clustalw](http://www.clustal.org/clustal2/#Download)**
+- **[clustalw2](http://www.clustal.org/clustal2/#Download)**
+- **[clustalomega](http://www.clustal.org/omega/#Download)**
+- **[clustalo](http://www.clustal.org/omega/#Download)**
+- **blast+**

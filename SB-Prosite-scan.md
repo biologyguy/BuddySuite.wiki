@@ -1,7 +1,7 @@
 ## --prosite_scan, -psc
 
 ### Description
-Annotate a DNA, RNA or protein sequence using [EMPL-EBI's implementation of PROSITE scan](http://www.ebi.ac.uk/interpro/search/sequence-search). Returns a list of features associated with the locus or loci submitted to ExPasy Prosite as well as their location in the sequence.
+Annotate a DNA, RNA or protein sequence using [EMPL-EBI's implementation of PROSITE scan](http://www.ebi.ac.uk/interpro/search/sequence-search).
 
 *NOTE*: Internet connection required
 

@@ -17,7 +17,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [concat_seqs](https://github.com/biologyguy/BuddySuite/wiki/SB-Concatenate-sequences) | -cts | ['clean'] | Concatenate a bunch of sequences into a single solid string
 [count_codons](https://github.com/biologyguy/BuddySuite/wiki/SB-Count-codons) | -cc | ['concatenate'] | Return codon frequency statistics.
 [count_residues](https://github.com/biologyguy/BuddySuite/wiki/SB-Count-residues) | -cr | None | Generate a table of sequence compositions.
-[degenerate_sequence](https://github.com/biologyguy/BuddySuite/wiki/SB-Degenerate-sequence) | -dgn | None | Convert unambiguous codons to degenerate codons
+[degenerate_sequence](https://github.com/biologyguy/BuddySuite/wiki/SB-Degenerate-sequence) | -dgn | \<table (int)\> | Convert unambiguous codons to degenerate codons
 [delete_features](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-features) | -df | \<regex\> [regex ...] | Remove specified features from all records
 [delete_large](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-large) | -dlg | \<threshold (int)\> | Delete sequences with length above threshold
 [delete_metadata](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-metadata) | -dm | None | Remove meta-data from file (only IDs are retained)

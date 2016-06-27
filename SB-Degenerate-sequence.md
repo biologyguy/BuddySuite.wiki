@@ -131,7 +131,7 @@ GGNGTNGGNACNAARGGNMGNCAYGGNYTNTCNTTYGTNGAYTCNACNGTNTGA
 ```
 
 #### Usage example 2
-`$: sb Mnemiopsis_cds.fa -dgn 3`
+`$: sb Mnemiopsis_cds.fa -dgn 3` (3 corresponds to the Yeast Mitochondrial Genetic Code)
 
 #### Output
 ```fasta

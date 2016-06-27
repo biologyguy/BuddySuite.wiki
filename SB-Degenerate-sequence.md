@@ -7,6 +7,7 @@ Convert unambiguous codons to degenerate codons.
 #### table ( _int_ )
 Specifies the codon table to use. Default is the Standard Genetic Code.
 Possible values:
+
 *Value* | *Table* 
 ------- | --------
 1 | Standard Genetic Code

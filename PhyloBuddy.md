@@ -13,6 +13,7 @@ PhyloBuddy is intended to assist in the management and manipulation of phylogene
 [generate_tree](https://github.com/biologyguy/BuddySuite/wiki/PB-Generate-tree) | -gt | [{'raxml' \| 'phyml' \| 'fasttree'}, \<tool specific parameters\>] | Accept alignment file as input, and perform phylogenetic inference with a third party program
 [hash_ids](https://github.com/biologyguy/BuddySuite/wiki/PB-Hash-IDs) | -hi | [hash length (int)] | Rename all identifiers to random hashes
 [list_ids](https://github.com/biologyguy/BuddySuite/wiki/PB-List-IDs) | -li | [num columns (int)] | Output all taxa/leaf identifiers in columns (default 1 column)
+[num_tips](https://github.com/biologyguy/BuddySuite/wiki/PB-Num-tips) | -nt | None | Display the number of tips in each tree
 [print_trees](https://github.com/biologyguy/BuddySuite/wiki/PB-Print-trees) | -ptr | None | Prints an ASCII representation of each tree.
 [prune_taxa](https://github.com/biologyguy/BuddySuite/wiki/PB-Prune-taxa) | -pt | \<regex, [regex, ...]\> | Remove taxa with matching labels/IDs
 [rename_ids](https://github.com/biologyguy/BuddySuite/wiki/PB-Rename-ids) | -ri | \<regex\> \<substitution\> | Replace matched regular expressions in ids with new text

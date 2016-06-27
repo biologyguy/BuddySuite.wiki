@@ -14,7 +14,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [blast](https://github.com/biologyguy/BuddySuite/wiki/SB-BLAST) | -bl | \<BLAST database\> | BLAST your sequence file using common blast settings, return the hits from blastdb
 [clean_seq](https://github.com/biologyguy/BuddySuite/wiki/SB-Clean-sequence) | -cs | ['strict'] [replacement character] | Strip out non-sequence characters, such as stops (*) and gaps (-)
 [complement](https://github.com/biologyguy/BuddySuite/wiki/SB-Complement) | -cmp | None | Return complement of nucleotide sequence
-[concat_seqs](https://github.com/biologyguy/BuddySuite/wiki/SB-Concatinate-sequences) | -cts | ['clean'] | Concatenate a bunch of sequences into a single solid string
+[concat_seqs](https://github.com/biologyguy/BuddySuite/wiki/SB-Concatenate-sequences) | -cts | ['clean'] | Concatenate a bunch of sequences into a single solid string
 [count_codons](https://github.com/biologyguy/BuddySuite/wiki/SB-Count-codons) | -cc | ['concatenate'] | Return codon frequency statistics.
 [count_residues](https://github.com/biologyguy/BuddySuite/wiki/SB-Count-residues) | -cr | None | Generate a table of sequence compositions.
 [degenerate_sequence](https://github.com/biologyguy/BuddySuite/wiki/SB-Degenerate-sequence) | -dgn | None | Convert unambiguous codons to degenerate codons

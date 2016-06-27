@@ -1,7 +1,7 @@
 ## --degenerate_sequence, -dgn
 
 ### Description
-Convert unambiguous codons to degenerate codons.
+Convert unambiguous codons to ambiguous degenerate codons.
 
 ### Argument
 #### table ( _int_ )

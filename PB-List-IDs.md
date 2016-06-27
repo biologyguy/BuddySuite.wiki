@@ -15,7 +15,7 @@ Output columns all taxa/leaf identifiers
 ```
 
 #### Usage example 1
-`$: pb single_tree.nex -li`
+`$: pb single_tree.nwk -li`
 
 #### Output 
     #### tree_1 ####
@@ -63,7 +63,7 @@ Output columns all taxa/leaf identifiers
     ovi47b
 
 #### Usage example 2
-`$: pb single_tree.nex -li 3`
+`$: pb single_tree.nwk -li 3`
 
 #### Output 
     #### tree_1 ####

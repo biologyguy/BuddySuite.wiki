@@ -57,6 +57,6 @@ These programs are not necessary for most PhyloBuddy functions, and you only nee
 Similar to AlignBuddy, the phylogenetics software is optional. 
 
 ##Installing BuddySuite
-At the moment, you can install BuddySuite by downloading _BuddySuite_installer.py_ from the git repository and running it from the command line and following the prompts. However, this will be discontinued in the next version of BuddySuite in favor of the [Python Package Index](https://pypi.python.org/pypi) (pypi).
+At the moment, you can install BuddySuite by downloading _BuddySuite_installer.py_ from the git repository and running it from the command line and following the prompts. However, this will be discontinued in the next version of BuddySuite in favor of the [Python Package Index](https://pypi.python.org/pypi) (pypi), which will also install the python-based dependencies for you.
 
-Alternatively, you can download the git repository, add it to your path, and make aliases or links (or simply call ```python3 [Seq/Align/Phylo/Database]Buddy.py``` from its directory), however this requires that you manually install the dependencies like biopython. 
+Alternatively, you can download or clone the git repository, add it to your path, and make aliases or links (or simply call ```python3 [Seq/Align/Phylo/Database]Buddy.py``` from its directory), however this requires that you manually install the dependencies like biopython. 

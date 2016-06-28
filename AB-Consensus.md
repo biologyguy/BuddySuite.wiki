@@ -1,7 +1,7 @@
 ## --consensus, -con
 
 ### Description
-Condense alignments down to a single majority-rule consensus sequence. If two or more residues are tied for the highest frequency at a given column, then an ambiguous 'X' (protein) or 'N' (nucleotide) is used at that position.
+Condense alignments down to a single majority-rule consensus sequence (takes the most common residue in each column). If two or more residues are tied for the highest frequency at a given column, then an ambiguous 'X' (protein) or 'N' (nucleotide) is used at that position.
 
 ### Example(s)
 #### Input file: Panx_C-terms.stklm

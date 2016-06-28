@@ -18,7 +18,7 @@ $: source deactivate
 ```
 
 ## Dependencies
-BuddySuite relies on a few third-party packages and tools to work correctly. These vary by which modules you intend to use, but all of the modules depend on BioPython. If you are using the graphical installer (see ) then BioPython will be provided for you.
+BuddySuite relies on a few third-party packages and tools to work correctly. These vary by which modules you intend to use, but all of the modules depend on BioPython. If you are using the graphical installer (see [Installing BuddySuite](https://github.com/biologyguy/BuddySuite/wiki/Installation-Guide#installing-buddysuite)) then BioPython will be provided for you.
 
 If you are using Anaconda, the following command should install the latest version of BioPython:
 
@@ -31,7 +31,7 @@ Otherwise, follow the instructions [here](http://biopython.org/DIST/docs/install
 The module-specific dependencies are as follows:
 
 ####SeqBuddy
-Certain BLAST binaries (blastcmd, blastp, and blastn) from the [NCBI C++ tool kit](http://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/) are required for several tools in SeqBuddy. Download the binaries, make sure they are called blastcmd, blastp, and blastn (or have aliases) and put them [somewhere in your PATH](https://quickleft.com/blog/command-line-tutorials-path/). If you are using the graphical installer (see ) then the BLAST binaries will be provided for you.
+Certain BLAST binaries (blastcmd, blastp, and blastn) from the [NCBI C++ tool kit](http://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/) are required for several tools in SeqBuddy. Download the binaries, make sure they are called blastcmd, blastp, and blastn (or have aliases) and put them [somewhere in your PATH](https://quickleft.com/blog/command-line-tutorials-path/). If you are using the graphical installer (see [Installing BuddySuite](https://github.com/biologyguy/BuddySuite/wiki/Installation-Guide#installing-buddysuite)) then the BLAST binaries will be provided for you.
 
 ####AlignBuddy
 AlignBuddy wraps the following third party alignment programs: 
@@ -46,7 +46,7 @@ AlignBuddy wraps the following third party alignment programs:
 These are not necessary for most AlignBuddy functions, and you only need to install the programs that fit your needs. As with BLAST for SeqBuddy, these need to be somewhere in your path. For more information, check out the AlignBuddy [generate_alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Generate-alignment) function page.
 
 ####PhyloBuddy
-PhyloBuddy depends on the third party python packages [DendroPy](https://pythonhosted.org/DendroPy/) and [ETE3](http://etetoolkit.org/download/). If you are using the graphical installer (see ) then these packages will be provided for you. PhyloBuddy also wraps the following phylogenetic inference packages:
+PhyloBuddy depends on the third party python packages [DendroPy](https://pythonhosted.org/DendroPy/) and [ETE3](http://etetoolkit.org/download/). If you are using the graphical installer (see [Installing BuddySuite](https://github.com/biologyguy/BuddySuite/wiki/Installation-Guide#installing-buddysuite)) then these packages will be provided for you. PhyloBuddy also wraps the following phylogenetic inference packages:
 
 - [RAxML](http://sco.h-its.org/exelixis/web/software/raxml/index.html)
 - [PhyML](http://www.atgc-montpellier.fr/phyml/binaries.php)

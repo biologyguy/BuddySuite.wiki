@@ -1,7 +1,7 @@
 ## --num_tips, -nt
 
 ### Description
-Display the number of tips in each tree
+Display the number of tips in each tree.
 
 ### Arguments
 None.

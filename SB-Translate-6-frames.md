@@ -1,7 +1,7 @@
 ## --translate6frames, -tr6
 
 ### Description
-Translate nucleotide sequences into all six reading frames.
+Translate nucleotide sequences into all six reading frames (both strands).
 
 ### Example
 #### Input file: Unknown_EST.fa

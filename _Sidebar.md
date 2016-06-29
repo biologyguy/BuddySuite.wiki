@@ -8,5 +8,5 @@ Main Toolkit Pages
 
 Further Reading
 ===============
+- [[Beginners Guide]]
 - [[Developers]]
-- [[Anaconda]]

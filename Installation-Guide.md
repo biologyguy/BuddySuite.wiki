@@ -20,7 +20,7 @@ $: source deactivate
 ## Dependencies
 BuddySuite relies on a few third-party packages and tools to work correctly. These vary by which modules you intend to use, but all of the modules depend on BioPython. If you are using the graphical installer (see [Installing BuddySuite](https://github.com/biologyguy/BuddySuite/wiki/Installation-Guide#installing-buddysuite)) then BioPython will be provided for you.
 
-If you are using Anaconda, the following command should install the latest version of BioPython:
+If you aren't using the installer but you are using Anaconda, the following command should install the latest version of BioPython:
 
 ```
 $: conda install -c anaconda biopython=1.67

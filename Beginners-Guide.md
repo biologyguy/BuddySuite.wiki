@@ -1,3 +1,4 @@
+#Installing BuddySuite
 For detailed installation instructions, check out the [Installation Guide](https://github.com/biologyguy/BuddySuite/wiki/Installation-Guide).
 
 #Getting started with BuddySuite

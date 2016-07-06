@@ -7,6 +7,7 @@ PhyloBuddy is intended to assist in the management and manipulation of phylogene
 ### Functions
 *Function* | *Flag* | *Parameters* | *Brief Description*
 ---------- | -------- | ---------- | ----------
+[collapse_polytomies](https://github.com/biologyguy/BuddySuite/wiki/PB-Collapse-polytomies) | -cp | [threshold (float)] [{'bootstrap' \| 'length'}] | Remove nodes if their support value or branch length are below a threshold
 [consensus_tree](https://github.com/biologyguy/BuddySuite/wiki/PB-Consensus-tree) | -ct | [min frequency (float)] | Generate a consensus tree (default 0.5)
 [display_trees](https://github.com/biologyguy/BuddySuite/wiki/PB-Display-trees) | -dt | None | Visualize trees graphically
 [distance](https://github.com/biologyguy/BuddySuite/wiki/PB-Distance) | -cd | [{'wrf'\|'uwrf'\|'ed'}] | Calculates tree distance using weighted/unweighted Robinson-Foulds, or euclidean distance (default wrf)

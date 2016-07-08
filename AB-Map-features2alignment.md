@@ -3,6 +3,10 @@
 ### Description
 There are very few alignment programs that will read sequence formats with rich annotations, let alone retain those annotations after the alignment is complete. This tool allows you to map annotations from a genbank or embl file onto an alignment generated from the same sequences. Pass the alignment file into AlignBuddy normally, and then include one or more sequence files after the flag. Records with a matching ID will be mapped.
 
+### Argument
+#### annotated file(s)
+Provide the path to at least one file with annotated records that match those in your alignment. Extra records are ignored, so it's okay to supply a larger set of annotated sequences; only those with matching IDs in the alignment file will be mapped.
+
 ### Example
 #### Input file: Mle-Panx.phy
 ```phylip

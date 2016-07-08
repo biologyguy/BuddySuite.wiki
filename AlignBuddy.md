@@ -20,6 +20,7 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 [hash_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-Hash-IDs) | -hi | [hash length (int)] | Rename all identifiers to random hashes
 [list_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-List-IDs) | -li | [columns (int)] | Output list of all sequence identifiers
 [lowercase](https://github.com/biologyguy/BuddySuite/wiki/AB-Lowercase) | -lc | None | Convert all sequences to lowercase
+[map_features2alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Map-features2alignment) | -mf2a | \<unaligned file\> | Apply annotations from unaligned records to their aligned counterparts 
 [num_seqs](https://github.com/biologyguy/BuddySuite/wiki/AB-Number-of-sequences) | -ns | None | Count sequences in each alignment
 [order_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-Order-IDs) | -oi | ['rev'] | Sort sequences by ID in alpha-numeric order (specify 'rev' to reverse order)
 [pull_records](https://github.com/biologyguy/BuddySuite/wiki/AB-Pull-Records) | -pr | \<regex\> [regex] ['full'] | Extract selected rows from alignments

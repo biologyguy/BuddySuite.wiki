@@ -1,6 +1,6 @@
 [_BuddySuite Module Section_](https://github.com/biologyguy/BuddySuite/wiki/Developers#structure-of-buddysuite-modules)
 
-The [argparse library](https://docs.python.org/3/library/argparse.html) is used to process flags passed into the BuddySuite modules, and the ArgumentParser.parse_args() variable is called 'in_args'. All command line logic is enclosed in the command_line_ui() function near the bottom of every buddy module. Once you have [added the relevant content to the flags dictionary in workshop/buddy_resources.py](https://github.com/biologyguy/BuddySuite/wiki/buddy_resources), you can test for calls to your function as follows:
+The [argparse library](https://docs.python.org/3/library/argparse.html) is used to process flags passed into the BuddySuite modules, and the ArgumentParser.parse_args() variable is called 'in_args'. All command line logic is enclosed in the command_line_ui() function of every buddy module. Once you have [added the relevant content to the flags dictionary in workshop/buddy_resources.py](https://github.com/biologyguy/BuddySuite/wiki/buddy_resources), you can test for calls to your function as follows:
 
 ```python
 if in_args.your_flag_name:

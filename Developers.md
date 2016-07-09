@@ -1,14 +1,16 @@
-The [Git branching model outlined by Vincent Driessen](http://nvie.com/posts/a-successful-git-branching-model/) has been adopted for development of BuddySuite. In essence, all new work should be done on the 'develop' branch, and any new functions or significant modifications to core functionality should be worked on in a separate feature branch (to be merged with 'develop' once all unit tests pass). Merges with 'master' will be considered release versions, and will be handled by the core dev team.
+##Git convention
+The branching model that has been adopted for core BuddySuite developers includes the 'master' branch, a primary 'develop' branch, and 'user-dev' branches. The code in the master branch is essentially the code from the most recent official release, which will have a discrete version number and be included in PyPI. The 'develop' branch is where new code lives, and the user-dev branches are where new code is written. Once a new feature is written and all tests are passing, the user-dev branch can be merged into develop. For non-core contributors pull requests should be made from your fork to the develop branch.
 
-The Buddy tools are structured so they can be used as importable modules as well as command line programs. If you wish to contribute to the project (and we'd love the help!), new features require five components:
+##The anatomy of a BuddySuite tool
+BuddySuite is structured so that its tools can be used from the command line or imported into other python programs. If you wish to contribute to the project (and we'd love the help!), new features require five distinct components:
 
 1. A self contained function in the '[MAIN API FUNCTIONS](https://github.com/biologyguy/BuddySuite/wiki/API-functions)' section that accepts a buddy object as input and (usually) returns a new/modified buddy object as output.
-2. An entry in the relevant 'flags' dictionary in the [workshop/buddy_resources.py module](https://github.com/biologyguy/BuddySuite/wiki/buddy_resources) (e.g., sb_flags for SeqBuddy). This is processed at runtime to populate argparse, which allows the function to be called from the command line.
+2. An entry in the relevant 'flags' dictionary in the [buddy_resources.py module](https://github.com/biologyguy/BuddySuite/wiki/buddy_resources) (e.g., sb_flags for SeqBuddy). This is processed at runtime to populate argparse, which allows the function to be called from the command line.
 3. Wrapper code in the '[COMMAND LINE LOGIC](https://github.com/biologyguy/BuddySuite/wiki/Command-line-UI)' section to handle command line calls.
 4. [Unit tests](https://github.com/biologyguy/BuddySuite/wiki/Unit-tests), written for py.test, that cover both the main API function and the command line logic.
-5. A [wiki page](https://github.com/biologyguy/BuddySuite/wiki/Wiki-pages) describing the command line component and including at least one use case
+5. A [wiki page](https://github.com/biologyguy/BuddySuite/wiki/Wiki-pages) describing the command line component along with examples
 
-While we would prefer it if developers cover all five of these requirements for any new feature they create, we're definitely not going to turn people away! Don't be shy about asking for help if you need it. 
+While we would prefer that each developer covers all five of these requirements for any new feature they create, we're definitely not going to turn people away! Don't be shy about asking for help if you need it. 
 
 **Please follow the [PEP8 style guide](https://www.python.org/dev/peps/pep-0008/) as closely as possible.**
 
@@ -30,7 +32,7 @@ With the exception of DatabaseBuddy, all BuddySuite modules are sub-divided into
     - Command line logic
 
 ##Unit tests
-While not quite there yet, the goal is to cover over 90% of the BuddySuite code base. We have selected [pytest](http://pytest.org/latest/) as our testing suite, and have implemented an output hashing paradigm to compare test runs against expected results. Hashes were chosen instead of full string comparisons to keep the amount of test data to manageable levels; the other options were many hundreds of individual files or many thousands of lines within the actual test scripts. The unfortunate tradeoff with our hashing system is a less informative error message when tests fail, but there are workarounds. See the [Unit Test page](https://github.com/biologyguy/BuddySuite/wiki/Unit-tests) for details.
+[py.test](http://pytest.org/latest/) has been chosen as the testing suite, and an output hashing paradigm has been implemented to compare test runs against expected results. Hashes were chosen instead of full string comparisons to keep the amount of test data to manageable levels; the other options were many hundreds of individual files or many thousands of lines within the actual test scripts. The unfortunate tradeoff with our hashing system is a less informative error message when tests fail, but there are workarounds. See the [Unit Test page](https://github.com/biologyguy/BuddySuite/wiki/Unit-tests) for details.
 
 ##Dependencies
 There are a number of extra third-party programs you will need installed if you wish to run the entire test suite. These include things like RAxML for estimating phylogenetic trees and MAFFT for creating multiple sequence alignments. [The entire list of dependencies is located here](https://github.com/biologyguy/BuddySuite/wiki/Dependencies).

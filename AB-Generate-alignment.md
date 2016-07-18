@@ -10,12 +10,13 @@ The following alignment programs are currently supported by AlignBuddy:
 
 *Program*
 ------ 
-[MAFFT](http://mafft.cbrc.jp/alignment/software/)
-[PRANK](http://wasabiapp.org/software/prank/prank_installation/)
-[PAGAN](http://wasabiapp.org/software/pagan/pagan_installation/)
-[MUSCLE](http://www.drive5.com/muscle/downloads.htm)
-[ClustalW2](http://www.clustal.org/clustal2/#Download)
-[ClustalOmega](http://www.clustal.org/omega/#Download)
+
+* [MAFFT](http://mafft.cbrc.jp/alignment/software/)  
+* [PRANK](http://wasabiapp.org/software/prank/prank_installation/)  
+* [PAGAN](http://wasabiapp.org/software/pagan/pagan_installation/)  
+* [MUSCLE](http://www.drive5.com/muscle/downloads.htm)  
+* [ClustalW2](http://www.clustal.org/clustal2/#Download)  
+* [ClustalOmega](http://www.clustal.org/omega/#Download)  
 
 The binaries for these programs are not included with the BuddySuite, so must be installed separately. Let us know you are regularly using a non-supported tool, because we can probably start supporting you!
 

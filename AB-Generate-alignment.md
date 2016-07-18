@@ -8,16 +8,16 @@ As the job runs, any output the tool normally generates will be streamed to stde
 ### Supported Tools 
 The following alignment programs are currently supported by AlignBuddy:
 
-*Program* | *$PATH names*
------- | ----------
-[MAFFT](http://mafft.cbrc.jp/alignment/software/)|mafft
-[PRANK](http://wasabiapp.org/software/prank/prank_installation/)|prank
-[PAGAN](http://wasabiapp.org/software/pagan/pagan_installation/)|pagan
-[MUSCLE](http://www.drive5.com/muscle/downloads.htm)|muscle
-[ClustalW2](http://www.clustal.org/clustal2/#Download)|clustal, clustalw, clustal2, or clustalw2
-[ClustalOmega](http://www.clustal.org/omega/#Download)|clustalomega or clustalo
+*Program*
+------ 
+[MAFFT](http://mafft.cbrc.jp/alignment/software/)
+[PRANK](http://wasabiapp.org/software/prank/prank_installation/)
+[PAGAN](http://wasabiapp.org/software/pagan/pagan_installation/)
+[MUSCLE](http://www.drive5.com/muscle/downloads.htm)
+[ClustalW2](http://www.clustal.org/clustal2/#Download)
+[ClustalOmega](http://www.clustal.org/omega/#Download)
 
-The binaries for these programs are not included with the BuddySuite, so must be installed separately and resolve as part of the system $PATH. AlignBuddy will attempt to run tools not officially supported, but please tread carefully if attempting this. It would be better to let us know you are regularly using a non-supported tool; we can probably start supporting you.
+The binaries for these programs are not included with the BuddySuite, so must be installed separately. Let us know you are regularly using a non-supported tool, because we can probably start supporting you!
 
 ### Arguments
 While optional, the 'Tool' argument must be present if using the 'Arguments' argument. They must also be in order.  

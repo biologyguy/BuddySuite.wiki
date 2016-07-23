@@ -7,12 +7,12 @@ Group sequences together based on a prefix (e.g., by taxa). The prefix can be a 
 #### Split pattern(s) ( _regex_ )
 **Optional**. One or more characters, strings, or regular expressions can be used to specify how to split IDs (default = "-"). The first substring after the split will be used as the prefix for grouping purposes. If the ID is split multiple times by the split pattern(s), only the first substring is considered. If no record IDs contain any of your split patterns, then the first 5 characters of each ID will be used; otherwise, any records that do not contain the split character will be sent to a separate file called 'Unknown'.
 
-If you wish to split the ID on a number, please use a regular expression pattern instead of a raw integer. Otherwise the number will be interpreted as the 'Number of leading characters' argument ([see example 5](SB-Group-by-prefix#usage-example-5)).
+If you wish to split the ID on a number, please use a regular expression pattern instead of a raw integer. Otherwise the number will be interpreted as the 'Number of leading characters' argument ([see example 5](#usage-example-5)).
 
-To separate every single record into its own file, pass in the empty split pattern --> "" ([see example 7](SB-Group-by-prefix#usage-example-7))
+To separate every single record into its own file, pass in the empty split pattern --> "" ([see example 7](#usage-example-7))
 
 #### Number of leading characters ( _int_ )
-**Optional**. Only use some fixed number of leading characters as the grouping criteria. This can be combined with a split pattern to prevent 'overflow' into the unique identifier part of the ID if the prefixes are of variable length ([see example 4](SB-Group-by-prefix#usage-example-4)).
+**Optional**. Only use some fixed number of leading characters as the grouping criteria. This can be combined with a split pattern to prevent 'overflow' into the unique identifier part of the ID if the prefixes are of variable length ([see example 4](#usage-example-4)).
 
 #### Output directory ( _path_ )
 **Optional**. By default, all new files will be written to the current working directory. If you wish to send the output elsewhere, provide a path to an **existing** directory (new directories will not be created for you).

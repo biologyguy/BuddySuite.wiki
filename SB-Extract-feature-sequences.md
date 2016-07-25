@@ -1,0 +1,115 @@
+## --extract_feature_sequences, -efs
+
+### Description
+Pull out the sequences of specific features from annotated sequences.  
+
+### Argument
+#### One or more search strings ( _regex_ )
+As many simple strings or [regular expressions](https://docs.python.org/3.4/library/re.html#regular-expression-syntax) as you want. To avoid issues with special characters, make a habit of adding 'single quotes' around the search terms.
+
+### Example
+#### Input file: Mle-Panxα12.gb
+```genbank
+LOCUS       Mle-Panxα12              403 aa                     UNA 02-JAN-2015
+DEFINITION  cDNA - ML25997a.
+ACCESSION   Mle-Panxα12
+VERSION     Mle-Panxα12
+KEYWORDS    .
+SOURCE
+  ORGANISM  . . .
+            .
+FEATURES             Location/Qualifiers
+     CDS             1..403
+                     /label="ML25997a"
+                     /created_by="User"
+     TMD1            28..48
+     TMD2            131..151
+     TMD3            215..235
+     TMD4            299..329
+ORIGIN
+        1 mvidilsgfk gitpfkgitl ddgwdqinrs fmfvlcvlmg tvvtvrqyag giiscdgftk
+       61 ysgsfsedyc wtqglytike aydlltmnvp ypgvipedmp tciereling grvscpdpet
+      121 vkpptrvyhl wyqwvpfyfw laaaafffpy liykhfgvgd lkpliqmlhn pivdegdqnc
+      181 maekasmwlf yklnvfmnen tifailtekh rlffivmlvk vlyliisila lyltdemfhi
+      241 gsfvsygsew atslpegdne ttlvkdklfp kmvaceikrw gptgleeeqg mcvlapnvin
+      301 qylflilwfa iifciacncl svlfaltklv fvlgsykrll asaflkdelh ykhmffnigt
+      361 sgrvllqiva tnvsprvfes imanlatkli aerlkgngkg sv*
+//
+```
+
+#### Usage example 1
+`$: sb Mle-Panxα12.gb -efs "TMD1"`
+
+#### Output 
+```genbank
+LOCUS       Mle-Panxα12              403 aa                     UNA 02-JAN-2015
+DEFINITION  cDNA - ML25997a.
+ACCESSION   Mle-Panxα12
+VERSION     Mle-Panxα12
+KEYWORDS    .
+SOURCE
+  ORGANISM  . . .
+            .
+FEATURES             Location/Qualifiers
+     CDS             1..403
+                     /label="ML25997a"
+                     /created_by="User"
+     TMD1            28..48
+     TMD2            131..151
+     TMD3            215..235
+     TMD4            299..329
+ORIGIN
+        1 nrsfmfvlcv lmgtvvtvrq y
+//
+```
+
+#### Usage example 2
+
+`$: sb Mle-Panxα12.gb -efs "TMD3"`
+
+#### Output
+```genbank
+LOCUS       Mle-Panxα12              250 aa                     UNK 01-JAN-1980
+DEFINITION  cDNA - ML25997a.
+ACCESSION   Mle-Panxα12
+VERSION     Mle-Panxα12
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     CDS             1..250
+                     /created_by="User"
+                     /label="ML25997a"
+     TMD1            28..48
+     TMD2            131..151
+     TMD3            215..235
+ORIGIN
+        1 ivmlvkvlyl iisilalylt d
+//
+```
+
+#### Usage example 3
+
+`$: sb Mle-Panxα12.gb -efs "TMD4"`
+
+#### Output
+```genbank
+LOCUS       Mle-Panxα12              250 aa                     UNK 01-JAN-1980
+DEFINITION  cDNA - ML25997a.
+ACCESSION   Mle-Panxα12
+VERSION     Mle-Panxα12
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     CDS             1..250
+                     /created_by="User"
+                     /label="ML25997a"
+     TMD1            28..48
+     TMD2            131..151
+     TMD3            215..235
+ORIGIN
+//
+```

@@ -42,7 +42,7 @@ ORIGIN
 
 #### Output 
 ```genbank
-LOCUS       Mle-Panxα12              403 aa                     UNA 02-JAN-2015
+LOCUS       Mle-Panxα12              21 aa                      UNA 02-JAN-2015
 DEFINITION  cDNA - ML25997a.
 ACCESSION   Mle-Panxα12
 VERSION     Mle-Panxα12
@@ -69,7 +69,7 @@ ORIGIN
 
 #### Output
 ```genbank
-LOCUS       Mle-Panxα12              250 aa                     UNK 01-JAN-1980
+LOCUS       Mle-Panxα12              21 aa                      UNK 01-JAN-1980
 DEFINITION  cDNA - ML25997a.
 ACCESSION   Mle-Panxα12
 VERSION     Mle-Panxα12
@@ -95,7 +95,7 @@ ORIGIN
 
 #### Output
 ```genbank
-LOCUS       Mle-Panxα12              250 aa                     UNK 01-JAN-1980
+LOCUS       Mle-Panxα12              0 aa                       UNK 01-JAN-1980
 DEFINITION  cDNA - ML25997a.
 ACCESSION   Mle-Panxα12
 VERSION     Mle-Panxα12

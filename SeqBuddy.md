@@ -24,7 +24,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [delete_records](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-records) | -dr | \<regex\> [regex ...] [path] [cols (int)] | Remove records from a file (deleted IDs are sent to stderr)
 [delete_repeats](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-repeats) | -drp | [scope {'all', 'ids', 'seqs'}] [columns (int)] | Strip out repeat records (ids and/or identical sequences)
 [delete_small](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-small) | -dsm | \<threshold (int)\> | Delete sequences with length below threshold
-[extract_feature_sequences](https://github.com/biologyguy/BuddySuite/wiki/SB-Extract-feature-sequences) | -prf | \<regex\> [regex ...] | Pull out specific features from annotated sequences
+[extract_feature_sequences](https://github.com/biologyguy/BuddySuite/wiki/SB-Extract-feature-sequences) | -efs | \<regex\> [regex ...] | Pull out specific features from annotated sequences
 [extract_regions](https://github.com/biologyguy/BuddySuite/wiki/SB-Extract-regions) | -er | \<positions (str)\> [positions] ... | Pull out sub-sequences
 [find_CpG](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-CpG) | -fcpg | None | Predict regions under strong purifying selection based on high CpG content
 [find_orfs](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-orfs) | -orf | None | Finds all the open reading frames in the sequences and their reverse complements.

@@ -24,6 +24,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [delete_records](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-records) | -dr | \<regex\> [regex ...] [path] [cols (int)] | Remove records from a file (deleted IDs are sent to stderr)
 [delete_repeats](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-repeats) | -drp | [scope {'all', 'ids', 'seqs'}] [columns (int)] | Strip out repeat records (ids and/or identical sequences)
 [delete_small](https://github.com/biologyguy/BuddySuite/wiki/SB-Delete-small) | -dsm | \<threshold (int)\> | Delete sequences with length below threshold
+[extract_feature_sequences](https://github.com/biologyguy/BuddySuite/wiki/SB-Extract-feature-sequences) | -prf | \<regex\> [regex ...] | Pull out specific features from annotated sequences
 [extract_regions](https://github.com/biologyguy/BuddySuite/wiki/SB-Extract-regions) | -er | \<positions (str)\> [positions] ... | Pull out sub-sequences
 [find_CpG](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-CpG) | -fcpg | None | Predict regions under strong purifying selection based on high CpG content
 [find_orfs](https://github.com/biologyguy/BuddySuite/wiki/SB-Find-orfs) | -orf | None | Finds all the open reading frames in the sequences and their reverse complements.
@@ -54,7 +55,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [pull_random_record](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-random-record) | -prr | [number (int)] | Extract random sequence(s)
 [pull_records](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-records) | -pr | \<regex\> [regex ...]['full'][path] | Get all the records with ids containing a given string
 [pull_record_ends](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-record-ends) | -pre | \<amount (int)\> | Get the ends of all sequences
-[pull_records_with_feature](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-records-with-feature) | -prf | \<regex\> [regex ...] | Get all the records with ids containing a given string
+[pull_records_with_feature](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-records-with-feature) | -prf | \<regex\> [regex ...] | Get all the records with feature names/IDs containing a given string
 [purge](https://github.com/biologyguy/BuddySuite/wiki/SB-Purge) | -prg | \<Max BLAST bit-score (int)\> | Delete sequences with high similarity
 [rename_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs) | -ri | \<regex\> \<subs (str)\> [num] ['store'] | Replace a pattern in IDs with a new string
 [replace_subseq](https://github.com/biologyguy/BuddySuite/wiki/SB-Replace-subseq) | -rs | \<regex\> [regex ...] [replacement] | Replace a sequence pattern with something new

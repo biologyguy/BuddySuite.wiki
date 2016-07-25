@@ -54,6 +54,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [pull_random_record](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-random-record) | -prr | [number (int)] | Extract random sequence(s)
 [pull_records](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-records) | -pr | \<regex\> [regex ...]['full'][path] | Get all the records with ids containing a given string
 [pull_record_ends](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-record-ends) | -pre | \<amount (int)\> | Get the ends of all sequences
+[pull_records_with_feature](https://github.com/biologyguy/BuddySuite/wiki/SB-Pull-records-with-feature) | -prf | \<regex\> [regex ...]['full'][path] | Get all the records with ids containing a given string
 [purge](https://github.com/biologyguy/BuddySuite/wiki/SB-Purge) | -prg | \<Max BLAST bit-score (int)\> | Delete sequences with high similarity
 [rename_ids](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs) | -ri | \<regex\> \<subs (str)\> [num] ['store'] | Replace a pattern in IDs with a new string
 [replace_subseq](https://github.com/biologyguy/BuddySuite/wiki/SB-Replace-subseq) | -rs | \<regex\> [regex ...] [replacement] | Replace a sequence pattern with something new

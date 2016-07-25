@@ -1,7 +1,7 @@
 ## --pull_records_with_feature, -prf
 
 ### Description
-Return all sequences with feature names/types containing a regular expression pattern match. The search will also look in the 'description' fields if you specify the 'full' keyword.
+Return all sequences with feature names/types containing a regular expression pattern match. 
 
 ### Argument
 #### One or more search strings ( _regex_ )

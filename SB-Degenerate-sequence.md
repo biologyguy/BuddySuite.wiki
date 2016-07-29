@@ -77,7 +77,7 @@ GGGGTAGGGACTAAAGGGCGACACGGTCTGTCTTTTGTGGACTCAACCGTGTGA
 ```
 
 #### Usage example 1
-`$: sb Mnemiopsis_cds.fa -dgn` (Defaults to Standard Genetic Code)
+`$: sb Mnemiopsis_cds.fa -dgn 1` (Standard genetic code)
 
 #### Output 
 ```fasta

@@ -9,8 +9,6 @@ Group sequences together based on a prefix (e.g., by taxa). The prefix can be a 
 
 If you wish to split the ID on a number, please use a regular expression pattern instead of a raw integer. Otherwise the number will be interpreted as the 'Number of leading characters' argument ([see example 5](#usage-example-5)).
 
-To separate every single record into its own file, pass in the empty split pattern --> "" ([see example 7](#usage-example-7))
-
 #### Number of leading characters ( _int_ )
 **Optional**. Only use some fixed number of leading characters as the grouping criteria. This can be combined with a split pattern to prevent 'overflow' into the unique identifier part of the ID if the prefixes are of variable length ([see example 4](#usage-example-4)).
 
@@ -106,23 +104,6 @@ New file: /path/to/cwd/Mle-.fa
 ```
 
 #### Usage example 7
-Write every single record out to its own file by passing in the empty string ""
-
-`$: sb C-terms.fa -gbp ""`
-
-#### Output
-```text
-New file: /path/to/cwd/Dme~Panxδ1.fa
-New file: /path/to/cwd/Dme~Panxδ2.fa
-New file: /path/to/cwd/Dme~Panxδ3.fa
-New file: /path/to/cwd/Dme~Panxδ4.fa
-New file: /path/to/cwd/Mle-Panxα1.fa
-New file: /path/to/cwd/Mle-Panxα5.fa
-New file: /path/to/cwd/Mle-Panxα6.fa
-New file: /path/to/cwd/Mle-Panxα9.fa
-```
-
-#### Usage example 8
 Specify a pre-existing folder to change where the files are written to
 
 `$: sb C-terms.fa -gbp "~/foo/bar/"`

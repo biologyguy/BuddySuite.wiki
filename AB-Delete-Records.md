@@ -7,8 +7,11 @@ Strip out entire rows from an alignment. The tool takes one or more strings as i
 #### Search pattern ( _regex_ )
 At least one simple string or [regular expression](https://docs.python.org/3/library/re.html) can be used. If the search pattern exists in a record ID, that row will be deleted.
 
+#### Path to file of search patterns ( _path_ )
+**Optional**. If many patterns must be removed from an alignment, it may be easier to store those patterns in a file. Separate patterns with line breaks ([see example 4](#usage-example-4))
+
 #### Columns ( _int_ )
-**Optional**. Lists of deleted records are printed to stderr so you know what has been removed. By default these lists are ordered in a single column, but you can pass in an integer to flatten the list out into more columns.
+**Optional**. Lists of deleted records are printed to stderr so you know what has been removed. By default these lists are ordered in a single column, but you can pass in an integer to flatten the list out into more columns. Note that this MUST be the final argument passed in, otherwise it will be treated as a search pattern.
 
 ### Examples
 #### Input file: Panx_C-terms.physr
@@ -82,5 +85,36 @@ Mle-Panxα6
  3 100
 Ael_PanxβA  ---------------------------------------------------------------------------------------ATGGTAGTCATTC
 Ael_PanxβB  ---------------------------------------------------------------------------------------ATGGTTGTCATAC
+Ael_PanxβC  ATGCCCAACAACATATACCCAAACAGACTATTCGTGAAGACTAATGATATCCCGGAAAAATTAAACACTCCGTGGTCATACGAAAAAATGGTTGTAGTGC
+```
+
+#### Usage example 4
+Feed in a file with list of regular expressions
+
+#### List file: regexes.txt
+
+```text
+^Mle-Panxα9$
+^Ael_PanxβA$
+^Ael_PanxβB$
+```
+
+`$: alb Panx_C-terms.physr -dr regexes.txt`
+
+#### Output
+```phylip
+# ####################### Deleted records ######################## #
+# Alignment 1
+Mle-Panxα9
+
+# Alignment 2
+Ael_PanxβA
+Ael_PanxβB
+# ################################################################ #
+ 2 100
+Mle-Panxα4  atggttattgagctgctagctggatacaaaggtctgtccccgtttaaagacgcgactgttgacgactcatgggaccaaataaaccgatgttacgtgttca
+Mle-Panxα6  atgttattggagatattagcgaacttcaaaggagcgacacctttcaaagaaatagttctagatgacaagtgggaccagattaaccgatgttacatgttcc
+
+ 1 100
 Ael_PanxβC  ATGCCCAACAACATATACCCAAACAGACTATTCGTGAAGACTAATGATATCCCGGAAAAATTAAACACTCCGTGGTCATACGAAAAAATGGTTGTAGTGC
 ```

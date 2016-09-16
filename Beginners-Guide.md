@@ -15,10 +15,12 @@ This will list all of the available functions and some basic usage instructions.
 
 It is highly recommend that you create short-form aliases or sym-links for each buddysuite tool, because it makes it much quicker to call the programs from the terminal window. The following short-forms are used throughout the wiki pages:
 
-* sb (seqbuddy)
-* alb (alignbuddy)
-* pb (phylobuddy)
-* db (databasebuddy)
+*Tool* | *Short-form*
+---------- | -------- 
+AlignBuddy | alb
+DatabaseBuddy | db
+PhyloBuddy | pb
+SeqBuddy | sb
 
 Check that these commands are not currently used in your system path:
 

@@ -35,6 +35,15 @@ $: phylobuddy -h
 $: databasebuddy -h
 $: buddysuite -h
 ```
+## Installing from GitHub
+Alternatively, you can clone or [fork](https://help.github.com/articles/fork-a-repo/) the git repository and run the setup.py script manually. 
+
+```bash
+$: git clone https://github.com/biologyguy/BuddySuite.git
+$: cd BuddySuite
+$: python3 setup.py install clean
+$: buddysuite -setup
+```
 
 ## Dependencies
 Some of the BuddySuite modules rely on optional third-party packages and tools to unlock all of their functionality. You do NOT need to install these unless you actually have use for them! The BuddySuite tools will let you know if/when you need to consider installing them.
@@ -58,13 +67,3 @@ The PhyloBuddy [generate_tree](https://github.com/biologyguy/BuddySuite/wiki/PB-
 - [RAxML](http://sco.h-its.org/exelixis/web/software/raxml/index.html)
 - [PhyML](http://www.atgc-montpellier.fr/phyml/binaries.php)
 - [FastTree](http://www.microbesonline.org/fasttree/)
-
-## Installing from GitHub
-Alternatively, you can clone or [fork](https://help.github.com/articles/fork-a-repo/) the git repository and run the setup.py script manually. 
-
-```bash
-$: git clone https://github.com/biologyguy/BuddySuite.git
-$: cd BuddySuite
-$: python3 setup.py install clean
-$: buddysuite -setup
-```

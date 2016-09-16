@@ -24,11 +24,11 @@ Assuming you have set up Anaconda, use the program 'pip' to download/install Bud
 
 Then run the buddysuite setup script, which will perform a few additional installation steps:
 
-`$: buddysuite -setup
+`$: buddysuite -setup`
 
 Now the BuddySuite tools should all run from your command line!
 
-```
+```bash
 $: seqbuddy -h
 $: alignbuddy -h
 $: phylobuddy -h

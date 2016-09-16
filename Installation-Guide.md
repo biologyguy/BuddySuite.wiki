@@ -40,6 +40,31 @@ $: python3 setup.py install clean
 $: buddysuite -setup
 ```
 
+## Creating aliases
+It is highly recommend that you create short-form aliases or sym-links for each buddysuite tool, because it makes it much quicker to call the programs from the terminal window. The following short-forms are used throughout the wiki pages:
+
+*Tool* | *Short-form*
+---------- | -------- 
+AlignBuddy | alb
+DatabaseBuddy | db
+PhyloBuddy | pb
+SeqBuddy | sb
+
+Check that these commands are not currently used in your system path:
+
+`$: which sb alb pb db`
+
+If they are free (i.e., nothing is returned, or there is a note saying "command not found"), then simply copy the following into the _.profile_ or _.bashrc_ file in your root (usually ~/) directory:
+
+```bash
+alias sb="seqbuddy"
+alias alb="alignbuddy"
+alias pb="phylobuddy"
+alias db="databasebuddy"
+```
+
+If there is a conflict, just select something else that makes sense to you.
+
 ## Dependencies
 Some of the BuddySuite modules rely on optional third-party packages and tools to unlock all of their functionality. You do NOT need to install these unless you actually have use for them! The BuddySuite tools will let you know if/when you need to consider installing them.
 

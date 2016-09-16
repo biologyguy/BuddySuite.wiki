@@ -1,59 +1,70 @@
 #Installing BuddySuite
-For detailed installation instructions, check out the [Installation Guide](https://github.com/biologyguy/BuddySuite/wiki/Installation-Guide).
+For detailed installation instructions, check out the .
 
 #Getting started with BuddySuite
-First and foremost, you want to make sure you've installed everything correctly. If you have the programs in your path, you should be able to say:
-```
-$: which seqbuddy
-```
-or any other tool/alias/symbolic link you have set up, and get the full path of the program. If ```which``` returns no output, then you probably did not install the programs, or they weren't added to your path for some reason.
+This guide assumes you have already [installed BuddySuite](https://github.com/biologyguy/BuddySuite/wiki/Installation-Guide).
+ 
+You can print a help file for each module with the -h flag:
 
-Once you have the programs installed correctly, for information on the functions of each program, you can say
-```
+```bash
 $: seqbuddy -h
+$: alignbuddy -h
+$: phylobuddy -h
+$: databasebuddy -h
+$: buddysuite -h
 ```
-to see a list of functions and some basic usage instructions. However, for more detailed descriptions of the tools and functions, check out the wiki pages.
 
-We recommend that you set aliases which map seqbuddy as sb, alignbuddy as alb, phylobuddy as pb, and databasebuddy as db, as it's easier to write. The easiest way to do this is to copy the following into your _.bashrc_ file, located in your root (usually ~/) directory:
-```
+This will list all of the available functions and some basic usage instructions. For a more detailed descriptions of any particular function, please refer to the appropriate [wiki page](https://github.com/biologyguy/BuddySuite/wiki).
+
+It is highly recommend that you create short-form aliases or sym-links for each buddysuite tool, because it makes it much quicker to call the programs from the terminal window. The following short-forms are used throughout the wiki pages:
+
+* sb (seqbuddy)
+* alb (alignbuddy)
+* pb (phylobuddy)
+* db (databasebuddy)
+
+Check that these commands are not currently used in your system path:
+
+`$: which sb alb pb db`
+
+If they are free (i.e., nothing is returned, or there is a note saying "command not found"), then simply copy the following into the _.profile_ or _.bashrc_ file in your root (usually ~/) directory:
+
+```bash
 alias sb="seqbuddy"
 alias alb="alignbuddy"
 alias pb="phylobuddy"
 alias db="databasebuddy"
 ```
-However, make sure that these names do not conflict with any other tools or aliases you have set. In most of our documentation, we will refer to the tools by these aliases.
+
+If there is a conflict, just select something else that makes sense to you.
 
 ##Usage Examples
-All of the BuddySuite modules save for DatabaseBuddy are used in this fashion:
-```
-$: sb "path to file" <command> <arguments>
-```
+The BuddySuite modules, with the exception of DatabaseBuddy, are used in the following fashion:
+
+`$: sb "path to file" <command> <arguments>`
+
 For instance, the command
-``` 
-$: sb Mnemiopsis_cds.fa -tr
-```
-will take the DNA sequences in _Mnemiopsis\_cds.fa_ and translate them to amino acid sequences. The resultant file will be printed into the terminal, along with any error messages or warnings that come up. 
 
-If you'd like to save the output to a file, you could do the following:
-```
-$: sb Mnemiopsis_cds.fa -tr > Mnemiopsis_pep.fa
-```
-The '>' operator in the bash shell redirects the output of a program into the specified file path. If the file does not exist, it will make one, but be warned, it will overwrite any file with the same path without warning. Additionally, the '>' operator will only redirect things printed to _stdout_, and not _stderr_. In practice, this means that errors and warnings will still be printed to the console and will not be sent to the file.
+`$: sb Mnemiopsis_cds.fa -tr`
 
-Let's say you wanted to take this amino acid sequence you've made and find its molecular weight. You could easily say
-```
-$: sb Mnemiopsis_pep.fa -mw
-```
-and get the result that way. However, let's say hypothetically that you didn't want to go through the trouble of running commands one by one, creating intermediate files for every single step. In that case, you could say
-```
-$: sb Mnemiopsis_cds.fa -tr | sb -mw
-```
-The '|' (pipe) operator in the bash shell redirects the output of one program as the input of another. That way, instead of feeding a file into SeqBuddy, you can redirect the output of SeqBuddy (or any other program for that matter) as the input.
+will take DNA sequences from _Mnemiopsis\_cds.fa_ and translate them to amino acid sequences, outputting the results to the terminal window. 
 
-By chaining commands and tools using pipes, you can use the BuddySuite to build pipelines as such:
-```
-$: sb Mnemiopsis_cds.fa -tr | alb -ga clustalo | alb -trm gappyout | pb -gt raxml -o nex > Mnemiopsis_tree.nex
-```
-This sequence of commands uses SeqBuddy to translate the DNA sequences into amino acid sequences. It then sends the output to AlignBuddy to run through clustalomega and generate a multiple sequence alignment, which then is fed back into AlignBuddy to be cleaned up using the Trimal gappyout algorithm. Finally, this is sent to PhyloBuddy which uses RAxML to build a phylogenetic tree and save it as a nexus file.
+To save the output to a file, use the unix redirect operator:
 
-For more information on how specific functions and tools work, check out the wiki pages.
+`$: sb Mnemiopsis_cds.fa -tr > Mnemiopsis_pep.fa`
+
+You could than calculate the molecular weight of the newly translated sequence file with the -mw flag:
+
+`$: sb Mnemiopsis_pep.fa -mw`
+
+Although, if you do not require the intermediate protein sequences, you can simply pipe the information from one seqbuddy call into another using the '|' character:
+
+`$: sb Mnemiopsis_cds.fa -tr | sb -mw`
+
+By chaining commands and tools using pipes, you can build sophisticated pipelines without worrying about format conversions or storing unnecessary intermediate files:
+
+`$: sb Mnemiopsis_cds.fa -tr | alb -ga clustalo | alb -trm gappyout | pb -gt raxml -o nex > Mnemiopsis_tree.nex`
+
+The previous sequence of commands uses SeqBuddy to [translate](https://github.com/biologyguy/BuddySuite/wiki/SB-Translate) DNA sequences into amino acid sequences; AlignBuddy to [generate a multiple sequence alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Generate-alignment) with ClustalOmega and then clean that alignment with the [gappy-out algorithm](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl) (originally popularized by trimAl); and PhyloBuddy to [infer a phylogenetic tree](https://github.com/biologyguy/BuddySuite/wiki/PB-Generate-tree) with RAxML. The final tree is then converted to the nexus format with the -o (out\_format) flag and redirected to a file.
+
+For a complete listing of all the available BuddySuite functions, please refer to the appropriate [wiki pages](https://github.com/biologyguy/BuddySuite/wiki).

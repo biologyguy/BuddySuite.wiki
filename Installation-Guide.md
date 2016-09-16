@@ -26,15 +26,10 @@ Then run the buddysuite setup script, which will perform a few additional instal
 
 `$: buddysuite -setup`
 
-Now the BuddySuite tools should all run from your command line!
+Now the BuddySuite tools should all run from your command line! Try it out:
 
-```bash
-$: seqbuddy -h
-$: alignbuddy -h
-$: phylobuddy -h
-$: databasebuddy -h
-$: buddysuite -h
-```
+`$: seqbuddy -h`
+
 ## Installing from GitHub
 Alternatively, you can clone or [fork](https://help.github.com/articles/fork-a-repo/) the git repository and run the setup.py script manually. 
 

@@ -6,8 +6,12 @@
 <a href="https://github.com/biologyguy/BuddySuite/wiki/PhyloBuddy"><img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/workshop/images/PhyloBuddy-logo.gif" width=25%/></a>
 </p>
 ___
-The BuddySuite is a Python3 project that provides easy-to-use command line functions for working with biological data files. The suite consists of four modules: [SeqBuddy](https://github.com/biologyguy/BuddySuite/wiki/SeqBuddy), [AlignBuddy](https://github.com/biologyguy/BuddySuite/wiki/AlignBuddy), [PhyloBuddy](https://github.com/biologyguy/BuddySuite/wiki/PhyloBuddy), and [DatabaseBuddy](https://github.com/biologyguy/BuddySuite/wiki/DatabaseBuddy). SeqBuddy is currently the most mature collection of tools, but more functionality is regularly being added to all modules. 
+The BuddySuite is a Python3 project that provides easy-to-use command line functions for working with biological data files. The suite consists of four modules, each of which is described in detail on their own wiki page: 
+* [SeqBuddy](https://github.com/biologyguy/BuddySuite/wiki/SeqBuddy) 
+* [AlignBuddy](https://github.com/biologyguy/BuddySuite/wiki/AlignBuddy)
+* [PhyloBuddy](https://github.com/biologyguy/BuddySuite/wiki/PhyloBuddy)
+* [DatabaseBuddy](https://github.com/biologyguy/BuddySuite/wiki/DatabaseBuddy). 
 
 If you are interested in contributing to the BuddySuite, please visit the [developer page](https://github.com/biologyguy/BuddySuite/wiki/Developers).
 
-You can subscribe to the BuddySuite mailing list at http://www.freelists.org/list/buddysuite.
+You can also subscribe to the BuddySuite mailing list at http://www.freelists.org/list/buddysuite.

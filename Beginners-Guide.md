@@ -1,7 +1,4 @@
-#Installing BuddySuite
-For detailed installation instructions, check out the .
-
-#Getting started with BuddySuite
+# Getting started with BuddySuite
 This guide assumes you have already [installed BuddySuite](https://github.com/biologyguy/BuddySuite/wiki/Installation-Guide).
  
 You can print a help file for each module with the -h flag:

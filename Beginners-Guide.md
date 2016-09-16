@@ -36,7 +36,7 @@ alias db="databasebuddy"
 If there is a conflict, just select something else that makes sense to you.
 
 ##Usage Examples
-The BuddySuite modules, with the exception of DatabaseBuddy, are used in the following fashion:
+The BuddySuite modules are used in the following fashion:
 
 `$: sb "path to file" <command> <arguments>`
 
@@ -44,13 +44,13 @@ For instance, the command
 
 `$: sb Mnemiopsis_cds.fa -tr`
 
-will take DNA sequences from _Mnemiopsis\_cds.fa_ and translate them to amino acid sequences, outputting the results to the terminal window. 
+will take DNA sequences from _Mnemiopsis\_cds.fa_ and [translate](https://github.com/biologyguy/BuddySuite/wiki/SB-Translate) them to amino acid sequences, outputting the results to the terminal window. 
 
 To save the output to a file, use the unix redirect operator:
 
 `$: sb Mnemiopsis_cds.fa -tr > Mnemiopsis_pep.fa`
 
-You could than calculate the molecular weight of the newly translated sequence file with the -mw flag:
+You could than calculate the [molecular weight](https://github.com/biologyguy/BuddySuite/wiki/SB-Molecular-weight) of the newly translated sequence file with the -mw flag:
 
 `$: sb Mnemiopsis_pep.fa -mw`
 
@@ -58,7 +58,7 @@ Although, if you do not require the intermediate protein sequences, you can simp
 
 `$: sb Mnemiopsis_cds.fa -tr | sb -mw`
 
-By chaining commands and tools using pipes, you can build sophisticated pipelines without worrying about format conversions or storing unnecessary intermediate files:
+By chaining commands and tools using pipes, you can build sophisticated pipelines without worrying about format conversion or storing unnecessary intermediate files:
 
 `$: sb Mnemiopsis_cds.fa -tr | alb -ga clustalo | alb -trm gappyout | pb -gt raxml -o nex > Mnemiopsis_tree.nex`
 

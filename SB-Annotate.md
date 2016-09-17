@@ -1,7 +1,7 @@
 # --annotate, -ano
 
 ### Description
-The GenBank and EMBL flat file formats allow for rich annotation of sequences within their [specification](http://www.insdc.org/files/feature_table.html). The default output format is genbank, but this can be overridden with the -o flag (only genbank and embl will currently display your new features).
+Add feature annotations to sequences. The GenBank and EMBL flat file [specifications](http://www.insdc.org/files/feature_table.html) provide for rich annotation, so the default output format from this tool is genbank; this can be overridden with the -o flag.
 
 ### Arguments
 The first two arguments are required and their order matters. The remaining arguments are optional; `annotate` will automatically detect the order in which they are being passed in. 

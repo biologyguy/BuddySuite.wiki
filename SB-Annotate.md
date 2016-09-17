@@ -4,7 +4,7 @@
 Add feature annotations to sequences. The GenBank and EMBL flat file [specifications](http://www.insdc.org/files/feature_table.html) provide for rich annotation, so the default output format from this tool is genbank; this can be overridden with the -o flag.
 
 ### Arguments
-The first two arguments are required and their order matters. The remaining arguments are optional; `annotate` will automatically detect the order in which they are being passed in. 
+The first two arguments are required and their order matters. The remaining arguments are optional, with `annotate` automatically detecting the order in which they are being passed in. 
 
 #### New feature type ( _str_ )
 Any feature type (or 'key') can be specified, but only 16 characters will be printed to GenBank/EMBL format. Furthermore, to comply with the strict GenBank/EMBL specification, you must select from a [set of approved feature keys](http://www.insdc.org/files/feature_table.html#7.2). A warning will be printed if choosing keys outside of the specification, which can be silenced with the -q flag.

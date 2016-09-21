@@ -3,7 +3,7 @@ BuddySuite requires Python 3.5 or higher to run. While you can [install python d
 as it bundles a package manager and virtual environment platform along with the Python interpreter. Installation is usually straightforward, so begin by following the instructions on the main [Anaconda download page](https://www.continuum.io/downloads) for your specific operating system.
 
 ## Getting started with conda
-Once installed, you should be able to access the `conda` program from the command line (make sure you restart your terminal). It's often a good idea to set up a virtual environment to prevent dependency conflicts, allowing you to safely experiment with new software without fear of interfering with other key system functionality. While completely optional, if you do decide to create a dedicated environment for BuddySuite you can set it up as follows:
+Once installed, you should be able to access the `conda` program from the command line (make sure you restart your terminal). It's often a good idea to set up a virtual environment to prevent dependency conflicts, allowing you to safely experiment with new software without fear of interfering with other key system functionality. While completely optional, if you do decide to create a dedicated environment for BuddySuite you can set it up as follows (on a Unix system):
 
 ```
 $: conda create -n buddy python=3.5
@@ -13,7 +13,15 @@ When you are done with BuddySuite for the day, you can easily go back to your or
 
 `$: source deactivate`
 
-## Simplest BuddySuite installation
+For Windows:
+
+```
+$: conda create -n buddy python=3.5
+$: activate buddy
+$: deactivate
+```
+
+## Installing on Unix-based systems (including Mac OS X)
 If running a Debian/Ubuntu-based linux distribution, ensure `python-dev` is installed:
 
 `$: sudo apt-get update; sudo apt-get install python-dev`
@@ -30,8 +38,18 @@ Now the BuddySuite tools should all run from your command line! Try it out:
 
 `$: seqbuddy -h`
 
+## Installing on Windows
+If you are relatively new to scientific computing and are working in a Windows environment, it is strongly recommended that you install the console emulator [Cmder](http://cmder.net/) and [gnu on windows](https://github.com/bmatzelle/gow/releases). These will seriously make your life better.
+
+Before you can build compiled packages with pip, you need a compiler like [Visual C++]( http://landinghub.visualstudio.com/visual-cpp-build-tools). Alternatively, you can install pre-compiled packages with conda. The following should get you up and running:
+
+```
+$: conda install numpy scipy biopython
+$: pip install buddysuite
+```
+
 ## Installing from GitHub
-Alternatively, you can clone or [fork](https://help.github.com/articles/fork-a-repo/) the git repository and run the setup.py script manually. 
+Alternatively, you can clone or [fork](https://help.github.com/articles/fork-a-repo/) the git repository and run the setup.py script manually. You may need to install dependencies individually if going this route; pay attention to any error messages thrown by setup.py, and use pip or conda to install the problem packages.
 
 ```bash
 $: git clone https://github.com/biologyguy/BuddySuite.git

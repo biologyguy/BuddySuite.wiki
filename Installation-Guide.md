@@ -41,7 +41,7 @@ Now the BuddySuite tools should all run from your command line! Try it out:
 ## Installing on Windows
 If you are relatively new to scientific computing and are working in a Windows environment, it is strongly recommended that you install the console emulator [Cmder](http://cmder.net/) and [gnu on windows](https://github.com/bmatzelle/gow/releases). These will seriously make your life better.
 
-Before you can build compiled packages with pip, you need a compiler like [Visual C++]( http://landinghub.visualstudio.com/visual-cpp-build-tools). Alternatively, you can install pre-compiled packages with conda. The following should get you up and running:
+Before you can build compiled packages with pip you need the appropriate compilers installed on your system; [Minimalist GNU for Windows](http://www.mingw.org/) is a good option. Alternatively, you can install pre-compiled packages with conda by running the following:
 
 ```
 $: conda install numpy scipy biopython

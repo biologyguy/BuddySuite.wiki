@@ -59,7 +59,7 @@ $: python3 setup.py install clean
 $: buddysuite -setup
 ```
 
-## Creating aliases
+## Creating aliases on Unix systems
 It is highly recommend that you create short-form aliases or sym-links for each buddysuite tool, because it makes it much quicker to call the programs from the terminal window. The following short-forms are used throughout the wiki pages:
 
 *Tool* | *Short-form*
@@ -73,7 +73,7 @@ Check that these commands are not currently used in your system path:
 
 `$: which sb alb pb db`
 
-If they are free (i.e., nothing is returned, or there is a note saying "command not found"), then simply copy the following into the _.profile_ or _.bashrc_ file in your root (usually ~/) directory:
+If they are free (i.e., nothing is returned, or there is a note saying "command not found"), then simply copy the following into the _.profile_ or _.bashrc_ file in your home (usually ~/) directory:
 
 ```bash
 alias sb="seqbuddy"
@@ -84,8 +84,8 @@ alias db="databasebuddy"
 
 If there is a conflict, just select something else that makes sense to you.
 
-## Dependencies
-Some of the BuddySuite modules rely on optional third-party packages and tools to unlock all of their functionality. You do NOT need to install these unless you actually have use for them! The BuddySuite tools will let you know if/when you need to consider installing them.
+## Optional dependencies
+Some of the BuddySuite modules rely on optional third-party packages and tools to unlock all of their functionality. You do NOT need to install these unless you actually have use for them! The BuddySuite tools will let you know if/when you need to consider installing them. See below for a full listing of these extra programs.
 
 #### SeqBuddy
 Certain BLAST binaries (makeblastdb, blastcmd, blastp, and blastn) from the [NCBI C++ tool kit](http://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/). Download the binaries, make sure they are called makeblastdb, blastcmd, blastp, and blastn (or have aliases) and put them [somewhere in your PATH](https://quickleft.com/blog/command-line-tutorials-path/).

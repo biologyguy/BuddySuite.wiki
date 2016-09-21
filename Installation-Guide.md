@@ -46,6 +46,7 @@ Before you can build compiled packages with pip, you need a compiler like [Visua
 ```
 $: conda install numpy scipy biopython
 $: pip install buddysuite
+$: buddysuite -setup
 ```
 
 ## Installing from GitHub

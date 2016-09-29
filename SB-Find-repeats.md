@@ -36,7 +36,7 @@ end;
 ```
 
 #### Usage example 1
-`$: sb Mle-Panx-C_terms.nex -drp`
+`$: sb Mle-Panx-C_terms.nex -frp`
 
 #### Output 
 ```
@@ -51,7 +51,7 @@ Mle-Panxα6
 ```
 
 #### Usage example 2
-`$: sb Mle-Panx-C_terms.nex -drp 2`
+`$: sb Mle-Panx-C_terms.nex -frp 2`
 
 #### Output 
 ```

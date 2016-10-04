@@ -21,7 +21,7 @@ Mle-Panxα4  mviellagy--kglspfkdatvddswdqinrcyvfiamvvmgavttmr-qysgtliacdgftkfh--
 ```
 #### Usage example
 
-`$: alb Panx_C-terms.stklm -con`
+`$: alignbuddy Panx_C-terms.stklm -con`
 
 #### Output
 ```stockholm

@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/workshop/images/DBBuddy-logo.gif" width=40%/></p>
+<p align="center"><img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/buddysuite/images/DBBuddy-logo.gif" width=40%/></p>
 ___
 ## A friend that speaks database 
 DatabaseBuddy is a command line program for searching the NCBI, UniProt, and Ensembl databases, sorting and filtering the results, and then fetching the full sequence records. Unlike the other BuddySuite modules, DatabaseBuddy is intended to run as a 'live shell'; it holds your data in memory so you can interact with it before writing to file.

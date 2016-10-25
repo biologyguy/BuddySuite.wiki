@@ -1,4 +1,4 @@
-## --find_cpg, -fcpg
+## --find_CpG, -fcpg
 
 ### Description
 Predict regions under strong purifying selection based on high CpG content. 

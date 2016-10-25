@@ -7,30 +7,30 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 ### Functions
 *Function* | *Flag* | *Parameters* | *Brief Description*
 ---------- | -------- | ---------- | ----------
-[alignment_lengths](https://github.com/biologyguy/BuddySuite/wiki/AB-Alignment-Lengths) | -al | None | Returns a list of alignment lengths.
-[back_transcribe](https://github.com/biologyguy/BuddySuite/wiki/AB-Back-transcribe) | -r2d | None | Convert RNA alignments to DNA
-[bootstrap](https://github.com/biologyguy/BuddySuite/wiki/AB-Bootstrap) | -bts | [number bootstraps (int)] | Create bootstrap alignment(s)
-[clean_seq](https://github.com/biologyguy/BuddySuite/wiki/AB-Clean-sequence) | -cs | ['strict'][replacement char] | Strip out ambiguous and/or non-sequence characters
-[concat_alignments](https://github.com/biologyguy/BuddySuite/wiki/AB-Concatenate-Alignments) | -cta | \<regex\> | Concatenates two or more alignments by splitting and matching the sequence identifiers
-[consensus](https://github.com/biologyguy/BuddySuite/wiki/AB-Consensus) | -con | None | Condense alignments into simple majority-rule consensus sequences
-[delete_records](https://github.com/biologyguy/BuddySuite/wiki/AB-Delete-Records) | -dr | \<regex\> [regex] [columns (int)] | Remove selected rows from alignments
-[enforce_triplets](https://github.com/biologyguy/BuddySuite/wiki/AB-Enforce-Triplets) | -et | None | Shift all gaps so that all sequences are organized by triplet 
-[extract_regions](https://github.com/biologyguy/BuddySuite/wiki/AB-Extract-regions) | -er | \<positions (str)\> [positions] ... | Pull out sub-sequences
-[generate_alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Generate-alignment) | -ga | [align_tool] [args] | Create a new alignment from unaligned sequences
-[hash_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-Hash-IDs) | -hi | [hash length (int)] | Rename all identifiers to random hashes
-[list_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-List-IDs) | -li | [columns (int)] | Output list of all sequence identifiers
-[lowercase](https://github.com/biologyguy/BuddySuite/wiki/AB-Lowercase) | -lc | None | Convert all sequences to lowercase
-[map_features2alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Map-features2alignment) | -mf2a | \<unaligned file\> | Apply annotations from unaligned records to their aligned counterparts 
-[num_seqs](https://github.com/biologyguy/BuddySuite/wiki/AB-Number-of-sequences) | -ns | None | Count sequences in each alignment
-[order_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-Order-IDs) | -oi | ['rev'] | Sort sequences by ID in alpha-numeric order (specify 'rev' to reverse order)
-[pull_records](https://github.com/biologyguy/BuddySuite/wiki/AB-Pull-Records) | -pr | \<regex\> [regex] ['full'] | Extract selected rows from alignments
-[rename_ids](https://github.com/biologyguy/BuddySuite/wiki/AB-Rename-IDs) | -ri | \<regex\> \<subst string\>  [num] | Replace some pattern in IDs with something else
-[screw_formats](https://github.com/biologyguy/BuddySuite/wiki/AB-Screw-formats) | -sf | \<new format\> | Change the file format to something else
-[split_to_files](https://github.com/biologyguy/BuddySuite/wiki/AB-Split-to-files) | -stf | \<out dir\> [prefix] | Put each alignment into its own file
-[transcribe](https://github.com/biologyguy/BuddySuite/wiki/AB-Transcribe) | -d2r | None | Convert DNA alignments to RNA
-[translate](https://github.com/biologyguy/BuddySuite/wiki/AB-Translate) | -tr | None | Convert coding sequences into amino acids
-[trimal](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl) | -trm | [{Threshold (int or float) \| "all" \| "clean" \| "gappyout"}] | Trim away columns containing gaps based on a threshold value or one of the automatic methods (default=gappyout)
-[uppercase](https://github.com/biologyguy/BuddySuite/wiki/AB-Uppercase) | -uc | None | Convert all sequences to uppercase
+[alignment_lengths](AB-Alignment-Lengths) | -al | None | Returns a list of alignment lengths.
+[back_transcribe](AB-Back-transcribe) | -r2d | None | Convert RNA alignments to DNA
+[bootstrap](AB-Bootstrap) | -bts | [number bootstraps (int)] | Create bootstrap alignment(s)
+[clean_seq](AB-Clean-sequence) | -cs | ['strict'][replacement char] | Strip out ambiguous and/or non-sequence characters
+[concat_alignments](AB-Concatenate-Alignments) | -cta | \<regex\> | Concatenates two or more alignments by splitting and matching the sequence identifiers
+[consensus](AB-Consensus) | -con | None | Condense alignments into simple majority-rule consensus sequences
+[delete_records](AB-Delete-Records) | -dr | \<regex\> [regex] [columns (int)] | Remove selected rows from alignments
+[enforce_triplets](AB-Enforce-Triplets) | -et | None | Shift all gaps so that all sequences are organized by triplet 
+[extract_regions](AB-Extract-regions) | -er | \<positions (str)\> [positions] ... | Pull out sub-sequences
+[generate_alignment](AB-Generate-alignment) | -ga | [align_tool] [args] | Create a new alignment from unaligned sequences
+[hash_ids](AB-Hash-IDs) | -hi | [hash length (int)] | Rename all identifiers to random hashes
+[list_ids](AB-List-IDs) | -li | [columns (int)] | Output list of all sequence identifiers
+[lowercase](AB-Lowercase) | -lc | None | Convert all sequences to lowercase
+[map_features2alignment](AB-Map-features2alignment) | -mf2a | \<unaligned file\> | Apply annotations from unaligned records to their aligned counterparts 
+[num_seqs](AB-Number-of-sequences) | -ns | None | Count sequences in each alignment
+[order_ids](AB-Order-IDs) | -oi | ['rev'] | Sort sequences by ID in alpha-numeric order (specify 'rev' to reverse order)
+[pull_records](AB-Pull-Records) | -pr | \<regex\> [regex] ['full'] | Extract selected rows from alignments
+[rename_ids](AB-Rename-IDs) | -ri | \<regex\> \<subst string\>  [num] | Replace some pattern in IDs with something else
+[screw_formats](AB-Screw-formats) | -sf | \<new format\> | Change the file format to something else
+[split_to_files](AB-Split-to-files) | -stf | \<out dir\> [prefix] | Put each alignment into its own file
+[transcribe](AB-Transcribe) | -d2r | None | Convert DNA alignments to RNA
+[translate](AB-Translate) | -tr | None | Convert coding sequences into amino acids
+[trimal](AB-TrimAl) | -trm | [{Threshold (int or float) \| "all" \| "clean" \| "gappyout"}] | Trim away columns containing gaps based on a threshold value or one of the automatic methods (default=gappyout)
+[uppercase](AB-Uppercase) | -uc | None | Convert all sequences to uppercase
 
 ### Modifying flags
 *Flag* | *Brief Description*

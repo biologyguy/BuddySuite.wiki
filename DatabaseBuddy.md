@@ -7,8 +7,8 @@ DatabaseBuddy is a command line program for searching the NCBI, UniProt, and Ens
 ### Functions
 *Function* | *Flag* | *Parameters* | *Brief Description*
 ---------- | -------- | ---------- | ----------
-[guess_database](https://github.com/biologyguy/BuddySuite/wiki/DB-Guess-database) | -gd | \<accn1,accn2,etc...\> | Outputs the database each provided accession is most likely coming from.
-[live_shell](https://github.com/biologyguy/BuddySuite/wiki/DB-Live-shell) | -ls | \<accn1,accn2,search term,etc...\>(optional) | Launch the live shell. Search terms and accessions can be provided here or from within the session once launched.
+[guess_database](DB-Guess-database) | -gd | \<accn1,accn2,etc...\> | Outputs the database each provided accession is most likely coming from.
+[live_shell](DB-Live-shell) | -ls | \<accn1,accn2,search term,etc...\>(optional) | Launch the live shell. Search terms and accessions can be provided here or from within the session once launched.
 
 ### Modifying flags
 *Flag* | *Brief Description*

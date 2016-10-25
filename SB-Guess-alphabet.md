@@ -1,4 +1,4 @@
-## --alphabet, -ga
+## --guess_alphabet, -ga
 
 ### Description
 Auto-detect and return the sequence type from each input file. DNA, RNA, and protein are currently supported.

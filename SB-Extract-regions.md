@@ -1,4 +1,4 @@
-## --extract_region, -er
+## --extract_regions, -er
 
 ### Description
 Pull out sub-sequences from each record. If using a richly annotated format, like GenBank, features are deleted or adjusted appropriately.  

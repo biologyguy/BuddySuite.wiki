@@ -64,6 +64,8 @@ end;
 ```
 
 #### Usage example 2
+Here we are pulling in the input file three times (i.e., triplicate of each sequence) for a total of 24 sequences, and then trying to apply a hash length of '1'. SeqBuddy will complain that this hash length is too short for the dataset size, and will automatically increase the hash length to a valid minimum (in this case, '2').
+
 `$: sb Drosophila.nex Drosophila.nex Drosophila.nex -hsi 1`
 
 #### Output

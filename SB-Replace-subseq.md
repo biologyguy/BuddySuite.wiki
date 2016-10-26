@@ -1,4 +1,4 @@
-## --repalce_subseq, -rs
+## --replace_subseq, -rs
 
 ### Description
 Search through the sequences in all records and replace matches with something new. 
@@ -58,6 +58,7 @@ MLDILSKFKGVTPFKGITIDDGWDQLNRSFMFV*VVMGTTVTVRQYTGS
 
 #### Usage example 2
 Simple search and delete for all 'M' residues (i.e., blank `replace` argument)
+
 `$: sb C-terms.fa -rs "m"`
 
 #### Output

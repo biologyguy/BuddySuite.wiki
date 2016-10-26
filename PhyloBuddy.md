@@ -29,7 +29,7 @@ PhyloBuddy is intended to assist in the management and manipulation of phylogene
 ------ | ----------
 -f --format | Force read a specific tree format (very rarely necessary)
 -i --in_place | Rewrites the FIRST input file with the final output. Be careful!
--k --keep_temp | Specify a directory to send temporary files to (if any)
+-k --keep_temp | Specify a directory to store any temporary files produced during execution.
 -o --out_format | Specify the format you want the output returned in.
 -q --quiet | Suppress stderr messages.
--t --test | Run the function and return any stderr/stdout other than the alignment
+-t --test | Run the function and return any stderr/stdout other than the alignment.

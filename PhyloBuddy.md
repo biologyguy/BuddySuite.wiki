@@ -8,7 +8,7 @@ PhyloBuddy is intended to assist in the management and manipulation of phylogene
 
 **pb**: Alias for phylobuddy used throughout the wiki (see [Creating Aliases](Installation-Guide#creating-aliases-on-unix-systems))
 
-**file(s)**: One or more tree files in any combination of NEXUS, Newick, and NeXML formats. Note that the files argument must be left blank if piping data into phylobuddy.
+**file(s)**: One or more tree files in any combination of NEXUS, Newick, and NeXML formats. Note that the files argument must be left blank if piping data into PhyloBuddy.
 
 **tool**: A single flag that specifies which PhyloBuddy tool is being run. All tools are listed in the [table below](PhyloBuddy#tools).
 

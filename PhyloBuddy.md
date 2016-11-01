@@ -3,9 +3,22 @@ ___
 ## A friend to tend to your trees 
 PhyloBuddy is intended to assist in the management and manipulation of phylogenetic trees and as a wrapper for common phylogenetic inference programs. Currently supported formats are [Newick](https://en.wikipedia.org/wiki/Newick_format), [NEXUS](https://en.wikipedia.org/wiki/Nexus_file), and [NeXML](http://www.nexml.org/).
 
-## Command line sequence manipulation tools
-### Functions
-*Function* | *Flag* | *Parameters* | *Brief Description*
+### Generalized usage
+`$: pb file(s) <tool> <args> <modifier(s)>` 
+
+**pb**: Alias for phylobuddy used throughout the wiki (see [Creating Aliases](Installation-Guide#creating-aliases-on-unix-systems))
+
+**file(s)**: One or more tree files in any combination of NEXUS, Newick, and NeXML formats. Note that the files argument must be left blank if piping data into phylobuddy.
+
+**tool**: A single flag that specifies which PhyloBuddy tool is being run. All tools are listed in the [table below](PhyloBuddy#Tools).
+
+**args**: If the tool being called accepts any additional arguments, they must be supplied here. All arguments are explained in detail in each tool's wiki page.
+
+**modifier(s)**: These are additional flags that may be passed into PhyloBuddy to modify the general behavior of PhyloBuddy, irrespective of the tool being called. All modifiers are listed in the [table below](PhyloBuddy#Modifying_flags).
+
+
+### Tools
+*Tool* | *Flag* | *Parameters* | *Brief Description*
 ---------- | -------- | ---------- | ----------
 [collapse_polytomies](PB-Collapse-polytomies) | -cpt | [threshold (float)] [{'bootstrap' \| 'length'}] | Remove nodes if their support value or branch length are below a threshold
 [consensus_tree](PB-Consensus-tree) | -ct | [min frequency (float)] | Generate a consensus tree (default 0.5)

@@ -18,6 +18,7 @@ The desired [output format](http://biopython.org/wiki/AlignIO#File_Formats). The
 - NEXUS
 - Stockholm
 - CLUSTAL
+- SwissProt (read only)
 
 ### Modifier
 #### --in_place/-i

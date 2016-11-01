@@ -3,9 +3,21 @@ ___
 ## A friend to take care of your sequence files 
 SeqBuddy is a command line program and Python3 API for quickly and easily reading, writing, analyzing, and manipulating sequence files in common formats including FASTA, GenBank, and NEXUS. There is an emphasis on simplicity and interoperability, as formats are automatically detected and input can be file paths or handles, pipes, or even plain text typed right into your terminal window. The SeqBuddy tools can be broadly grouped into two classes; tools that manipulate your data and return a new sequence file and tools that perform some analysis and return a non-sequence result. Each of the 50+ tools currently implemented in the command line UI have been documented in these wiki-pages, including use cases to demonstrate the tools in action. The flags chosen are hopefully rational, and care has been taken to minimize the number of positional arguments to make the learning curve as shallow as possible.
 
-## Command line sequence manipulation tools
-### Functions
-*Function* | *Flag* | *Parameters* | *Brief Description*
+### Generalized usage
+`$: sb file(s) <tool> <args> <modifier(s)>` 
+
+**sb**: Alias for SeqBuddy used throughout the wiki (see [Creating Aliases](Installation-Guide#creating-aliases-on-unix-systems))
+
+**file(s)**: One or more sequence files in any combination of [supported formats](SB-Screw-formats#format--str-). Note that the files argument must be left blank if piping data into SeqBuddy.
+
+**tool**: A single flag that specifies which SeqBuddy tool is being run. All tools are listed in the [table below](SeqBuddy#tools).
+
+**args**: If the tool being called accepts any additional arguments, they must be supplied here. All arguments are explained in detail in each tool's wiki page.
+
+**modifier(s)**: These are additional flags that may be passed into SeqBuddy to modify general behavior, irrespective of the tool being called. All modifiers are listed in the [table below](SeqBuddy#modifying-flags).
+
+### Tools
+*Tool* | *Flag* | *Parameters* | *Brief Description*
 ---------- | -------- | ---------- | ----------
 [annotate](SB-Annotate) | -ano | \<name\> \<location\> [strand] [qualifiers] [regex_pattern] | Add a feature (annotation) to selected sequences.
 [ave_seq_length](SB-Average-sequence-length) | -asl | ['clean'] | Find the average length of all sequences in an input file

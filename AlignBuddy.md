@@ -3,8 +3,20 @@ ___
 ## A friend to help manage your columns and rows
 AlignBuddy is a command line program and Python3 API for quickly and easily reading, writing, analyzing, and manipulating alignment files in common formats including NEXUS, PHYLIP, and Stockholm. There is an emphasis on simplicity and interoperability, as formats are automatically detected and the input can be file paths, handles, or pipes. The AlignBuddy tools can be broadly grouped into two classes; tools that manipulate your data and return a new alignment and tools that perform some analysis and return a non-alignment result. Each of the tools currently implemented in the command line UI have been documented in these wiki-pages, including use cases to demonstrate the tools in action. The flags chosen are hopefully rational, and care has been taken to minimize the number of positional arguments to make the learning curve as shallow as possible.
 
-## Command line sequence manipulation tools
-### Functions
+### Generalized usage
+`$: alb file(s) <tool> <args> <modifier(s)>` 
+
+**sb**: Alias for AlignBuddy used throughout the wiki (see [Creating Aliases](Installation-Guide#creating-aliases-on-unix-systems))
+
+**file(s)**: One or more alignment files in any combination of [supported formats](AB-Screw-formats#format--str-). Note that the files argument must be left blank if piping data into AlignBuddy.
+
+**tool**: A single flag that specifies which AlignBuddy tool is being run. All tools are listed in the [table below](AlignBuddy#tools).
+
+**args**: If the tool being called accepts any additional arguments, they must be supplied here. All arguments are explained in detail in each tool's wiki page.
+
+**modifier(s)**: These are additional flags that may be passed into AlignBuddy to modify general behavior, irrespective of the tool being called. All modifiers are listed in the [table below](AlignBuddy#modifying-flags).
+
+### Tools
 *Function* | *Flag* | *Parameters* | *Brief Description*
 ---------- | -------- | ---------- | ----------
 [alignment_lengths](AB-Alignment-Lengths) | -al | None | Returns a list of alignment lengths.

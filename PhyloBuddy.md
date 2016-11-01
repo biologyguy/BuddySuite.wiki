@@ -14,7 +14,7 @@ PhyloBuddy is intended to assist in the management and manipulation of phylogene
 
 **args**: If the tool being called accepts any additional arguments, they must be supplied here. All arguments are explained in detail in each tool's wiki page.
 
-**modifier(s)**: These are additional flags that may be passed into PhyloBuddy to modify the general behavior of PhyloBuddy, irrespective of the tool being called. All modifiers are listed in the [table below](PhyloBuddy#modifying-flags).
+**modifier(s)**: These are additional flags that may be passed into PhyloBuddy to modify general behavior, irrespective of the tool being called. All modifiers are listed in the [table below](PhyloBuddy#modifying-flags).
 
 
 ### Tools

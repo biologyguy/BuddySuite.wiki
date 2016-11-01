@@ -10,11 +10,11 @@ PhyloBuddy is intended to assist in the management and manipulation of phylogene
 
 **file(s)**: One or more tree files in any combination of NEXUS, Newick, and NeXML formats. Note that the files argument must be left blank if piping data into phylobuddy.
 
-**tool**: A single flag that specifies which PhyloBuddy tool is being run. All tools are listed in the [table below](PhyloBuddy#Tools).
+**tool**: A single flag that specifies which PhyloBuddy tool is being run. All tools are listed in the [table below](PhyloBuddy#tools).
 
 **args**: If the tool being called accepts any additional arguments, they must be supplied here. All arguments are explained in detail in each tool's wiki page.
 
-**modifier(s)**: These are additional flags that may be passed into PhyloBuddy to modify the general behavior of PhyloBuddy, irrespective of the tool being called. All modifiers are listed in the [table below](PhyloBuddy#Modifying_flags).
+**modifier(s)**: These are additional flags that may be passed into PhyloBuddy to modify the general behavior of PhyloBuddy, irrespective of the tool being called. All modifiers are listed in the [table below](PhyloBuddy#modifying-flags).
 
 
 ### Tools

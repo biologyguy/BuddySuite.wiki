@@ -6,7 +6,7 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 ### Generalized usage
 `$: alb file(s) <tool> <args> <modifier(s)>` 
 
-**sb**: Alias for AlignBuddy used throughout the wiki (see [Creating Aliases](Installation-Guide#creating-aliases-on-unix-systems))
+**alb**: Alias for AlignBuddy used throughout the wiki (see [Creating Aliases](Installation-Guide#creating-aliases-on-unix-systems))
 
 **file(s)**: One or more alignment files in any combination of [supported formats](AB-Screw-formats#format--str-). Note that the files argument must be left blank if piping data into AlignBuddy.
 

@@ -1,3 +1,6 @@
+#### If it doesn't work!
+Just a quick note at the top, if you run into any difficulties during installation, see our [troubleshooting guide](troubleshooting).
+
 ## Installing Python3
 BuddySuite requires Python 3.5 or higher to run. While you can [install python directly form python.org](https://www.python.org/downloads/), it is highly recommended that you use the Anaconda distribution instead,
 as it bundles a package manager and virtual environment platform along with the Python interpreter. Installation is usually straightforward, so begin by following the instructions on the main [Anaconda download page](https://www.continuum.io/downloads) for your specific operating system.

@@ -6,7 +6,7 @@
 Creates a meaningless alignment out of a collection of sequences. Gaps are added into each sequence at random to bring each to the appropriate length.
 
 ### Arguments 
-#### Legth ( _int_ )
+#### Length ( _int_ )
 **Optional**. Specify how long the final alignment should be. If the value is less than the length of the longest sequence, than the longest sequence length will be used. 
 
 ### Examples

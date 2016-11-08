@@ -1,6 +1,6 @@
 ## --transmembrane_domains, -tmd
 
-### This feature will be released with V1.2. Currently available in the development branch of the git repo.
+### This feature available from V1.2
 
 ### Description
 Annotate transmembrane domains using the [TOPCONS2 web service](http://www.topcons.net/). The input sequences are transmitted to the server, so an active internet connection is required, and the results are downloaded and processed into new annotations. 

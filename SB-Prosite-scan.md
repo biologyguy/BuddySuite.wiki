@@ -1,5 +1,7 @@
 ## --prosite_scan, -psc
 
+#### Implemented in version 1.2
+
 ### Description
 Annotate a DNA, RNA or protein sequence using [EMPL-EBI's implementation of PROSITE scan](http://www.ebi.ac.uk/interpro/search/sequence-search).
 

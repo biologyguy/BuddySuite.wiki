@@ -1,5 +1,7 @@
 ## --extract_feature_sequences, -efs
 
+#### Implemented in version 1.2
+
 ### Description
 Pull out the sequences of specific features from annotated sequences.  
 

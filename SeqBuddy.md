@@ -57,7 +57,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [map_features_nucl2prot](SB-Map-features-nucl2prot) | -fn2p | None | Transfer annotations from cDNA/mRNA sequences onto protein sequences
 [map_features_prot2nucl](SB-Map-features-prot2nucl) | -fp2n | None | Transfer annotations from protein sequences onto cDNA/mRNA sequences
 [max_recs](SB-Max-recs) | -max | None | Find the longest record(s)
-[merge](SB-Merge) | -mrg | None | Group a sequence files together
+[merge](SB-Merge) | -mrg | None | Combine records with the same ID
 [min_recs](SB-Min-recs) | -min | None | Find the shortest record(s)
 [molecular_weight](SB-Molecular-weight) | -mw | None | Computes the molecular weight of each sequence
 [num_seqs](SB-Number-of-sequences) | -ns | None | Counts how many sequences are present

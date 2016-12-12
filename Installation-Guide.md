@@ -24,11 +24,16 @@ $: activate buddy
 $: deactivate
 ```
 
-## Installing on Unix-based systems (including Mac OS X)
+## Installing on Linux or Mac OS X
+#### Quirks on Linux
 If running a Debian/Ubuntu-based linux distribution, ensure `python-dev` is installed:
 
 `$: sudo apt-get update; sudo apt-get install python-dev`
 
+#### Quirks on Mac
+If you are relatively new to scientific computing and are working on a Mac, you will probably need to install the OS X developer tools called 'XCode'. There is a step-by-step guide [here](http://railsapps.github.io/xcode-command-line-tools.html).
+
+#### The rest is the same on Mac or Linux
 Assuming you have set up Anaconda, use the program 'pip' to download/install BuddySuite and all its dependencies
 
 `$: pip install buddysuite`
@@ -44,7 +49,7 @@ Now the BuddySuite tools should all run from your command line! Try it out:
 ## Installing on Windows
 If you are relatively new to scientific computing and are working in a Windows environment, it is strongly recommended that you install the console emulator [Cmder](http://cmder.net/) and [gnu on windows](https://github.com/bmatzelle/gow/releases). These will seriously make your life better.
 
-Before you can build compiled packages with pip you need the appropriate compilers installed on your system; [Minimalist GNU for Windows](http://www.mingw.org/) is a good option. Alternatively, you can install pre-compiled packages with conda by running the following:
+Before you can build compiled packages with pip you need the appropriate compilers installed on your system. [Minimalist GNU for Windows](http://www.mingw.org/) is a good option, although an easier method is to simply install pre-compiled packages with conda by running the following:
 
 ```
 $: conda install numpy scipy biopython

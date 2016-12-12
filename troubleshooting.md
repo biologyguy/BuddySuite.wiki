@@ -26,3 +26,30 @@ export PATH="/<Path/To>/anaconda/bin:$PATH"
 
 Make sure to change the <Path/To> to the actual path to your anaconda bin.
 
+## unknown locale: UTF-8
+You need to set your system LC_ALL and LANG variables to UTF-8. From the terminal, run the following:
+
+```bash
+locale -a
+```
+
+You will get a list of all local language/country encodings, such as 'en_US.UTF-8' for USA english and 'it_IT.UTF-8' for Italian. Choose the correct one for you particular language and region, then open your ~/.bashrc (Linux) or ~/.profile (Mac) file:
+
+```bash
+open ~/.profile
+```
+
+or 
+
+```bash
+nano ~/.bashrc
+```
+
+Now add the following lines (replacing 'en_US.UTF-8' with you particular locale) to the bottom of the file, save, and close.
+
+``` 
+export LC_ALL=en_US.UTF-8
+export LANG=en_US.UTF-8
+```
+
+Restart the terminal and you should be good to go.

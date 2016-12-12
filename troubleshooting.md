@@ -1,6 +1,6 @@
 If you have had trouble with the [installation instructions](Installation-Guide), hopefully there are some solutions for your here. The assumption is that you have tried to run `$: pip install buddysuite`, and something crashed. Look through your crash traceback and try to match it up with the headings below.
 
-## lib/python2
+# lib/python2
 If the word 'python2' shows up anywhere in your traceback, an old version of python is almost certainly your system default. Try the following:
 
 `$: python`
@@ -26,7 +26,7 @@ export PATH="/<Path/To>/anaconda/bin:$PATH"
 
 Make sure to change the <Path/To> to the actual path to your anaconda bin.
 
-## unknown locale: UTF-8
+# unknown locale: UTF-8
 You need to set your system LC_ALL and LANG variables to UTF-8. From the terminal, run the following:
 
 ```bash

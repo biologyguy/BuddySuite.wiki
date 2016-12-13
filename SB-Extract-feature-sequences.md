@@ -53,13 +53,10 @@ SOURCE
   ORGANISM  . . .
             .
 FEATURES             Location/Qualifiers
-     CDS             1..403
-                     /label="ML25997a"
+     CDS             1..21
                      /created_by="User"
-     TMD1            28..48
-     TMD2            131..151
-     TMD3            215..235
-     TMD4            299..329
+                     /label="ML25997a"
+     TMD1            1..21
 ORIGIN
         1 nrsfmfvlcv lmgtvvtvrq y
 //
@@ -67,11 +64,11 @@ ORIGIN
 
 #### Usage example 2
 
-`$: sb Mle-Panxα12.gb -efs "TMD3"`
+`$: sb Mle-Panxα12.gb -efs "TMD*"`
 
 #### Output
 ```genbank
-LOCUS       Mle-Panxα12              21 aa                      UNK 01-JAN-1980
+LOCUS       Mle-Panxα12              94 aa                      UNK 01-JAN-1980
 DEFINITION  cDNA - ML25997a.
 ACCESSION   Mle-Panxα12
 VERSION     Mle-Panxα12
@@ -80,14 +77,16 @@ SOURCE      .
   ORGANISM  .
             .
 FEATURES             Location/Qualifiers
-     CDS             1..250
+     CDS             1..94
                      /created_by="User"
                      /label="ML25997a"
-     TMD1            28..48
-     TMD2            131..151
-     TMD3            215..235
+     TMD1            1..21
+     TMD2            22..42
+     TMD3            43..63
+     TMD4            64..94
 ORIGIN
-        1 ivmlvkvlyl iisilalylt d
+        1 nrsfmfvlcv lmgtvvtvrq ywyqwvpfyf wlaaaafffp ylivmlvkvl yliisilaly
+       61 ltdinqylfl ilwfaiifci acnclsvlfa ltkl
 //
 ```
 

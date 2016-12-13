@@ -9,6 +9,8 @@ Pull out the sequences of specific features from annotated sequences.
 #### One or more search strings ( _regex_ )
 As many simple strings or [regular expressions](https://docs.python.org/3.4/library/re.html#regular-expression-syntax) as you want. To avoid issues with special characters, make a habit of adding 'single quotes' around the search terms.
 
+You can also include ranges that will grab all sequence between two features. Use a colon between the search patters to extract a range (see [example 3](SB-Extract-feature-sequences#usage-example-3))
+
 ### Example
 #### Input file: Mle-Panxα12.gb
 ```genbank
@@ -87,5 +89,32 @@ FEATURES             Location/Qualifiers
 ORIGIN
         1 nrsfmfvlcv lmgtvvtvrq ywyqwvpfyf wlaaaafffp ylivmlvkvl yliisilaly
        61 ltdinqylfl ilwfaiifci acnclsvlfa ltkl
+//
+```
+
+#### Usage example 3
+Grab all sequence between two patterns using the range syntax —> "pattern1:pattern2"
+
+`$: sb Mle-Panxα12.gb -efs "TMD2:TMD3"`
+
+#### Output
+```genbank
+LOCUS       Mle-Panxα12              105 aa                     UNK 01-JAN-1980
+DEFINITION  cDNA - ML25997a.
+ACCESSION   Mle-Panxα12
+VERSION     Mle-Panxα12
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     CDS             1..105
+                     /created_by="User"
+                     /label="ML25997a"
+     TMD2            1..21
+     TMD3            85..105
+ORIGIN
+        1 wyqwvpfyfw laaaafffpy liykhfgvgd lkpliqmlhn pivdegdqnc maekasmwlf
+       61 yklnvfmnen tifailtekh rlffivmlvk vlyliisila lyltd
 //
 ```

@@ -3,7 +3,7 @@
 #### Implemented in version 1.2
 
 ### Description
-Pull out the columns covered by specific features in annotated alignments. The function is very permissive, so if any sequence in the alignment matches a search pattern, all columns that are covered by that match will be included, even if the feature isn't present in other sequences.
+Pull out the columns covered by specific features in annotated alignments. The function is very inclusive, so if any sequence in the alignment matches a search pattern then all columns that are covered by that match will be returned, even if the feature isn't present in other sequences.
 
 ### Argument
 #### One or more search strings ( _regex_ )

@@ -9,7 +9,7 @@ Pull out the columns covered by specific features in annotated alignments. The f
 #### One or more search strings ( _regex_ )
 As many simple strings or [regular expressions](https://docs.python.org/3.4/library/re.html#regular-expression-syntax) as you want. To avoid issues with special characters, make a habit of adding 'single quotes' around the search terms.
 
-You can also include ranges that will grab all columns between two features. Use a colon between the search patters to extract a range (see [example 3](AB-Extract-feature-sequences#usage-example-4))
+You can also include ranges that will grab all columns between two features. Use a colon between the search patters to extract a range (see [example 4](AB-Extract-feature-sequences#usage-example-4))
 
 ### Example
 #### Input file: Panx_align.gb

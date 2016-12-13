@@ -89,28 +89,3 @@ ORIGIN
        61 ltdinqylfl ilwfaiifci acnclsvlfa ltkl
 //
 ```
-
-#### Usage example 3
-
-`$: sb Mle-Panxα12.gb -efs "TMD4"`
-
-#### Output
-```genbank
-LOCUS       Mle-Panxα12              0 aa                       UNK 01-JAN-1980
-DEFINITION  cDNA - ML25997a.
-ACCESSION   Mle-Panxα12
-VERSION     Mle-Panxα12
-KEYWORDS    .
-SOURCE      .
-  ORGANISM  .
-            .
-FEATURES             Location/Qualifiers
-     CDS             1..250
-                     /created_by="User"
-                     /label="ML25997a"
-     TMD1            28..48
-     TMD2            131..151
-     TMD3            215..235
-ORIGIN
-//
-```

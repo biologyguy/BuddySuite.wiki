@@ -64,7 +64,7 @@ ORIGIN
 
 #### Usage example 2
 
-`$: sb Mle-Panxα12.gb -efs "TMD*"`
+`$: sb Mle-Panxα12.gb -efs "TMD[1234]"`
 
 #### Output
 ```genbank

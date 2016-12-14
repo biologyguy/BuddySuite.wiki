@@ -36,3 +36,13 @@ With the exception of DatabaseBuddy, all BuddySuite modules are sub-divided into
 
 ##Dependencies
 There are a number of extra third-party programs you will need installed if you wish to run the entire test suite. These include things like RAxML for estimating phylogenetic trees and MAFFT for creating multiple sequence alignments. The list of these dependencies can be found in the [installation guide](https://github.com/biologyguy/BuddySuite/wiki/Installation-Guide#dependencies).
+
+##Release checklist
+1. Version should have been incremented in all four Buddy modules and setup.py following previous release, but check
+2. Update release date in four Buddy modules 
+3. Merge with master branch
+4. Run all unit tests locally
+5. Push to GitHub
+6. Wait until TravisCI completes without errors
+7. Run `./setup.py sdist`
+8. Increment version in all four Buddy modules and setup.py in develop or maintenance branch and push

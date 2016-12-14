@@ -45,4 +45,5 @@ There are a number of extra third-party programs you will need installed if you 
 5. Push to GitHub
 6. Wait until TravisCI completes without errors
 7. Run `./setup.py sdist upload -r https://pypi.python.org/pypi`
-8. Increment version in all four Buddy modules and setup.py in develop or maintenance branch and push
+8. Create a new release on GitHub
+9. Increment version in all four Buddy modules and setup.py in develop or maintenance branch and push

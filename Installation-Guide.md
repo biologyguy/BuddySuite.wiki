@@ -96,7 +96,7 @@ If there is a conflict, just select something else that makes sense to you.
 Some of the BuddySuite modules rely on optional third-party packages and tools to unlock all of their functionality. You do NOT need to install these unless you actually have use for them! The BuddySuite tools will let you know if/when you need to consider installing them. See below for a full listing of these extra programs.
 
 #### SeqBuddy
-Certain BLAST binaries (makeblastdb, blastcmd, blastp, and blastn) from the [NCBI C++ tool kit](http://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/). Download the binaries, make sure they are called makeblastdb, blastcmd, blastp, and blastn (or have aliases) and put them [somewhere in your PATH](https://quickleft.com/blog/command-line-tutorials-path/).
+Certain BLAST binaries (makeblastdb, blastcmd, blastp, and blastn) from the [NCBI C++ tool kit](http://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/). Download the binaries, make sure they are called makeblastdb, blastcmd, blastp, and blastn (or have aliases) and put them somewhere in your PATH ([see here for a great blog post on how to manage your PATH](https://quickleft.com/blog/command-line-tutorials-path/)).
 
 #### AlignBuddy
 The AlignBuddy [generate_alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Generate-alignment) function wraps the following third party alignment programs: 

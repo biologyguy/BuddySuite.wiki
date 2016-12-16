@@ -44,6 +44,10 @@ By chaining commands and tools using pipes, you can build sophisticated pipeline
 
 The previous sequence of commands uses SeqBuddy to [translate](https://github.com/biologyguy/BuddySuite/wiki/SB-Translate) DNA sequences into amino acid sequences; AlignBuddy to [generate a multiple sequence alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Generate-alignment) with ClustalOmega and then clean that alignment with the [gappy-out algorithm](https://github.com/biologyguy/BuddySuite/wiki/AB-TrimAl) (originally popularized by trimAl); and PhyloBuddy to [infer a phylogenetic tree](https://github.com/biologyguy/BuddySuite/wiki/PB-Generate-tree) with RAxML. The final tree is then converted to the nexus format with the -o (out\_format) flag and redirected to a file.
 
-Please note, you __cannot__ combine commands without the pipe character: `$: alb align.fa -ga -trm` would only do the alignment, and not the trimming.
+Please note, you __cannot__ combine commands without the pipe character: 
+
+`$: alb align.fa -ga -trm` 
+
+would only do the alignment, and not the trimming.
 
 For a complete listing of all the available BuddySuite functions, please refer to the appropriate [wiki pages](https://github.com/biologyguy/BuddySuite/wiki).

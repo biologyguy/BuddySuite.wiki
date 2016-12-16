@@ -1,7 +1,7 @@
 ## --live_shell, -ls
 
 ### Description
-Launch a new DatabaseBuddy live shell session. Within the live shell, use the 'help' keyword on its own to get a list of available keywords, and then 'help <keyword>' to display detailed documentation on the given keyword.
+Launch a new DatabaseBuddy live shell session. Within the live shell, use the 'help' keyword on its own to get a list of available keywords, and then 'help \<keyword\>' to display detailed documentation on the given keyword.
 
 Tab completion is implemented in the shell, as is history using the up and down keys. Hopefully this won't happen, but if the shell crashes your work will be saved to a file starting with 'DbSessionDump_tmp'. You can reload the data in this session with the 'load' command once you relaunch the shell.
 

@@ -1,22 +1,29 @@
 ## --generate_tree, -gt
 
 ### Description
-Unlike the other tools in PhyloBuddy, 'generate_tree' takes an _alignment_ as input and requires that AlignBuddy is installed on your system. AlignBuddy and PhyloBuddy will do the necessary preprocessing of your alignment so it can be used by the inference software selected. Any new trees generated will be output in Newick format by default, but the -o flag can be used to override this behavior. 
+Generate a phylogenetic tree using third party inference tools. Basic default parameters are built into the wrapper for 'quick-and-dirty' trees with any of the supported tools, or you can specify further parameters as desired. Unlike the other tools in PhyloBuddy, 'generate_tree' takes an _alignment_ as input and will do the necessary preprocessing so it can be used by the inference software selected. Any new trees generated will be output in Newick format by default, but the -o flag can be used to override this behavior. 
 
-Most inference tools write temporary and support files, all of which are discarded by generate_tree once the run is complete unless you specifically choose to save them with the -k flag.
+As the job runs, any output the tool normally generates will be streamed to stderr for your reference (suppressible with the '-q' flag). If the tool generates files as part of its normal operation, these are sent to a temporary directory and deleted once AlignBuddy finishes the job. To save these files, specify a directory with the '-k' flag ([example 2](AB-Generate-alignment#usage-example-2)).
  
 #### Inference tools currently supported 
-Note that these programs are not bundled with BuddySuite, so you are responsible for getting them correctly installed and into your $PATH. Older versions of the tools may work but are currently untested.
-* [RAxML V.8+](http://sco.h-its.org/exelixis/web/software/raxml/index.html)
-* [PHYML 20120412](http://www.atgc-montpellier.fr/phyml/versions.php)
+The alignment programs listed below are currently supported by PhyloBuddy. The default binary names that PhyloBuddy will search for in your PATH are the exact names listed below, except all in lower case (e.g., 'raxml', instead of 'RAxML'). If your version of the software has a different name, explicitly set it with the [--tool flag](PB-Generate-tree#tool--str-).
+
+*Program*
+--------
 * [FastTree V.2+](http://www.microbesonline.org/fasttree/#Install)
+* [PHYML 20120412](http://www.atgc-montpellier.fr/phyml/versions.php)
+* [RAxML V.8+](http://sco.h-its.org/exelixis/web/software/raxml/index.html)
+
+Note that the binaries for these programs are not included with the BuddySuite, so must be installed separately. Let us know you are regularly using a non-supported tool, because we can probably start supporting you!
 
 ### Arguments
-#### Inference tool ( {_raxml_ \| _phyml_ \| _fasttree_} )
-**Optional**. The program PhyloBuddy uses to generate your new tree(s). Note that the program name must be exactly as written above (make a [symbolic link](http://www.cyberciti.biz/faq/unix-creating-symbolic-link-ln-command/) if necessary). If no value is provided, then generate_tree will search your system for each in order, creating a tree with the first program found.
+While optional, the 'Tool' argument must be present if using the 'Arguments' argument. They must also be in order.  
+
+#### Inference tool ( _str_ )
+**Optional**. If not set, PhyloBuddy will try to find an inference program on your system and will execute the first one it detects. Otherwise, specify the name of the tree building tool you wish to run; the actual name is not important, as PhyloBuddy will determine which program you are calling automatically.
 
 #### Program specific parameters ( _str_ )
-**Optional**. There are many optional parameters that each of these inference tools may accept (see their documentation for details). PhyloBuddy will provide the necessary number of default arguments to ensure the program runs (e.g., evolutionary model), but these may not be the most appropriate for your data set and should only be used for 'quick-and-dirty' analyses. 
+**Optional**. There are many optional parameters that each inference tool may accept (see their documentation for details). This argument injects further commands into the final call that PhyloBuddy makes to the wrapped program. It can only be used if an inference tool is specified as the first argument, and make sure to enclose all additional tool specific arguments in double quotes (so PhyloBuddy doesn't try to interpret them itself). See [example 3](PB-Generate-tree#usage-example-3) for a demonstration of the proper syntax.  
 
 ### Examples
 #### Input file: Mnemiopsis.nex
@@ -40,7 +47,9 @@ Note that these programs are not bundled with BuddySuite, so you are responsible
     (('Mle-Panxα9':0.3059348496381305,('Mle-Panxα11':0.2598946477760956,'Mle-Panxα3':0.5755107707842939):0.09758742685282855):0.25355092098261167,'Mle-Panxα2':1.2066740495820707,'Mle-Panxα6':0.19944740625275767):0.0;
 
 #### Usage example 2
-`$: pb Mnemiopsis.nex -gt phyml -o nexus`
+Change the output format to 'nexus' with the `-o` flag and keep all temporary files with the `-k` flag.
+ 
+`$: pb Mnemiopsis.nex -gt phyml -o nexus -k ~/trees`
 
 #### Output 
 ```nexus
@@ -61,7 +70,13 @@ BEGIN TREES;
     TREE 1 = ('Mle-Panxα6':0.18789485,'Mle-Panxα2':1.19857441,('Mle-Panxα9':0.31054892,('Mle-Panxα11':0.26525421,'Mle-Panxα3':0.59025685)0.648000:0.08613268)0.841000:0.2564462);
 END;
 ```
-    
+
+A new directory was also created:
+```bash
+$: ls ~/trees
+>>> pb_input.aln   pb_input.aln_phyml_stats    pb_input.aln_phyml_tree
+```
+ 
 #### Usage example 3
 `$: pb Mnemiopsis.nex -gt raxml '-m GTRCAT -p 112358'`
 

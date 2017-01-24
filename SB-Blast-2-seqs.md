@@ -3,6 +3,8 @@
 ### Description
 Perform an all-by-all blast among sequences, using the blast2seq method. The results are returned as a tab delimited list of the top hit from each sequence pair (if any), and the headings include %ID, hit length, E-value, and bit-score. No sequences are returned.
 
+NOTE: This tool depends on the blastp or blastn binary (depending on input) being [present in your system PATH](https://github.com/biologyguy/BuddySuite/wiki/Installation-Guide#optional-dependencies).
+
 ### Example
 #### Input file: Drosophila.nex
     #NEXUS

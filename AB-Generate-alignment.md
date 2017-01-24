@@ -5,7 +5,7 @@ Generate a multiple sequence alignment using third party alignment tools. Basic 
 
 As the job runs, any output the tool normally generates will be streamed to stderr for your reference (suppressible with the '-q' flag). If the tool generates files as part of its normal operation, these are sent to a temporary directory and deleted once AlignBuddy finishes the job. To save these files, specify a directory with the '-k' flag ([example 3](AB-Generate-alignment#usage-example-3)).
 
-### Supported Tools 
+#### Alignment tools currently supported 
 The alignment programs listed below are currently supported by AlignBuddy. The default binary names that AlignBuddy will search for in your PATH are the exact names listed below, except all in lower case (e.g., 'mafft', instead of 'MAFFT'). If your version of the software has a different name, explicitly set it with the [--tool flag](AB-Generate-alignment#tool--str-).
 
 *Program*
@@ -17,16 +17,16 @@ The alignment programs listed below are currently supported by AlignBuddy. The d
 * [PAGAN](http://wasabiapp.org/software/pagan/pagan_installation/)  
 * [PRANK](http://wasabiapp.org/software/prank/prank_installation/)  
 
-The binaries for these programs are not included with the BuddySuite, so must be installed separately. Let us know you are regularly using a non-supported tool, because we can probably start supporting you!
+Note that the binaries for these programs are not included with the BuddySuite, so must be installed separately. Let us know you are regularly using a non-supported tool, because we can probably start supporting you!
 
 ### Arguments
 While optional, the 'Tool' argument must be present if using the 'Arguments' argument. They must also be in order.  
  
-#### Tool ( _str_ )
-**Optional**. If not set, AlignBuddy will try to find an alignment program on your system and will execute the first one it detects. Otherwise, specify the name of the alignment tool you wish to run. 
+#### Alignment tool ( _str_ )
+**Optional**. If not set, AlignBuddy will try to find an alignment program on your system and will execute the first one it detects. Otherwise, specify the name of the alignment tool you wish to run; the actual name is not important, as AlignBuddy will determine which program you are calling automatically.
 
-#### Additional arguments ( _str_ )
-**Optional**. This injects further commands into the final call that AlignBuddy makes to the alignment program. It can only be used if an alignment tool is specified as the first argument, and make sure to enclose all additional tool specific arguments in double quotes (so AlignBuddy doesn't try to interpret them itself). See [example 2](AB-Generate-alignment#usage-example-2) for a demonstration of the proper syntax.
+#### Program specific parameters ( _str_ )
+**Optional**. There are many optional parameters that each alignment tool may accept (see their documentation for details). This argument injects further commands into the final call that AlignBuddy makes to the wrapped program. It can only be used if an alignment tool is specified as the first argument, and make sure to enclose all additional tool specific arguments in double quotes (so AlignBuddy doesn't try to interpret them itself). See [example 2](AB-Generate-alignment#usage-example-2) for a demonstration of the proper syntax.
 
 ### Examples
 #### Input file: Mnemiopsis_Panxs.gb

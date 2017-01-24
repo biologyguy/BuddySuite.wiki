@@ -15,7 +15,7 @@ The alignment programs listed below are currently supported by AlignBuddy. The d
 * [PAGAN](http://wasabiapp.org/software/pagan/pagan_installation/)  
 * [PRANK](http://wasabiapp.org/software/prank/prank_installation/)  
 
-Note that the binaries for these programs are not included with the BuddySuite, so they must be installed separately. Let us know you are regularly using a non-supported tool, because we can probably start supporting you!
+Note that the binaries for these programs are not included with the BuddySuite, so they must be installed separately. Let us know if you are regularly using a non-supported tool, because we can probably start supporting you!
 
 ### Arguments
 #### Alignment tool ( _str_ )

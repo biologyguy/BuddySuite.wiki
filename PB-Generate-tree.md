@@ -3,24 +3,20 @@
 ### Description
 Generate a phylogenetic tree using third party inference tools. Basic default parameters are built into the wrapper for 'quick-and-dirty' trees with any of the supported tools, or you can specify further parameters as desired. Unlike the other tools in PhyloBuddy, 'generate_tree' takes an _alignment_ as input and will do the necessary preprocessing so it can be used by the inference software selected. Any new trees generated will be output in Newick format by default, but the -o flag can be used to override this behavior. 
 
-As the job runs, any output the tool normally generates will be streamed to stderr for your reference (suppressible with the '-q' flag). If the tool generates files as part of its normal operation, these are sent to a temporary directory and deleted once AlignBuddy finishes the job. To save these files, specify a directory with the '-k' flag ([example 2](AB-Generate-alignment#usage-example-2)).
+As the job runs, any output the tool normally generates will be streamed to stderr for your reference (suppressible with the '-q' flag). If the program generates files as part of its normal operation, these are sent to a temporary directory and deleted once PhyloBuddy finishes the job. To save these files, specify a directory with the '-k' flag ([example 2](PB-Generate-tree#usage-example-2)).
  
 ### Inference tools currently supported 
-The alignment programs listed below are currently supported by PhyloBuddy. The default binary names that PhyloBuddy will search for in your PATH are the exact names listed below, except all in lower case (e.g., 'raxml', instead of 'RAxML'). If your version of the software has a different name, explicitly set it with the [--tool flag](PB-Generate-tree#tool--str-).
+The alignment programs listed below are currently supported by PhyloBuddy. The default binary names that PhyloBuddy will search for in your PATH are the exact names listed below, except all in lower case (e.g., 'raxml', instead of 'RAxML'). If your version of the software has a different name, explicitly set it as the [first positional argument](PB-Generate-tree#tool--str-).
 
-Programs
---------
-* [FastTree V.2+](http://www.microbesonline.org/fasttree/#Install)
-* [PHYML 20120412](http://www.atgc-montpellier.fr/phyml/versions.php)
-* [RAxML V.8+](http://sco.h-its.org/exelixis/web/software/raxml/index.html)
+* [FastTree](http://www.microbesonline.org/fasttree/#Install)
+* [PHYML](http://www.atgc-montpellier.fr/phyml/versions.php)
+* [RAxML](http://sco.h-its.org/exelixis/web/software/raxml/index.html)
 
-Note that the binaries for these programs are not included with the BuddySuite, so must be installed separately. Let us know you are regularly using a non-supported tool, because we can probably start supporting you!
+Note that the binaries for these programs are not included with the BuddySuite, so they must be installed separately. Let us know you are regularly using a non-supported tool, because we can probably start supporting you!
 
 ### Arguments
-While optional, the 'Tool' argument must be present if using the 'Arguments' argument. They must also be in order.  
-
 #### Inference tool ( _str_ )
-**Optional**. If not set, PhyloBuddy will try to find an inference program on your system and will execute the first one it detects. Otherwise, specify the name of the tree building tool you wish to run; the actual name is not important, as PhyloBuddy will determine which program you are calling automatically.
+**Optional**. If not set, PhyloBuddy will try to find an inference program on your system and will execute the first one it detects. Otherwise, specify the name of a tree building tool in your PATH or the path to the binary on your system; the actual name of the program is not important, as PhyloBuddy will determine which program you are calling automatically.
 
 #### Program specific parameters ( _str_ )
 **Optional**. There are many optional parameters that each inference tool may accept (see their documentation for details). This argument injects further commands into the final call that PhyloBuddy makes to the wrapped program. It can only be used if an inference tool is specified as the first argument, and make sure to enclose all additional tool specific arguments in double quotes (so PhyloBuddy doesn't try to interpret them itself). See [example 3](PB-Generate-tree#usage-example-3) for a demonstration of the proper syntax.  

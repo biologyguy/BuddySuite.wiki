@@ -103,18 +103,18 @@ Four BLAST binaries (makeblastdb, blastcmd, blastp, and blastn) from the [NCBI C
 #### AlignBuddy
 The AlignBuddy [generate_alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Generate-alignment) function wraps the following third party alignment programs: 
 
+- [Clustal Omega](http://www.clustal.org/omega/)
+- [ClustalW2](http://www.clustal.org/clustal2/)
+- [MAFFT](http://mafft.cbrc.jp/alignment/software/)
+- [MUSCLE](http://www.drive5.com/muscle/)
 - [PAGAN](http://wasabiapp.org/software/pagan/)
 - [PRANK](http://wasabiapp.org/software/prank/)
-- [MAFFT](http://mafft.cbrc.jp/alignment/software/)
-- [ClustalW2](http://www.clustal.org/clustal2/)
-- [Clustal Omega](http://www.clustal.org/omega/)
-- [MUSCLE](http://www.drive5.com/muscle/)
 
 #### PhyloBuddy
 The PhyloBuddy [generate_tree](https://github.com/biologyguy/BuddySuite/wiki/PB-Generate-tree) function wraps the following phylogenetic inference packages:
 
-- [RAxML](http://sco.h-its.org/exelixis/web/software/raxml/index.html)
-- [PhyML](http://www.atgc-montpellier.fr/phyml/binaries.php)
 - [FastTree](http://www.microbesonline.org/fasttree/)
+- [PhyML](http://www.atgc-montpellier.fr/phyml/binaries.php)
+- [RAxML](http://sco.h-its.org/exelixis/web/software/raxml/index.html)
 
 NOTE: The program names for alignment and tree inference is flexible. While AlignBuddy and PhyloBuddy will search your system for a set list of common names, you are free to explicitly pass in an arbitrary program name to the generate_alignment and generate_tree functions, which will then automatically detect what program it actually being called.

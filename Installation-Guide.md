@@ -93,10 +93,12 @@ alias db="databasebuddy"
 If there is a conflict, just select something else that makes sense to you.
 
 ## Optional dependencies
-Some of the BuddySuite modules rely on optional third-party packages and tools to unlock all of their functionality. You do NOT need to install these unless you actually have use for them! The BuddySuite tools will let you know if/when you need to consider installing them. See below for a full listing of these extra programs.
+Some of the BuddySuite modules rely on optional third-party packages and tools to unlock all of their functionality. You do NOT need to install these unless you actually have use for them! The BuddySuite tools will let you know if/when they should be installed. Note that any third-party dependencies MUST be placed somewhere in your PATH, such as `/usr/local/bin` on UNIX machines ([see here for a great blog post on how to manage your PATH](https://quickleft.com/blog/command-line-tutorials-path/)).
+
+Below is a full listing of these extra programs.
 
 #### SeqBuddy
-Certain BLAST binaries (makeblastdb, blastcmd, blastp, and blastn) from the [NCBI C++ tool kit](http://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/). Download the binaries, make sure they are called makeblastdb, blastcmd, blastp, and blastn (or have aliases) and put them somewhere in your PATH, such as `/usr/local/bin` on UNIX machines ([see here for a great blog post on how to manage your PATH](https://quickleft.com/blog/command-line-tutorials-path/)).
+Four BLAST binaries (makeblastdb, blastcmd, blastp, and blastn) from the [NCBI C++ tool kit](http://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/). The names of these programs in your PATH must be exact for SeqBuddy to recognize them.
 
 #### AlignBuddy
 The AlignBuddy [generate_alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Generate-alignment) function wraps the following third party alignment programs: 
@@ -114,3 +116,5 @@ The PhyloBuddy [generate_tree](https://github.com/biologyguy/BuddySuite/wiki/PB-
 - [RAxML](http://sco.h-its.org/exelixis/web/software/raxml/index.html)
 - [PhyML](http://www.atgc-montpellier.fr/phyml/binaries.php)
 - [FastTree](http://www.microbesonline.org/fasttree/)
+
+NOTE: The program names for alignment and tree inference is flexible. While AlignBuddy and PhyloBuddy will search your system for a set list of common names, you are free to explicitly pass in an arbitrary program name to the generate_alignment and generate_tree functions, which will then automatically detect what program it actually being called.

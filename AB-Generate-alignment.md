@@ -3,13 +3,11 @@
 ### Description
 Generate a multiple sequence alignment using third party alignment tools. Basic default parameters are built into the wrapper for 'quick-and-dirty' alignments with any of the supported tools, or you can specify further parameters as desired. All necessary format conversions are handled by AlignBuddy and the output will be returned in the same format as the input (unless over-ridden with the -o flag, as is normal). This is particularly useful if aligning sequences in a richly annotated format like GenBank, as the annotations are re-mapped back onto the new alignment at the end of the job.
 
-As the job runs, any output the tool normally generates will be streamed to stderr for your reference (suppressible with the '-q' flag). If the tool generates files as part of its normal operation, these are sent to a temporary directory and deleted once AlignBuddy finishes the job. To save these files, specify a directory with the '-k' flag ([example 3](AB-Generate-alignment#usage-example-3)).
+As the job runs, any output the tool normally generates will be streamed to stderr for your reference (suppressible with the '-q' flag). If the program generates files as part of its normal operation, these are sent to a temporary directory and deleted once AlignBuddy finishes the job. To save these files, specify a directory with the '-k' flag ([example 3](AB-Generate-alignment#usage-example-3)).
 
 ### Alignment tools currently supported 
-The alignment programs listed below are currently supported by AlignBuddy. The default binary names that AlignBuddy will search for in your PATH are the exact names listed below, except all in lower case (e.g., 'mafft', instead of 'MAFFT'). If your version of the software has a different name, explicitly set it with the [--tool flag](AB-Generate-alignment#tool--str-).
+The alignment programs listed below are currently supported by AlignBuddy. The default binary names that AlignBuddy will search for in your PATH are the exact names listed below, except all in lower case (e.g., 'mafft', instead of 'MAFFT'). If your version of the software has a different name, explicitly set it as the [first positional argument](AB-Generate-alignment#tool--str-).
 
-Programs
------- 
 * [ClustalOmega](http://www.clustal.org/omega/#Download)  
 * [ClustalW2](http://www.clustal.org/clustal2/#Download)  
 * [MAFFT](http://mafft.cbrc.jp/alignment/software/)  
@@ -17,13 +15,11 @@ Programs
 * [PAGAN](http://wasabiapp.org/software/pagan/pagan_installation/)  
 * [PRANK](http://wasabiapp.org/software/prank/prank_installation/)  
 
-Note that the binaries for these programs are not included with the BuddySuite, so must be installed separately. Let us know you are regularly using a non-supported tool, because we can probably start supporting you!
+Note that the binaries for these programs are not included with the BuddySuite, so they must be installed separately. Let us know you are regularly using a non-supported tool, because we can probably start supporting you!
 
 ### Arguments
-While optional, the 'Tool' argument must be present if using the 'Arguments' argument. They must also be in order.  
- 
 #### Alignment tool ( _str_ )
-**Optional**. If not set, AlignBuddy will try to find an alignment program on your system and will execute the first one it detects. Otherwise, specify the name of the alignment tool you wish to run; the actual name is not important, as AlignBuddy will determine which program you are calling automatically.
+**Optional**. If not set, AlignBuddy will try to find an alignment program on your system and will execute the first one it detects. Otherwise, specify the name of the alignment tool in your PATH or the path to the binary on your system; the actual name of the program is not important, as AlignBuddy will determine which program you are calling automatically.
 
 #### Program specific parameters ( _str_ )
 **Optional**. There are many optional parameters that each alignment tool may accept (see their documentation for details). This argument injects further commands into the final call that AlignBuddy makes to the wrapped program. It can only be used if an alignment tool is specified as the first argument, and make sure to enclose all additional tool specific arguments in double quotes (so AlignBuddy doesn't try to interpret them itself). See [example 2](AB-Generate-alignment#usage-example-2) for a demonstration of the proper syntax.

@@ -5,10 +5,10 @@ Generate a multiple sequence alignment using third party alignment tools. Basic 
 
 As the job runs, any output the tool normally generates will be streamed to stderr for your reference (suppressible with the '-q' flag). If the tool generates files as part of its normal operation, these are sent to a temporary directory and deleted once AlignBuddy finishes the job. To save these files, specify a directory with the '-k' flag ([example 3](AB-Generate-alignment#usage-example-3)).
 
-#### Alignment tools currently supported 
+### Alignment tools currently supported 
 The alignment programs listed below are currently supported by AlignBuddy. The default binary names that AlignBuddy will search for in your PATH are the exact names listed below, except all in lower case (e.g., 'mafft', instead of 'MAFFT'). If your version of the software has a different name, explicitly set it with the [--tool flag](AB-Generate-alignment#tool--str-).
 
-*Program*
+Programs
 ------ 
 * [ClustalOmega](http://www.clustal.org/omega/#Download)  
 * [ClustalW2](http://www.clustal.org/clustal2/#Download)  

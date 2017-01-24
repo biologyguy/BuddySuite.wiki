@@ -5,16 +5,16 @@ Modify record identifiers by searching for simple strings or more complex [regul
 
 ### Arguments
 #### Query ( _regex_ )
-The query is a regular expression that searches inside every ID for any sub-string matches. Only the part that is matched will be replaced, not the entire ID. If you would like to match the entire ID, prefix the search with `^` and suffix with `$`; these are the 'start of string' and 'end of string' identifiers, respectively ([see example 3](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs#usage-example-3)). 
+The query is a regular expression that searches inside every ID for any sub-string matches. Only the part that is matched will be replaced, not the entire ID. If you would like to match the entire ID, prefix the search with `^` and suffix with `$`; these are the 'start of string' and 'end of string' identifiers, respectively ([see example 3](SB-Rename-IDs#usage-example-3)). 
 
 #### Substitution ( _str_ )
-All matches to the query will be replaced with this exact string. If you want to retain part of the query in the substitution, you can do so by enclosing the proper part of the query in parentheses () and then using a back slash followed by a number (e.g., \1). Use '\1' for the first set of parentheses, '\2' for the second, etc ([see example 4](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs#usage-example-4)). 
+All matches to the query will be replaced with this exact string. If you want to retain part of the query in the substitution, you can do so by enclosing the proper part of the query in parentheses () and then using a back slash followed by a number (e.g., \1). Use '\1' for the first set of parentheses, '\2' for the second, etc ([see example 4](SB-Rename-IDs#usage-example-4)). 
 
 #### Max replacements ( _int_ )
-**Optional**. If a pattern is present in the IDs more than once but only some of those matches should be replaced, set a maximum number of replacements ([see example 5](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs#usage-example-5)). The default is '0', which corresponds to 'all'. To match/replace from right-to-left, instead of left-to-right, provide a negative number ([see example 6](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs#usage-example-6)).
+**Optional**. If a pattern is present in the IDs more than once but only some of those matches should be replaced, set a maximum number of replacements ([see example 5](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs#usage-example-5)). The default is '0', which corresponds to 'all'. To match/replace from right-to-left, instead of left-to-right, provide a negative number ([see example 6](SB-Rename-IDs#usage-example-6)).
 
 #### Store old ID ( _'store'_ )
-**Optional**. Keep a copy of the original ID in the definition/description line. Include the exact string 'store' after the query and substitution strings to turn on this option ([see example 7](https://github.com/biologyguy/BuddySuite/wiki/SB-Rename-IDs#usage-example-7)).
+**Optional**. Keep a copy of the original ID in the definition/description line. Include the exact string 'store' after the query and substitution strings to turn on this option ([see example 7](SB-Rename-IDs#usage-example-7)).
 
 ### Examples
 #### Input file: C-terms.fa

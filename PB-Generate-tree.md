@@ -74,6 +74,8 @@ $: ls ~/trees
 ```
  
 #### Usage example 3
+Pass in extra parameters to further refine your tree.
+
 `$: pb Mnemiopsis.nex -gt raxml '-m GTRCAT -p 112358'`
 
 #### Output 

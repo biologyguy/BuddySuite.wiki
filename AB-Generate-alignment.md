@@ -3,7 +3,7 @@
 ### Description
 Generate a multiple sequence alignment using third party alignment tools. Basic default parameters are built into the wrapper for 'quick-and-dirty' alignments with any of the supported tools, or you can specify further parameters as desired. All necessary format conversions are handled by AlignBuddy and the output will be returned in the same format as the input (unless over-ridden with the -o flag, as is normal). This is particularly useful if aligning sequences in a richly annotated format like GenBank, as the annotations are re-mapped back onto the new alignment at the end of the job.
 
-As the job runs, any output the tool normally generates will be streamed to stderr for your reference (suppressible with the '-q' flag). If the program generates files as part of its normal operation, these are sent to a temporary directory and deleted once AlignBuddy finishes the job. To save these files, specify a directory with the '-k' flag ([example 3](AB-Generate-alignment#usage-example-3)).
+As the job runs, any output the tool normally generates will be streamed to stderr for your reference (suppressible with the '-q' flag). If the program generates files as part of its normal operation, these are sent to a temporary directory and deleted once AlignBuddy finishes the job. To save these files, specify a directory with the '-k' flag ([example 4](AB-Generate-alignment#usage-example-4)).
 
 ### Alignment tools currently supported 
 The alignment programs listed below are currently supported by AlignBuddy. The default binary names that AlignBuddy will search for in your PATH are the exact names listed below, except all in lower case (e.g., 'mafft', instead of 'MAFFT'). If your version of the software has a different name or is not in your system PATH, explicitly set the name or path as the [first positional argument](AB-Generate-alignment#alignment-tool--str-).
@@ -255,7 +255,7 @@ ORIGIN
 ```
 
 #### Usage example 2
-Specify a specific version of RAxML not in your system PATH
+Specify a specific version of PRANK not in your system PATH
 
 `$: alb Mnemiopsis_Panxs.gb -ga /path/to/prank_v140603 -o fasta`
 
@@ -325,8 +325,9 @@ MLLLGSLGTIKNLSIFKDLSLDDWLDQMNRTFMFLLLCFMGTIVAVSQYTGKNISCDGFT
 KF--GEDFSQDYCWTQGLYTIKEAYDLPESQIPYPGIIPENVPACREHALKNGGKIVCPP
 EDQVKPLTRARHLWYQWIPFYFWVIAPVFYLPYMFVKRMGLDRMKPLLKIMSDYYHCTTE
 TPSEEIIVKCADWVY---NSIVDRL
+```
 
-#### Usage example 2
+#### Usage example 3
 Pass in extra parameters to further refine your alignment.  
 
 `$: alb Mnemiopsis_Panxs.gb -ga clustalomega "--iter=2" -o clustal`
@@ -387,7 +388,7 @@ Mle-Panxα6                          FIQEK
 Mle-Panxα5                          YS---
 ```                                                                
 
-#### Usage example 3
+#### Usage example 4
 Keep all temporary files  
 
 `$: alb Mnemiopsis_Panxs.gb -ga clustalw2 -o phylip-sequential -k ~/alignment_files`

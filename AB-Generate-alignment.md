@@ -253,7 +253,79 @@ ORIGIN
       181 npltrdeeel ealldkaars lrlrldiys- --
 //
 ```
-    
+
+#### Usage example 2
+Specify a specific version of RAxML not in your system PATH
+
+`$: alb Mnemiopsis_Panxs.gb -ga /path/to/prank_v140603 -o fasta`
+
+#### Output
+```
+-----------------
+ PRANK v.140603:
+-----------------
+
+Input for the analysis
+ - aligning sequences in '/Volumes/Zippy/.sysTemp/tmpfn_qudo0/tmp.fa'
+ - using inferred alignment guide tree
+ - option '+F' is not used; it can be enabled with '+F'
+ - external tools available:
+    MAFFT for initial alignment
+    Exonerate for alignment anchoring
+    BppAncestor for ancestral state reconstruction
+
+Warning: sequence names changed.
+
+
+Generating multiple alignment: iteration 1.
+#3#(3/3): 97% aligned
+Alignment score: 341
+
+Generating multiple alignment: iteration 2.
+#3#(3/3): 97% aligned
+Alignment score: 343
+
+Generating multiple alignment: iteration 3.
+#3#(3/3): 99% computed
+Alignment score: 343
+
+Generating multiple alignment: iteration 4.
+#3#(3/3): 99% computed
+Alignment score: 343
+
+Generating multiple alignment: iteration 5.
+#3#(3/3): 99% computed
+Alignment score: 343
+
+
+Writing
+ - alignment to '/Volumes/Zippy/.sysTemp/tmpfn_qudo0/result.best.fas'
+
+Analysis done. Total time 5s
+
+Returning to AlignBuddy...
+
+>Mle-Panxα5_cDNA_-_ML223536a.
+-MIYWVWAVFKRMAPFKVVTLDDRWDQMNRSFMMPLTMSFAYLIDYGIIAGSTIKCTGFE
+DSFRSEAFVDEYCWTQGIYTLREAYDLENTKIPYPGIIPEGFPNCMPYERWDGMKVECPK
+EEQYLKPTRVYHLYYQHIQLYFWLVCTLFYLPYMVGICLGFNYTKPLINLLHNPLT-RDE
+EELEALLDKAARSLRLRLDIY---S
+>Mle-Panxα4_cDNA_and_genomic_-_ML129317a.
+-MVIELLAGYKGLSPFKDATVDDSWDQINRCYVFIAMVVMGAVTTMRQYSGTLIACDGFT
+KF--HPQFAEDYCWSIGMYTVREAYDLPSSMVAYPGVIPWDMPACVPRLLKNGTRTKCGS
+EKDVMPSEKIYHLWYQWASFYFWIVAILYYAPYIMFKQLGGGEYKPLIKLLCLASG-SPE
+QQMQDIQERVVKWLFFRFKTYIFA-
+>Mle-Panxα6_cDNA_-_ML25993a.
+-MLLEILANFKGATPFKEIVLDDKWDQINRCYMFLLCVIFGTVVTFRQYTGGIIACDGLT
+KF--SAAFAEDYCWTQGLYTIKEAYDIVDNSLPYPGLLPEDAPPCLSRRLVSGGRIECPP
+ADLYLEPTRVHHTWYQWIPFYFWVISIAFIGPYIVYKQLGVNELKPILAMLHNPVD-GDD
+VTKDQIS-KVSRWLAIKLNIFIQEK
+>Mle-Panxα3_cDNA_-_ML036514a.
+MLLLGSLGTIKNLSIFKDLSLDDWLDQMNRTFMFLLLCFMGTIVAVSQYTGKNISCDGFT
+KF--GEDFSQDYCWTQGLYTIKEAYDLPESQIPYPGIIPENVPACREHALKNGGKIVCPP
+EDQVKPLTRARHLWYQWIPFYFWVIAPVFYLPYMFVKRMGLDRMKPLLKIMSDYYHCTTE
+TPSEEIIVKCADWVY---NSIVDRL
+
 #### Usage example 2
 Pass in extra parameters to further refine your alignment.  
 

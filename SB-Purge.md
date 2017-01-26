@@ -5,6 +5,8 @@ Minimize a set of sequences by replacing groups of highly similar sequences with
 
 The 'purged' sequence set is returned, as is a mapping of all sequences that have been removed (unless the -q flag is passed in). The mapping consists of each retained sequence ID, followed by the sequences that have been deleted because they match the retained sequence with a bit-score above the indicated threshold.  
 
+NOTE: This tool depends on the blastp or blastn binary (depending on input) being [present in your system PATH](https://github.com/biologyguy/BuddySuite/wiki/Installation-Guide#optional-dependencies).
+
 ### Argument
 #### Max bit score ( _int_ )
 An integer specifying the maximum bit score threshold for inclusion in the purged sequence set (i.e., smaller values retain fewer sequences).

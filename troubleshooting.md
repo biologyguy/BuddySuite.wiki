@@ -1,4 +1,4 @@
-If you have had trouble with the [installation instructions](Installation-Guide), hopefully there are some solutions for your here. The assumption is that you have tried to run `$: pip install buddysuite`, and something crashed. Look through your crash traceback and try to match it up with the headings below.
+If you have had trouble with the [installation instructions](Installation-Guide), hopefully there are some solutions for your here. The assumption is that you have tried to run `$: pip install buddysuite`, and something crashed. Look through your crash traceback and try to match it up with the headings below. If you try these fixes and things are still not working, please let us know in the issue tracker.
 
 # lib/python2
 If the word 'python2' shows up anywhere in your traceback, an old version of python is almost certainly your system default. Try the following:
@@ -53,3 +53,12 @@ export LANG=en_US.UTF-8
 ```
 
 Restart the terminal and you should be good to go.
+
+# Incorrect version of package X when using setup.py
+If you are attempting to build BuddySuite directly with setup.py, and the following command fails:
+
+```
+$: python3 setup.py install clean
+```
+
+Try running it a second time.

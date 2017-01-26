@@ -27,6 +27,8 @@ The BLAST programs have a large number of optional parameters, however, and thes
 
 
 ### Examples
+In the following examples, an assembled transcriptome from the millipede species _Abacion magnum_ is being searched for pannexin sequences, using the known _Drosophila_ sequences as a query.
+
 #### Input file: Drosophila.nex
 ```nexus
 #NEXUS

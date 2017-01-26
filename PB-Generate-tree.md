@@ -6,7 +6,7 @@ Generate a phylogenetic tree using third party inference tools. Basic default pa
 As the job runs, any output the tool normally generates will be streamed to stderr for your reference (suppressible with the '-q' flag). If the program generates files as part of its normal operation, these are sent to a temporary directory and deleted once PhyloBuddy finishes the job. To save these files, specify a directory with the '-k' flag ([example 2](PB-Generate-tree#usage-example-2)).
  
 ### Inference tools currently supported 
-The alignment programs listed below are currently supported by PhyloBuddy. The default binary names that PhyloBuddy will search for in your PATH are the exact names listed below, except all in lower case (e.g., 'raxml', instead of 'RAxML'). If your version of the software has a different name, explicitly set it as the [first positional argument](PB-Generate-tree#inference-tool--str-).
+The alignment programs listed below are currently supported by PhyloBuddy. The default binary names that PhyloBuddy will search for in your PATH are the exact names listed below, except all in lower case (e.g., 'raxml', instead of 'RAxML'). If your version of the software has a different name or is not in your system PATH, explicitly set the name or path as the [first positional argument](PB-Generate-tree#inference-tool--str-).
 
 * [FastTree](http://www.microbesonline.org/fasttree/#Install)
 * [PHYML](http://www.atgc-montpellier.fr/phyml/versions.php)

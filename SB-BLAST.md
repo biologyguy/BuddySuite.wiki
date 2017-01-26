@@ -103,7 +103,7 @@ ETAESNNP*
 ```
 
 #### Usage example 2
-Search a plain sequence files for blast matches (note that 'Abacion_magnum.fa' contains thousands of sequences, so is not provided).
+Search a plain sequence file for blast matches (note that 'Abacion_magnum.fa' contains thousands of sequences, so is not provided here).
 
 `$: sb Drosophila.nex -bl /path/to/Abacion_magnum.fa` 
 

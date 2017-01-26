@@ -23,7 +23,7 @@ SeqBuddy calls blastn/p with the following parameters:
 $: blastn -db database -query in_file.fa -out temp.txt -num_threads 4 -evalue 0.01 -outfmt 6
 ```
 
-The BLAST programs have a large number of optional parameters, however, and these can be injected into the command used by SeqBuddy. The only commands that you can not change are "db", "query", "subject", "out", and "outfmt"; otherwise, pass all parameters in as a single double-quote enclosed argument ([see example 2](SB-BLAST#usage-example-3))
+The BLAST programs have a large number of optional parameters, however, and these can be injected into the command used by SeqBuddy. The only commands that you can not change are "db", "query", "subject", "out", and "outfmt"; otherwise, pass all parameters in as a single double-quote enclosed argument ([see example 3](SB-BLAST#usage-example-3))
 
 
 ### Examples

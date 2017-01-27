@@ -1,9 +1,22 @@
 ## --find_orfs, -orf
 
 ### Description
-Finds all the open reading frames in the sequences and their reverse complements.
+Identify open reading frames (ORFs) in each sequence by looking for a start codon followed by an in-frame stop codon. This is not a greedy search, meaning ORFs will not contain internal stop codons. The exact regular expression for DNA sequences is:
 
-Outputs a list of indices, and if the out format is genbank, it adds them as features.
+`atg(?:...)*?(?:taa|tag|tga)`
+
+By default, both the complement and reverse complement of each sequence will be searched for ORFs, although this behavior can be suppressed ([see example 4](SB-Find-orfs#usage-example-4)). 
+
+The ORFs are itemized as a list in the standard error, and are added as sequence features if the output format supports rich annotation (e.g., GenBank or EMBL).
+
+### Arguments
+The following arguments are implemented in version 1.3
+
+#### Min size ( _int_ )
+**Optional**. Limit the number of results by specifying a minimum ORF length. Note that ORF lengths must be divisible by three, so your input here will be rounded up to the nearest multiple of three. 
+
+#### Reverse complement off --> 'false' ( _exact string_ )
+**Optional**. Passing in the word 'false' will disable searching the reverse complement of sequences for ORFs 
 
 ### Examples
 #### Input file: Mle-Panxα10.fa
@@ -33,48 +46,50 @@ aacaccgccccgcgcgtcttcgaggacatcctgctgaccctggcccccaagctgatccaa
 cggaaactcagagctaaggactatgactaa
 ```
 #### Usage example 1
+All default settings.
 
 `$: sb Mle-Panxα10.fa -orf`
 
 #### Output
-```fasta
+```
 # Mle-Panxα10A
-(+) ORFs: (0, 1290)
-(-) ORFs: (1229, 110)
+(+) ORFs: 0:1290
+(-) ORFs: 1229:1091, 1067:821, 677:656, 560:533, 530:497, 313:223, 194:110, 25:19
 
 >Mle-Panxα10A cDNA - ML32831a-1.
-ATGCGTTTATCAGAAAAGTCTACATCACACGATTGCAAAGCTTGCATCACACGATCGCAC
-AACGAAGATTGTGCTAGGAGATGGGGTATAACGATAGATGACGGGTGGGATCAACTCAAT
-CGGAGTTTTATGTTCGGCCTGCTCGTTGTCATGGGAACGACTGTCACTGTCCGGCAATAC
-ACCGGCAGTGTCATCAGTTGTGACGGCTTCAAAAAGTTTGGATCTACTTTTGCGGAGGAT
-TACTGTTGGACCCAGGGACAGTACACAGTTTTAGAAGGATATGACCAACCCAACCAAAAT
-ATCCCCTGCCCATTGCCCGCTGCGTTTGCTCCGTACCCCGGGATTTTCCCGGAGGAGCTA
-TCGCACTGTCTGGTTGGCGCTCGTAAAGCCGGCCAGTCTGAGGACCTGATTAACGGTACG
-AGGTTAAAGTGCCCAGACCCTGATCAGTTGTTGTCACCGACGCGGATATCCCACCTATGG
-TACCAGTGGGTCCCTTTTTACTTCTGGCTGGCGGCTGCTGCCTTCTTCATGCCCTACCTA
-TTGTACAAGAATTTTGGCATAGGAGATATCAAGCCTCTCGTGAGATTTCTACACAATCCA
-GTAGAATCAGACCAGGAATTGAAGAAGATGACAGACAAGGCCGCAACCTGGCTGTTCTAC
-AAGTTTGACCTGTACATGAGCGAACAGTCGCTCCTAGCAAGTCTGACCAATAAACACGGT
-CTTGGTCTATCTGTGGTCTTTGTAAAGATCCTATATGCCGCAGTTTCGTTCGGGTGTTTT
-CTCCTGACCGCTGATATGTTCTCAATTGGAGATTTCAAAACCTATGGATCAGAATGGATT
-AATAAGTTGAAGTTGGAAGATAATCTAGCTACGGAGGAAAAGGATAAGCTTTTTCCTAAA
-ATGGTGGCATGTGAAGTGAAACGCTGGGGTGCATCAGGTATTGAAGAGGAACAAGGGATG
-TGTGTCCTGGCCCCCAACGTAATCAACCAATACCTATTCCTTATTCTCTGGTTCTGTCTG
-GTATTCGTGATGTTCTGCAACATTGTCTCCATATTCGCCTCCCTCATCAAGCTCCTCTTC
-ACCTACGGCTCCTACCGCCGTCTCCTTTCCACCGCCTTCCTGAGGGACGACTCCGCCATC
-AAACACATGTACTTCAACGTGGGGTCGTCAGGGAGATTGATATTGCACGTGCTGGCGAAC
-AACACCGCCCCGCGCGTCTTCGAGGACATCCTGCTGACCCTGGCCCCCAAGCTGATCCAA
-CGGAAACTCAGAGCTAAGGACTATGACTAA
+atgcgtttatcagaaaagtctacatcacacgattgcaaagcttgcatcacacgatcgcac
+aacgaagattgtgctaggagatggggtataacgatagatgacgggtgggatcaactcaat
+cggagttttatgttcggcctgctcgttgtcatgggaacgactgtcactgtccggcaatac
+accggcagtgtcatcagttgtgacggcttcaaaaagtttggatctacttttgcggaggat
+tactgttggacccagggacagtacacagttttagaaggatatgaccaacccaaccaaaat
+atcccctgcccattgcccgctgcgtttgctccgtaccccgggattttcccggaggagcta
+tcgcactgtctggttggcgctcgtaaagccggccagtctgaggacctgattaacggtacg
+aggttaaagtgcccagaccctgatcagttgttgtcaccgacgcggatatcccacctatgg
+taccagtgggtccctttttacttctggctggcggctgctgccttcttcatgccctaccta
+ttgtacaagaattttggcataggagatatcaagcctctcgtgagatttctacacaatcca
+gtagaatcagaccaggaattgaagaagatgacagacaaggccgcaacctggctgttctac
+aagtttgacctgtacatgagcgaacagtcgctcctagcaagtctgaccaataaacacggt
+cttggtctatctgtggtctttgtaaagatcctatatgccgcagtttcgttcgggtgtttt
+ctcctgaccgctgatatgttctcaattggagatttcaaaacctatggatcagaatggatt
+aataagttgaagttggaagataatctagctacggaggaaaaggataagctttttcctaaa
+atggtggcatgtgaagtgaaacgctggggtgcatcaggtattgaagaggaacaagggatg
+tgtgtcctggcccccaacgtaatcaaccaatacctattccttattctctggttctgtctg
+gtattcgtgatgttctgcaacattgtctccatattcgcctccctcatcaagctcctcttc
+acctacggctcctaccgccgtctcctttccaccgccttcctgagggacgactccgccatc
+aaacacatgtacttcaacgtggggtcgtcagggagattgatattgcacgtgctggcgaac
+aacaccgccccgcgcgtcttcgaggacatcctgctgaccctggcccccaagctgatccaa
+cggaaactcagagctaaggactatgactaa
 ```
 #### Usage example 2
+When the output format is GenBank, notice that each ORF is annotated as a feature
 
 `$: sb Mle-Panxα10.fa -orf -o genbank`
 
 #### Output
 ```genbank
 # Mle-Panxα10A
-(+) ORFs: (0, 1290)
-(-) ORFs: (1229, 110)
+(+) ORFs: 0:1290
+(-) ORFs: 1229:1091, 1067:821, 677:656, 560:533, 530:497, 313:223, 194:110, 25:19
 
 LOCUS       Mle-Panxα10A            1290 bp    DNA              UNK 01-JAN-1980
 DEFINITION  Mle-Panxα10A cDNA - ML32831a-1.
@@ -87,7 +102,21 @@ SOURCE      .
 FEATURES             Location/Qualifiers
      orf             1..1290
                      /added_by="SeqBuddy"
-     orf             complement(1230..110)
+     orf             complement(1092..1229)
+                     /added_by="SeqBuddy"
+     orf             complement(822..1067)
+                     /added_by="SeqBuddy"
+     orf             complement(657..677)
+                     /added_by="SeqBuddy"
+     orf             complement(534..560)
+                     /added_by="SeqBuddy"
+     orf             complement(498..530)
+                     /added_by="SeqBuddy"
+     orf             complement(224..313)
+                     /added_by="SeqBuddy"
+     orf             complement(111..194)
+                     /added_by="SeqBuddy"
+     orf             complement(20..25)
                      /added_by="SeqBuddy"
 ORIGIN
         1 atgcgtttat cagaaaagtc tacatcacac gattgcaaag cttgcatcac acgatcgcac
@@ -113,4 +142,75 @@ ORIGIN
      1201 aacaccgccc cgcgcgtctt cgaggacatc ctgctgaccc tggcccccaa gctgatccaa
      1261 cggaaactca gagctaagga ctatgactaa
 //
+```
+
+#### Usage example 3
+If you want to set a lower limit on ORF size, simply pass in an integer. 
+
+`$: sb Mle-Panxα10.fa -orf 500`
+
+#### Output
+```
+# Mle-Panxα10A
+(+) ORFs: 0:1290
+(-) ORFs: 1229:656
+
+>Mle-Panxα10A cDNA - ML32831a-1.
+atgcgtttatcagaaaagtctacatcacacgattgcaaagcttgcatcacacgatcgcac
+aacgaagattgtgctaggagatggggtataacgatagatgacgggtgggatcaactcaat
+cggagttttatgttcggcctgctcgttgtcatgggaacgactgtcactgtccggcaatac
+accggcagtgtcatcagttgtgacggcttcaaaaagtttggatctacttttgcggaggat
+tactgttggacccagggacagtacacagttttagaaggatatgaccaacccaaccaaaat
+atcccctgcccattgcccgctgcgtttgctccgtaccccgggattttcccggaggagcta
+tcgcactgtctggttggcgctcgtaaagccggccagtctgaggacctgattaacggtacg
+aggttaaagtgcccagaccctgatcagttgttgtcaccgacgcggatatcccacctatgg
+taccagtgggtccctttttacttctggctggcggctgctgccttcttcatgccctaccta
+ttgtacaagaattttggcataggagatatcaagcctctcgtgagatttctacacaatcca
+gtagaatcagaccaggaattgaagaagatgacagacaaggccgcaacctggctgttctac
+aagtttgacctgtacatgagcgaacagtcgctcctagcaagtctgaccaataaacacggt
+cttggtctatctgtggtctttgtaaagatcctatatgccgcagtttcgttcgggtgtttt
+ctcctgaccgctgatatgttctcaattggagatttcaaaacctatggatcagaatggatt
+aataagttgaagttggaagataatctagctacggaggaaaaggataagctttttcctaaa
+atggtggcatgtgaagtgaaacgctggggtgcatcaggtattgaagaggaacaagggatg
+tgtgtcctggcccccaacgtaatcaaccaatacctattccttattctctggttctgtctg
+gtattcgtgatgttctgcaacattgtctccatattcgcctccctcatcaagctcctcttc
+acctacggctcctaccgccgtctcctttccaccgccttcctgagggacgactccgccatc
+aaacacatgtacttcaacgtggggtcgtcagggagattgatattgcacgtgctggcgaac
+aacaccgccccgcgcgtcttcgaggacatcctgctgaccctggcccccaagctgatccaa
+cggaaactcagagctaaggactatgactaa
+```
+
+#### Usage example 4
+If you are not interested in the reverse complement ORFs, pass in the word 'false'. 
+
+`$: sb Mle-Panxα10.fa -orf false`
+
+#### Output
+```
+# Mle-Panxα10A
+(+) ORFs: 0:1290
+
+>Mle-Panxα10A cDNA - ML32831a-1.
+atgcgtttatcagaaaagtctacatcacacgattgcaaagcttgcatcacacgatcgcac
+aacgaagattgtgctaggagatggggtataacgatagatgacgggtgggatcaactcaat
+cggagttttatgttcggcctgctcgttgtcatgggaacgactgtcactgtccggcaatac
+accggcagtgtcatcagttgtgacggcttcaaaaagtttggatctacttttgcggaggat
+tactgttggacccagggacagtacacagttttagaaggatatgaccaacccaaccaaaat
+atcccctgcccattgcccgctgcgtttgctccgtaccccgggattttcccggaggagcta
+tcgcactgtctggttggcgctcgtaaagccggccagtctgaggacctgattaacggtacg
+aggttaaagtgcccagaccctgatcagttgttgtcaccgacgcggatatcccacctatgg
+taccagtgggtccctttttacttctggctggcggctgctgccttcttcatgccctaccta
+ttgtacaagaattttggcataggagatatcaagcctctcgtgagatttctacacaatcca
+gtagaatcagaccaggaattgaagaagatgacagacaaggccgcaacctggctgttctac
+aagtttgacctgtacatgagcgaacagtcgctcctagcaagtctgaccaataaacacggt
+cttggtctatctgtggtctttgtaaagatcctatatgccgcagtttcgttcgggtgtttt
+ctcctgaccgctgatatgttctcaattggagatttcaaaacctatggatcagaatggatt
+aataagttgaagttggaagataatctagctacggaggaaaaggataagctttttcctaaa
+atggtggcatgtgaagtgaaacgctggggtgcatcaggtattgaagaggaacaagggatg
+tgtgtcctggcccccaacgtaatcaaccaatacctattccttattctctggttctgtctg
+gtattcgtgatgttctgcaacattgtctccatattcgcctccctcatcaagctcctcttc
+acctacggctcctaccgccgtctcctttccaccgccttcctgagggacgactccgccatc
+aaacacatgtacttcaacgtggggtcgtcagggagattgatattgcacgtgctggcgaac
+aacaccgccccgcgcgtcttcgaggacatcctgctgaccctggcccccaagctgatccaa
+cggaaactcagagctaaggactatgactaa
 ```

@@ -1,7 +1,7 @@
 ## --find_orfs, -orf
 
 ### Description
-Identify open reading frames (ORFs) in each sequence by looking for a start codon followed by an in-frame stop codon. This is not a greedy search, meaning ORFs will not contain internal stop codons. The exact regular expression for DNA sequences is:
+Identify open reading frames (ORFs) in each sequence by looking for a start codon followed by an in-frame stop codon. This search is somewhat greedy, in that smaller ORFs contained within a larger one will not be reported. The exact regular expression for DNA sequences is:
 
 `atg(?:...)*?(?:taa|tag|tga)`
 

@@ -8,7 +8,7 @@ Note that we will be using the [short-form aliases](Installation-Guide#creating-
 So let's begin...
 
 ### Download mRNAs for the BRICK1 gene (BRK1) from GenBank using [DatabaseBuddy](DatabaseBuddy)
-Below is a screen capture of a DatabaseBuddy session where [RefSeq mRNAs](https://www.ncbi.nlm.nih.gov/books/NBK50679/#RefSeqFAQ.what_is_the_difference_between) are pulled from GenBank for the cytoskeleton protein BRK1. Instead of describing each step here in the tutorial, you are referred to the `help` command inside DatabaseBuddy; simply type `help` before each keyword before you run the actual example commands . For instance, before running the first command `database ncbi_nuc`, do the following:
+Below is a screen capture of a DatabaseBuddy session where [RefSeq mRNAs](https://www.ncbi.nlm.nih.gov/books/NBK50679/#RefSeqFAQ.what_is_the_difference_between) are pulled from GenBank for the cytoskeleton protein BRK1. Instead of describing each step here in the tutorial, you are referred to the `help` command inside DatabaseBuddy; simply type `help` and then the keyword before you run the actual example commands. For instance, before running the first command `database ncbi_nuc`, do the following:
 
 ```
 DbBuddy> help database
@@ -17,7 +17,7 @@ DbBuddy> help database
 >> Valid choices: all, ncbi_nuc, ncbi_prot, uniprot, ensembl
 ```
 
-You can also type the word `help` on it's own at any time to get a full list of available commands.
+The output will be green in your terminal window, and explains what the `database` command does. You can also type the word `help` on it's own to get a full list of available commands.
 
 [<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/db_brk1_download.png" />](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/db_brk1_download.png)
 

@@ -154,8 +154,9 @@ $: sb brk1_mRNA.gb -efs CDS
 ...
 >>       181 atagagtaca ttgaagcacg ggtgacaaaa ggtgagaccc tcacctag
 >> //
+```
 
-Again, let's just look at NM_001200626 using `| $: sb -pr NM_001200626`:
+Again, let's just look at NM_001200626 using `| $: sb -pr 'NM_001200626'` (we'll keep doing this for demonstration):
 
 ```genbank
 LOCUS       NM_001200626             228 bp    DNA              UNK 01-JAN-1980
@@ -193,4 +194,135 @@ ORIGIN
       121 atgtcctgca ggtcccgttt agccacgctg aacgagaagc tcaccgccct ggagagaagg
       181 atcgagtaca tcgaagcccg ggttacaaaa ggggaaacgc tgacctaa
 //
+```
+
+Notice how all of the annotations now span the same 228 residues? When SeqBuddy pulled out the subsequence, it also shifted the annotations as needed. Part of the 'gene' and 'source' sequence was deleted, but what remains is still annotated; of course this information is no longer useful, so we can clear the records up a bit by removing those two annotations with the [`--delete_features`](SB-Delete-features) command:
+
+```bash
+$: sb brk1_mRNA.gb -efs CDS | sb -df 'gene' 'source'
+```
+
+```genbank
+LOCUS       NM_001200626             228 bp    DNA              UNK 01-JAN-1980
+DEFINITION  Ictalurus punctatus BRICK1, SCAR/WAVE actin nucleating complex
+            subunit (brk1), mRNA.
+ACCESSION   NM_001200626
+VERSION     NM_001200626.1
+KEYWORDS    .
+SOURCE
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     CDS             1..228
+                     /codon_start=1
+                     /db_xref="GeneID:100528356"
+                     /gene="brk1"
+                     /note="probable protein brick1"
+                     /product="protein BRICK1"
+                     /protein_id="NP_001187555.1"
+                     /translation="MAGQEDPVQREIHQDWANREYIEVITSSIKKIADFLNSFDMSCRS
+                     RLATLNEKLTALERRIEYIEARVTKGETLT"
+ORIGIN
+        1 atggccggcc aggaggatcc agtgcagaga gaaatccacc aggattgggc gaatcgcgag
+       61 tatattgaag tgattacaag cagcatcaag aaaatagccg atttcctcaa ctcgtttgat
+      121 atgtcctgca ggtcccgttt agccacgctg aacgagaagc tcaccgccct ggagagaagg
+      181 atcgagtaca tcgaagcccg ggttacaaaa ggggaaacgc tgacctaa
+//
+```
+
+Great! So we can isolate the coding sequences for each of our sequences and tidy up the record a little bit. For our phylogeny we've decided that we would rather use amino acid alignments instead of nucleotide. The [`--translate`](SB-Translate) tool can handle this:
+
+```bash
+$: sb brk1_mRNA.gb -efs CDS | sb -df 'gene' 'source' | sb -tr
+>> Warning: size mismatch between aa and nucl seqs for XM_010176471.1 --> 146, 48
+>> Warning: size mismatch between aa and nucl seqs for XM_005063074.1 --> 199, 66
+>> LOCUS       XM_009569415              38 aa                     UNK 01-JAN-1980
+>> DEFINITION  PREDICTED: Cuculus canorus BRICK1, SCAR/WAVE actin-nucleating
+...
+>> ORIGIN
+>>         1 magqedlvqr eidqdwanre yievitssik kiadflnsfd mscrsrlatl nekltalerr
+>>        61 ieyiearvtk getlt*
+>> //
+```
+
+Uh-oh... Looks like there's something a little weird with records XM_010176471.1 and XM_005063074.1. Use [`--pull_records`](SB-Pull-records) to check them out:
+
+```bash
+sb brk1_mRNA.gb -pr 'XM_005063074.1' 'XM_010176471.1'
+>> LOCUS       XM_010176471             146 bp    DNA     linear   VRT 06-NOV-2014
+>>DEFINITION  PREDICTED: Caprimulgus carolinensis BRICK1, SCAR/WAVE
+...
+>>      CDS             <1..>146
+...
+>>       181 ggggggtggg ccgggccgg
+>> //
+```
+
+It looks like these are only partial records... Probably best to just delete them from our analysis with the [`--delete_records`](SB-Delete-records) command, combined with the `--in_place` modifier to overwrite the file with the appropriate files removed:
+
+```bash
+sb brk1_mRNA.gb -dr 'XM_005063074.1' 'XM_010176471.1' -i
+>> # ####################### Deleted records ######################## #
+>> XM_005063074.1
+>> XM_010176471.1
+>> # ################################################################ #
+>> File over-written at:
+>> ~/BuddySuite/brk1_mRNA.gb
+```
+
+One other thing that seems to be missing from our records are annotations for phosphorylation sites. As we are all experts in BRK1 (\*wink\*), we know that it contains highly conserved binding motifs for both Protein kinase C and Casein Kinase II. We can fetch this information using the [`--prosite_scan`](SB-Prosite-scan) command, which will send our sequences off to [EMBL-EBI's implementation of PROSITE scan](http://www.ebi.ac.uk/interpro/search/sequence-search) and automatically process the results into GenBank annotations for us. We will also redirect the final output into a new file at this point:
+
+```bash
+$: sb brk1_mRNA.gb -efs CDS | sb -df 'gene' 'source' | sb -tr | sb -psc > brk1_mRNA_psc.gb
+>> Running function _mc_run_prosite() on 21 cores
+>>     DONE: 151 jobs in 4 min, 15 sec
+
+$: sb brk1_mRNA_psc.gb -pr 'NM_001200626'
+```
+
+```
+LOCUS       NM_001200626.1            76 aa                     UNK 01-JAN-1980
+DEFINITION  Ictalurus punctatus BRICK1, SCAR/WAVE actin nucleating complex
+            subunit (brk1), mRNA.
+ACCESSION   NM_001200626
+VERSION     NM_001200626.1
+KEYWORDS    .
+SOURCE
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     CDS             1..76
+                     /codon_start=1
+                     /db_xref="GeneID:100528356"
+                     /gene="brk1"
+                     /note="probable protein brick1"
+                     /product="protein BRICK1"
+                     /protein_id="NP_001187555.1"
+                     /translation="MAGQEDPVQREIHQDWANREYIEVITSSIKKIADFLNSFDMSCRS
+                     RLATLNEKLTALERRIEYIEARVTKGETLT"
+     PKC_PHOSPHO_SIT 29..30
+     PKC_PHOSPHO_SIT 43..44
+     CK2_PHOSPHO_SIT 50..52
+     CK2_PHOSPHO_SIT 56..58
+     CK2_PHOSPHO_SIT 70..72
+ORIGIN
+        1 magqedpvqr eihqdwanre yievitssik kiadflnsfd mscrsrlatl nekltalerr
+       61 ieyiearvtk getlt*
+//
+```
+
+Now it's time to bring [AlignBuddy](AlignBuddy) into the example, to help us create a multiple sequence alignment from the remaining BRK1 protein sequences. Very smart people have spent a lot of time creating excellent alignment tools, so AlignBuddy does not attempt to do alignments on its own. Instead, its [`--generate_alignment`](AB-Generate-alignment) tool does all the preprocessing required to pass your sequences into third-party software like [Clustal Omega](http://www.clustal.org/omega/) or [MAFFT](http://mafft.cbrc.jp/alignment/software/).
+
+```bash
+$: alb brk1_mRNA_psc.gb -ga clustalomega
+
+>> Using 24 threads
+>> Read 151 sequences (type: Protein) from /Volumes/Zippy/.sysTemp/tmpneqazna1/tmp.fa
+>> Using 52 seeds (chosen with constant stride from length sorted seqs) for mBed (from a total of 151 sequences)
+...
+>> Alignment written to .sysTemp/tmpneqazna1/result
+>> Returning to AlignBuddy...
+```
+
+```genbank
 ```

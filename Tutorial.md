@@ -21,6 +21,8 @@ The output will be green in your terminal window, and explains what the `databas
 
 [<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/db_brk1_download.png" />](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/db_brk1_download.png)
 
+([Click to enlarge](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/db_brk1_download.png))
+
 One common 'gotcha' with DatabaseBuddy happens during the final `write` step. You MUST first specify the format you want to write your fetched sequences in (in this case, we selected GenBank format), otherwise you will create a summary file with no actual sequence data.
 
 ### Analyze and tidy up the BRK1 sequences you have downloaded with [SeqBuddy](SeqBuddy)
@@ -39,7 +41,7 @@ Now let's have a look at what was actually downloaded by listing all of the sequ
 $: sb brk1_mRNA.gb -li 5
 >> XM_015069351.1	XM_002925023.3	XM_014607950.2	XM_003217549.3	XM_012471870.1
 >> XM_012441180.1	NM_129400.3	NM_127829.3	XM_007254551.2	XM_014006305.1
->> ...
+...
 >> XM_008697894.1	XM_006206815.2	NM_001171700.1	NM_001171693.1	NM_001015994.2
 >> XM_018093034.1	XM_005796913.1	NM_001111720.1
 ```
@@ -51,4 +53,144 @@ $: sb brk1_mRNA.gb -pr "NM_" | sb -ns
 >> 14
 ```
 
-Piping data to and from BuddySuite tools is a core feature of the suite. Whether the piped data comes from a BuddySuite tool or not doesn't matter, so long as the data is sent to [stdout](https://en.wikipedia.org/wiki/Standard_streams#Standard_output_.28stdout.29) in any of the [sequence, alignment, or tree formats supported by the receiving tool](Supported-formats).
+[Piping data](http://ryanstutorials.net/linuxtutorial/piping.php) to and from BuddySuite tools is a core feature of the suite. Whether the piped data comes from a BuddySuite tool or not doesn't matter, so long as the data is sent to [stdout](https://en.wikipedia.org/wiki/Standard_streams#Standard_output_.28stdout.29) in any of the [sequence, alignment, or tree formats supported by the receiving tool](Supported-formats).
+
+Be careful though! Not all BuddySuite tools actually return sequence, alignment, or tree data. We just saw this in the previous example, because [`--num_seqs`](SB-Number-of-sequences) returns a number. If we tried to pipe this back into [`--list-ids`](SB-List-IDs), it would fail:
+
+```bash
+$: sb brk1_mRNA.gb -pr "NM_" | sb -ns | sb -li 5
+>> GuessError: Could not determine format from input file-like object
+>>  --> 14
+>>  ...
+>> Try explicitly setting with -f flag.
+```
+
+The term 'file-like' object is a bit cryptic, as it refers to how SeqBuddy is trying to read the data from the terminal, but if you run into an error message like this check to see if the output from one of your steps isn't actually sequence data.
+
+Fourteen records is a manageable number to visually inspect, so let's have a look at them:
+
+```bash
+$: sb brk1_mRNA.gb -pr "NM_"
+>> LOCUS       NM_166648                349 bp    DNA     linear   INV 13-DEC-2016
+>> DEFINITION  Drosophila melanogaster haematopoietic stem/progenitor cell protein
+>>             300, transcript variant A (HSPC300), mRNA.
+...
+>>      4801 ctatgtatgt gtatttgaat acatacatag atatgtattg tgtgttctca atcatttgca
+>>      4861 gtgtcctttg actgtatatt tggtc
+>> //
+```
+
+There is quite a bit of meta data associated with the GenBank records, so for clarity a single record which is more compact than the others is listed below:
+
+```genbank
+LOCUS       NM_001200626             439 bp    DNA     linear   VRT 10-JUL-2016
+DEFINITION  Ictalurus punctatus BRICK1, SCAR/WAVE actin nucleating complex
+            subunit (brk1), mRNA.
+ACCESSION   NM_001200626
+VERSION     NM_001200626.1
+KEYWORDS    RefSeq.
+SOURCE      Ictalurus punctatus (channel catfish)
+  ORGANISM  Ictalurus punctatus
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Actinopterygii; Neopterygii; Teleostei; Ostariophysi; Siluriformes;
+            Ictaluridae; Ictalurus.
+REFERENCE   1  (bases 1 to 439)
+  AUTHORS   Chen F, Lee Y, Jiang Y, Wang S, Peatman E, Abernathy J, Liu H, Liu
+            S, Kucuktas H, Ke C and Liu Z.
+  TITLE     Identification and characterization of full-length cDNAs in channel
+            catfish (Ictalurus punctatus) and blue catfish (Ictalurus furcatus)
+  JOURNAL   PLoS ONE 5 (7), E11546 (2010)
+   PUBMED   20634964
+  REMARK    Publication Status: Online-Only
+COMMENT     PROVISIONAL REFSEQ: This record has not yet been subject to final
+            NCBI review. The reference sequence was derived from GU588855.1.
+            SAMN00774075, SAMN01992457
+            [ECO:0000348]
+FEATURES             Location/Qualifiers
+     source          1..439
+                     /chromosome="21"
+                     /db_xref="taxon:7998"
+                     /map="21"
+                     /mol_type="mRNA"
+                     /organism="Ictalurus punctatus"
+     gene            1..439
+                     /db_xref="GeneID:100528356"
+                     /gene="brk1"
+                     /note="BRICK1, SCAR/WAVE actin nucleating complex subunit"
+     CDS             16..243
+                     /codon_start=1
+                     /db_xref="GeneID:100528356"
+                     /gene="brk1"
+                     /note="probable protein brick1"
+                     /product="protein BRICK1"
+                     /protein_id="NP_001187555.1"
+                     /translation="MAGQEDPVQREIHQDWANREYIEVITSSIKKIADFLNSFDMSCRS
+                     RLATLNEKLTALERRIEYIEARVTKGETLT"
+ORIGIN
+        1 gcagctggag ggaaaatggc cggccaggag gatccagtgc agagagaaat ccaccaggat
+       61 tgggcgaatc gcgagtatat tgaagtgatt acaagcagca tcaagaaaat agccgatttc
+      121 ctcaactcgt ttgatatgtc ctgcaggtcc cgtttagcca cgctgaacga gaagctcacc
+      181 gccctggaga gaaggatcga gtacatcgaa gcccgggtta caaaagggga aacgctgacc
+      241 taaccatccc gacgctgacg actggacaac atggccacac tcctgtttct ttttcttttc
+      301 ttcccctcta tcctcattca ccttaaataa ccaagcgact gtttttcaac cagtctctta
+      361 aagccccagt gaggaactgc tgatacagtg ctacgctgcg ttaggactta aaaaaggaac
+      421 atttaaaaaa aaaaaaaaa
+//
+```
+
+This is a pretty standard looking messenger RNA, with 3' and 5' untranslated regions and a classic poly-A tail. Notice that the actual coding sequence (CDS) is listed as an annotation, spanning residues 16-243. Every other record in our subset of 14 also has an annotation for CDS, and we will want to focus on the CDS for our forthcoming phylogenetic analysis of BRK1. We can confirm that every sequence has a CDS annotation with the [`--pull_records_with_feature'](SB-Pull-records-with-feature) command:
+
+```bash
+$: sb brk1_mRNA.gb -prf CDS | sb -ns
+>> 153
+```
+
+All 153 sequences were returned, so we know they are all appropriately annotated. Now we should pull each CDS out of its record using [`--extract_feature_sequences`](SB-Extract-feature-sequences).
+
+```bash
+$: sb brk1_mRNA.gb -efs CDS
+>> LOCUS       XM_009569415             114 bp    DNA              UNK 01-JAN-1980
+>> DEFINITION  PREDICTED: Cuculus canorus BRICK1, SCAR/WAVE actin-nucleating
+...
+>>       181 atagagtaca ttgaagcacg ggtgacaaaa ggtgagaccc tcacctag
+>> //
+
+Again, let's just look at NM_001200626 using `| $: sb -pr NM_001200626`:
+
+```genbank
+LOCUS       NM_001200626             228 bp    DNA              UNK 01-JAN-1980
+DEFINITION  Ictalurus punctatus BRICK1, SCAR/WAVE actin nucleating complex
+            subunit (brk1), mRNA.
+ACCESSION   NM_001200626
+VERSION     NM_001200626.1
+KEYWORDS    .
+SOURCE
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     source          1..228
+                     /chromosome="21"
+                     /db_xref="taxon:7998"
+                     /map="21"
+                     /mol_type="mRNA"
+                     /organism="Ictalurus punctatus"
+     gene            1..228
+                     /db_xref="GeneID:100528356"
+                     /gene="brk1"
+                     /note="BRICK1, SCAR/WAVE actin nucleating complex subunit"
+     CDS             1..228
+                     /codon_start=1
+                     /db_xref="GeneID:100528356"
+                     /gene="brk1"
+                     /note="probable protein brick1"
+                     /product="protein BRICK1"
+                     /protein_id="NP_001187555.1"
+                     /translation="MAGQEDPVQREIHQDWANREYIEVITSSIKKIADFLNSFDMSCRS
+                     RLATLNEKLTALERRIEYIEARVTKGETLT"
+ORIGIN
+        1 atggccggcc aggaggatcc agtgcagaga gaaatccacc aggattgggc gaatcgcgag
+       61 tatattgaag tgattacaag cagcatcaag aaaatagccg atttcctcaa ctcgtttgat
+      121 atgtcctgca ggtcccgttt agccacgctg aacgagaagc tcaccgccct ggagagaagg
+      181 atcgagtaca tcgaagcccg ggttacaaaa ggggaaacgc tgacctaa
+//
+```

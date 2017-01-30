@@ -51,4 +51,4 @@ $: sb brk1_mRNA.gb -pr "NM_" | sb -ns
 >> 14
 ```
 
-Piping the results of one BuddySuite tool into another is a core feature of the suite.
+Piping data to and from BuddySuite tools is a core feature of the suite. Whether the piped data comes from a BuddySuite tool or not doesn't matter, so long as the data is sent to [stdout](https://en.wikipedia.org/wiki/Standard_streams#Standard_output_.28stdout.29) in any of the [sequence, alignment, or tree formats supported by the receiving tool](Supported-formats).

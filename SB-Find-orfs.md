@@ -15,7 +15,7 @@ The following arguments are implemented in version 1.3
 #### Min size ( _int_ )
 **Optional**. Limit the number of results by specifying a minimum ORF length. Note that ORF lengths must be divisible by three, so your input here will be rounded up to the nearest multiple of three. 
 
-#### Reverse complement off --> 'false' ( _exact string_ )
+#### Reverse complement --> 'false' ( _exact string_ )
 **Optional**. Passing in the word 'false' will disable searching the reverse complement of sequences for ORFs 
 
 ### Examples

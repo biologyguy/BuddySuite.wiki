@@ -39,7 +39,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [extract_feature_sequences](SB-Extract-feature-sequences) | -efs | \<regex\> [regex ...] | Pull out specific features from annotated sequences
 [extract_regions](SB-Extract-regions) | -er | \<positions (str)\> [positions] ... | Pull out sub-sequences
 [find_CpG](SB-Find-CpG) | -fcpg | None | Predict regions under strong purifying selection based on high CpG content
-[find_orfs](SB-Find-orfs) | -orf | None | Finds all the open reading frames in the sequences and their reverse complements.
+[find_orfs](SB-Find-orfs) | -orf | [Min size (int)] [RevComp (false)] | Finds all the open reading frames in the sequences and their reverse complements.
 [find_pattern](SB-Find-pattern) | -fp | \<regex\> [regex ...] ['ambig'] | Search for sub-sequences, returning match start positions. 
 [find_repeats](SB-Find-repeats) | -frp | [columns (int)] | Identify whether a file contains repeat sequences and/or sequence ids
 [find_restriction_sites](SB-Find-restriction-sites) | -frs | [enzymes {'commercial', 'all', \<specific\>} ...] [min cuts (int)] [max cuts (int)] [order {'position', 'alpha'}]| Returns a dictionary of all of the restriction sites and their indices for each sequence in the file

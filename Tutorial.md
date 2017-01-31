@@ -90,22 +90,7 @@ ACCESSION   NM_001200626
 VERSION     NM_001200626.1
 KEYWORDS    RefSeq.
 SOURCE      Ictalurus punctatus (channel catfish)
-  ORGANISM  Ictalurus punctatus
-            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
-            Actinopterygii; Neopterygii; Teleostei; Ostariophysi; Siluriformes;
-            Ictaluridae; Ictalurus.
-REFERENCE   1  (bases 1 to 439)
-  AUTHORS   Chen F, Lee Y, Jiang Y, Wang S, Peatman E, Abernathy J, Liu H, Liu
-            S, Kucuktas H, Ke C and Liu Z.
-  TITLE     Identification and characterization of full-length cDNAs in channel
-            catfish (Ictalurus punctatus) and blue catfish (Ictalurus furcatus)
-  JOURNAL   PLoS ONE 5 (7), E11546 (2010)
-   PUBMED   20634964
-  REMARK    Publication Status: Online-Only
-COMMENT     PROVISIONAL REFSEQ: This record has not yet been subject to final
-            NCBI review. The reference sequence was derived from GU588855.1.
-            SAMN00774075, SAMN01992457
-            [ECO:0000348]
+...
 FEATURES             Location/Qualifiers
      source          1..439
                      /chromosome="21"
@@ -159,15 +144,14 @@ $: sb brk1_mRNA.gb -efs CDS
 Again, let's just look at NM_001200626 using `| $: sb -pr 'NM_001200626'` (we'll keep doing this for demonstration):
 
 ```genbank
-LOCUS       NM_001200626             228 bp    DNA              UNK 01-JAN-1980
+LOCUS       NM_001200626             228 bp    DNA     linear   VRT 10-JUL-2016
 DEFINITION  Ictalurus punctatus BRICK1, SCAR/WAVE actin nucleating complex
             subunit (brk1), mRNA.
 ACCESSION   NM_001200626
 VERSION     NM_001200626.1
-KEYWORDS    .
-SOURCE
-  ORGANISM  .
-            .
+KEYWORDS    RefSeq.
+SOURCE      Ictalurus punctatus (channel catfish)
+...
 FEATURES             Location/Qualifiers
      source          1..228
                      /chromosome="21"
@@ -203,15 +187,14 @@ $: sb brk1_mRNA.gb -efs CDS | sb -df 'gene' 'source'
 ```
 
 ```genbank
-LOCUS       NM_001200626             228 bp    DNA              UNK 01-JAN-1980
+LOCUS       NM_001200626             228 bp    DNA     linear   VRT 10-JUL-2016
 DEFINITION  Ictalurus punctatus BRICK1, SCAR/WAVE actin nucleating complex
             subunit (brk1), mRNA.
 ACCESSION   NM_001200626
 VERSION     NM_001200626.1
-KEYWORDS    .
-SOURCE
-  ORGANISM  .
-            .
+KEYWORDS    RefSeq.
+SOURCE      Ictalurus punctatus (channel catfish)
+...
 FEATURES             Location/Qualifiers
      CDS             1..228
                      /codon_start=1
@@ -230,7 +213,7 @@ ORIGIN
 //
 ```
 
-Great! So we can isolate the coding sequences for each of our sequences and tidy up the record a little bit. For the phylogeny we're going to use amino acid alignments instead of nucleotide. The [`--translate`](SB-Translate) tool can handle this:
+Great! So we can isolate the coding sequences for each of our sequences and tidy up the record a little bit. For the phylogeny we're going to use amino acid alignments instead of nucleotide, and the [`--translate`](SB-Translate) tool can handle the conversion:
 
 ```bash
 $: sb brk1_mRNA.gb -efs CDS | sb -df 'gene' 'source' | sb -tr
@@ -281,15 +264,14 @@ $: sb brk1_mRNA_psc.gb -pr 'NM_001200626'
 ```
 
 ```
-LOCUS       NM_001200626.1            76 aa                     UNK 01-JAN-1980
+LOCUS       NM_001200626.1            76 aa            linear   VRT 10-JUL-2016
 DEFINITION  Ictalurus punctatus BRICK1, SCAR/WAVE actin nucleating complex
             subunit (brk1), mRNA.
 ACCESSION   NM_001200626
 VERSION     NM_001200626.1
-KEYWORDS    .
-SOURCE
-  ORGANISM  .
-            .
+KEYWORDS    RefSeq.
+SOURCE      Ictalurus punctatus (channel catfish)
+...
 FEATURES             Location/Qualifiers
      CDS             1..76
                      /codon_start=1
@@ -328,15 +310,14 @@ $: sb brk1_aln.gb -pr 'NM_001200626.1'
 ```
 
 ```genbank
-LOCUS       NM_001200626.1          1465 aa                     UNK 01-JAN-1980
+LOCUS       NM_001200626.1          1465 aa            linear   VRT 10-JUL-2016
 DEFINITION  Ictalurus punctatus BRICK1, SCAR/WAVE actin nucleating complex
             subunit (brk1), mRNA.
 ACCESSION   NM_001200626
 VERSION     NM_001200626.1
-KEYWORDS    .
-SOURCE
-  ORGANISM  .
-            .
+KEYWORDS    RefSeq.
+SOURCE      Ictalurus punctatus (channel catfish)
+...
 FEATURES             Location/Qualifiers
      CDS             82..161
                      /codon_start=1
@@ -381,40 +362,28 @@ ORIGIN
 //
 ```
 
-So there are a few things to look at here. First, notice that the annotations have all been adjusted to account for the gaps; we'll be using this property to further assess the quality of our alignment in a little bit. Of course we can immediately see that something is not quite right with our alignment, even from this single record, because most of it is gaps. It will be easier to assess what's going on if we use [`--screw_formats`](AB-Screw-formats) to switch to a more conventional alignment format like clustal.
+So there are a few things to look at here. First, notice that the annotations have all been adjusted to account for the gaps; we'll be using this property to further assess the quality of our alignment in a little bit. We can also see that something is not quite right with our alignment, because BRK1 is a highly conserved protein around 100 amino acids long, while our alignment is almost 1500 amino acids in length (most of which is gaps in this record). It might be easier to assess what's going on if we use [`--screw_formats`](AB-Screw-formats) to switch to a more conventional alignment format like CLUSTAL.
 
 ```bash
-$: alb brk1_aln.gb -sf 
-
+$: alb brk1_aln.gb -sf clustal
 ```
 
-It looks like record NM_129400.3 might be causing the problem. Let's take a quick look at that record to see what's going on:
+[The output can be viewed here.]() It looks like record NM_129400.3 might be causing the problem, so let's take a quick peak at that record to see what's going on:
 
 ```bash
 $: alb brk1_aln.gb -pr 'NM_129400.3'
 
->> LOCUS       NM_129400.3             1416 aa                     UNK 01-JAN-1980
+>> LOCUS       NM_129400.3             1400 aa            linear   PLN 30-SEP-2016
 >> DEFINITION  Arabidopsis thaliana SCAR homolog 2 (SCAR2), mRNA.
 >> ACCESSION   NM_129400
 >> VERSION     NM_129400.3
->> KEYWORDS    .
->> SOURCE      .
->>   ORGANISM  .
->>             .
->> FEATURES             Location/Qualifiers
->>      CDS             1..1416
->>                      /codon_start=1
->>                      /db_xref="Araport:AT2G38440"
->>                      /db_xref="GeneID:818425"
->>                      /db_xref="TAIR:AT2G38440"
->>                      /gene="SCAR2"
->>                      /gene_synonym="ATSCAR2; DIS3; IRREGULAR TRICHOME  BRANCH1;
->>                      IRREGULAR TRICHOME BRANCH1; ITB1; SCAR homolog 2; SCAR
->>                      HOMOLOG 2; T19C21.7; T19C21_7; WAVE4"
 ...
+>>      1321 vsemvhppik skqddkdsll aqirnksvnl kpavttrpsi qtgprtdlrv aailekanti
+>>      1381 rmamagsded edsdswsds*
+>> //
 ```
 
-Ah ha! It's not a BRK1 gene. It's actually SCAR2, which is a BRK1 interacting protein. It must have been pulled into our DatabaseBuddy search because it's mentioned somewhere in its comments... It would have been better if we had of searched for 'brk1[Gene Name]', instead of 'brk1', but what's done is done. Let's just remove the problem record with AlignBuddy's version of [`--delete_records`](AB-Delete-Records) (which will adjust gaps and features for us):
+Ah ha! It's not a BRK1 gene. It's actually SCAR2, which is a BRK1 interacting protein. It must have been pulled into our DatabaseBuddy search because it's mentioned somewhere in its comments... It would have been better if we had of used the search term 'brk1[Gene Name]' (NCBI-specific syntax), instead of just 'brk1', but what's done is done. Let's go ahead and remove the problem record with AlignBuddy's version of [`--delete_records`](AB-Delete-Records), which will adjust gaps and features for us:
 
 ```bash
 $: alb brk1_aln.gb -dr 'NM_129400.3' -i
@@ -434,15 +403,14 @@ $: sb brk1_aln.gb -pr 'NM_001200626.1'
 ```
 
 ```genbank
-LOCUS       NM_001200626.1           200 aa                     UNK 01-JAN-1980
+LOCUS       NM_001200626.1           200 aa            linear   VRT 10-JUL-2016
 DEFINITION  Ictalurus punctatus BRICK1, SCAR/WAVE actin nucleating complex
             subunit (brk1), mRNA.
 ACCESSION   NM_001200626
 VERSION     NM_001200626.1
-KEYWORDS    .
-SOURCE
-  ORGANISM  .
-            .
+KEYWORDS    RefSeq.
+SOURCE      Ictalurus punctatus (channel catfish)
+...
 FEATURES             Location/Qualifiers
      CDS             82..161
                      /codon_start=1

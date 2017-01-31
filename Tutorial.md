@@ -282,11 +282,11 @@ FEATURES             Location/Qualifiers
                      /protein_id="NP_001187555.1"
                      /translation="MAGQEDPVQREIHQDWANREYIEVITSSIKKIADFLNSFDMSCRS
                      RLATLNEKLTALERRIEYIEARVTKGETLT"
-     PKC_PHOSPHO_SIT 29..30
-     PKC_PHOSPHO_SIT 43..44
-     CK2_PHOSPHO_SIT 50..52
-     CK2_PHOSPHO_SIT 56..58
-     CK2_PHOSPHO_SIT 70..72
+     PKC_PHOSPHO_SIT 28..30
+     PKC_PHOSPHO_SIT 42..44
+     CK2_PHOSPHO_SIT 49..52
+     CK2_PHOSPHO_SIT 55..58
+     CK2_PHOSPHO_SIT 69..72
 ORIGIN
         1 magqedpvqr eihqdwanre yievitssik kiadflnsfd mscrsrlatl nekltalerr
        61 ieyiearvtk getlt*
@@ -328,11 +328,11 @@ FEATURES             Location/Qualifiers
                      /protein_id="NP_001187555.1"
                      /translation="MAGQEDPVQREIHQDWANREYIEVITSSIKKIADFLNSFDMSCRS
                      RLATLNEKLTALERRIEYIEARVTKGETLT"
-     PKC_PHOSPHO_SIT 112..113
-     PKC_PHOSPHO_SIT 127..128
-     CK2_PHOSPHO_SIT 134..136
-     CK2_PHOSPHO_SIT 141..143
-     CK2_PHOSPHO_SIT 155..157
+     PKC_PHOSPHO_SIT 111..113
+     PKC_PHOSPHO_SIT 126..128
+     CK2_PHOSPHO_SIT 133..136
+     CK2_PHOSPHO_SIT 140..143
+     CK2_PHOSPHO_SIT 154..157
 ORIGIN
         1 ---------- ---------- ---------- ---------- ---------- ----------
        61 ---------- ---------- -magqedpvq reih--qdwa nreyievits sikkiadfln
@@ -421,11 +421,11 @@ FEATURES             Location/Qualifiers
                      /protein_id="NP_001187555.1"
                      /translation="MAGQEDPVQREIHQDWANREYIEVITSSIKKIADFLNSFDMSCRS
                      RLATLNEKLTALERRIEYIEARVTKGETLT"
-     PKC_PHOSPHO_SIT 112..113
-     PKC_PHOSPHO_SIT 127..128
-     CK2_PHOSPHO_SIT 134..136
-     CK2_PHOSPHO_SIT 141..143
-     CK2_PHOSPHO_SIT 155..157
+     PKC_PHOSPHO_SIT 111..113
+     PKC_PHOSPHO_SIT 126..128
+     CK2_PHOSPHO_SIT 133..136
+     CK2_PHOSPHO_SIT 140..143
+     CK2_PHOSPHO_SIT 154..157
 ORIGIN
         1 ---------- ---------- ---------- ---------- ---------- ----------
        61 ---------- ---------- -magqedpvq reih--qdwa nreyievits sikkiadfln
@@ -433,3 +433,30 @@ ORIGIN
       181 ---------- ----------
 //
 ```
+
+This seems more reasonable. Let's pretend that we believe BRK1 requires at least one PKC binding site between residues 25 and 45, which corresponds to aligned positions 109 through 129 in our example sequence. We can confirm that all 150 of our sequences have this crucial motif by extracting the target range with [`--extract_regions`](AB-Extract-regions), and then using [`--pull_records_with_feature`](SB-Pull-records-with-feature) to confirm a PKC site:
+
+```bash
+$: alb brk1_aln.gb -er '109:129' | sb -prf 'PKC_PHOSPHO_SIT' | alb -ns
+>> 150
+```
+
+Looks good.
+
+A common processing step before inferring a phylogenetic tree is to strip out poorly aligned columns. The [TrimAl 'gappyout' algorithm](http://trimal.cgenomics.org/) has been reimplemented in AlignBuddy, so let's use it to clean up the alignment even further ([`--trimal`](AB-TrimAl)).
+
+```bash
+$: alb brk1_aln.gb -trm gappyout -o clustal
+
+>> CLUSTAL X (1.81) multiple sequence alignment
+>> 
+>> 
+>> NM_018462.4                         MAGQEDPVQREIHQDWANREYIEIITSSIKKIADFLNSFDMSCRSRLATL
+>> NM_127829.3                         ---NAVNVGIAVQADWENREFISHISLNVRRLFEFLVQFESTTKSKLASL
+>> NM_133937.1                         MAGQEDPVQREIHQDWANREYIEIITSSIKKISDFLNSFDMSCRSRLATL
+...
+>> XM_019824977.1                      NEKLTALERRIEYIEARVTKLPDSL
+>> XM_019881410.1                      NEKLTALERRIEYIEARVTKETLT*
+>> XM_019984799.1                      NEKLTALERRIEYIEARVTKETLT*
+```
+

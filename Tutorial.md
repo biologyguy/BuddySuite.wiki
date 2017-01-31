@@ -138,7 +138,7 @@ ORIGIN
 //
 ```
 
-This is a pretty standard looking messenger RNA, with 3' and 5' untranslated regions and a classic poly-A tail. Notice that the actual coding sequence (CDS) is listed as an annotation, spanning residues 16-243. Every other record in our subset of 14 also has an annotation for CDS, and we will want to focus on the CDS for our forthcoming phylogenetic analysis of BRK1. We can confirm that every sequence has a CDS annotation with the [`--pull_records_with_feature'](SB-Pull-records-with-feature) command:
+This is a pretty standard looking messenger RNA, with 3' and 5' untranslated regions and a classic poly-A tail. Notice that the actual coding sequence (CDS) is listed as an annotation, spanning residues 16-243. Every other record in our subset of 14 also has an annotation for CDS, and we will want to focus on the CDS for our forthcoming phylogenetic analysis of BRK1. We can confirm that every sequence has a CDS annotation with the [`--pull_records_with_feature`](SB-Pull-records-with-feature) command:
 
 ```bash
 $: sb brk1_mRNA.gb -prf CDS | sb -ns
@@ -196,7 +196,7 @@ ORIGIN
 //
 ```
 
-Notice how all of the annotations now span the same 228 residues? When SeqBuddy pulled out the subsequence, it also shifted the annotations as needed. Part of the 'gene' and 'source' sequence was deleted, but what remains is still annotated; of course this information is no longer useful, so we can clear the records up a bit by removing those two annotations with the [`--delete_features`](SB-Delete-features) command:
+Notice how all of the annotations now span the same 228 residues? When SeqBuddy pulled out the subsequence, it also shifted the annotations as needed. Part of the 'gene' and 'source' sequence was deleted, but what remains is still annotated; of course this information is no longer useful, so we can clean the records up a bit by removing those two annotations with the [`--delete_features`](SB-Delete-features) command:
 
 ```bash
 $: sb brk1_mRNA.gb -efs CDS | sb -df 'gene' 'source'
@@ -230,7 +230,7 @@ ORIGIN
 //
 ```
 
-Great! So we can isolate the coding sequences for each of our sequences and tidy up the record a little bit. For our phylogeny we've decided that we would rather use amino acid alignments instead of nucleotide. The [`--translate`](SB-Translate) tool can handle this:
+Great! So we can isolate the coding sequences for each of our sequences and tidy up the record a little bit. For the phylogeny we're going to use amino acid alignments instead of nucleotide. The [`--translate`](SB-Translate) tool can handle this:
 
 ```bash
 $: sb brk1_mRNA.gb -efs CDS | sb -df 'gene' 'source' | sb -tr
@@ -258,7 +258,7 @@ sb brk1_mRNA.gb -pr 'XM_005063074.1' 'XM_010176471.1'
 >> //
 ```
 
-It looks like these are only partial records... Probably best to just delete them from our analysis with the [`--delete_records`](SB-Delete-records) command, combined with the `--in_place` modifier to overwrite the file with the appropriate files removed:
+It would seem that these are only partial records... Probably best to just delete them from our analysis with the [`--delete_records`](SB-Delete-records) command, combined with the [`--in_place` modifier](SeqBuddy#modifying-flags) to overwrite the file with the appropriate files removed:
 
 ```bash
 sb brk1_mRNA.gb -dr 'XM_005063074.1' 'XM_010176471.1' -i
@@ -270,7 +270,7 @@ sb brk1_mRNA.gb -dr 'XM_005063074.1' 'XM_010176471.1' -i
 >> ~/BuddySuite/brk1_mRNA.gb
 ```
 
-One other thing that seems to be missing from our records are annotations for phosphorylation sites. As we are all experts in BRK1 (\*wink\*), we know that it contains highly conserved binding motifs for both Protein kinase C and Casein Kinase II. We can fetch this information using the [`--prosite_scan`](SB-Prosite-scan) command, which will send our sequences off to [EMBL-EBI's implementation of PROSITE scan](http://www.ebi.ac.uk/interpro/search/sequence-search) and automatically process the results into GenBank annotations for us. We will also redirect the final output into a new file at this point:
+One other thing that seems to be missing from our records are annotations for phosphorylation sites. As we are all experts in BRK1 (\*wink\*), we know that it contains highly conserved binding motifs for both Protein kinase C and Casein Kinase II. We can fetch this information using the [`--prosite_scan`](SB-Prosite-scan) command, which will send our sequences off to [EMBL-EBI's implementation of PROSITE scan](http://www.ebi.ac.uk/interpro/search/sequence-search) and automatically process the results into GenBank annotations. Let's also redirect the final output into a new file, because the Prosite Scan tool can take a few minutes to run:
 
 ```bash
 $: sb brk1_mRNA.gb -efs CDS | sb -df 'gene' 'source' | sb -tr | sb -psc > brk1_mRNA_psc.gb
@@ -311,7 +311,7 @@ ORIGIN
 //
 ```
 
-Now it's time to bring [AlignBuddy](AlignBuddy) into the example, to help us create a multiple sequence alignment from the remaining BRK1 protein sequences. Very smart people have spent a lot of time creating excellent alignment tools, so AlignBuddy does not attempt to do alignments on its own. Instead, its [`--generate_alignment`](AB-Generate-alignment) tool does all the preprocessing required to pass your sequences into third-party software like [Clustal Omega](http://www.clustal.org/omega/) or [MAFFT](http://mafft.cbrc.jp/alignment/software/).
+Now it's time to bring [AlignBuddy](AlignBuddy) into the example to help us create a multiple sequence alignment. Very smart people have spent a good deal of time creating alignment tools, so AlignBuddy does not do alignments on its own. Instead, its [`--generate_alignment`](AB-Generate-alignment) tool handles all the pre-processing required to pass your sequences into third-party software like [Clustal Omega](http://www.clustal.org/omega/) or [MAFFT](http://mafft.cbrc.jp/alignment/software/).
 
 ```bash
 $: alb brk1_mRNA_psc.gb -ga clustalomega

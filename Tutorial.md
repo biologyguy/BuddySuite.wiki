@@ -311,10 +311,11 @@ ORIGIN
 //
 ```
 
-Now it's time to bring [AlignBuddy](AlignBuddy) into the example to help us create a multiple sequence alignment. Very smart people have spent a good deal of time creating alignment tools, so AlignBuddy does not do alignments on its own. Instead, its [`--generate_alignment`](AB-Generate-alignment) tool handles all the pre-processing required to pass your sequences into third-party software like [Clustal Omega](http://www.clustal.org/omega/) or [MAFFT](http://mafft.cbrc.jp/alignment/software/).
+### Interacting with a multiple sequence alignment using [AlignBuddy](AlignBuddy)
+Now it's time to bring [AlignBuddy](AlignBuddy) into the example to help us create a multiple sequence alignment. Very smart people have spent a good deal of time creating alignment tools, so AlignBuddy does not create alignments on its own. Instead, its [`--generate_alignment`](AB-Generate-alignment) tool handles all the pre-processing required to pass your sequences into third-party software like [Clustal Omega](http://www.clustal.org/omega/) or [MAFFT](http://mafft.cbrc.jp/alignment/software/), and then any post-processing to retain sequence annotations.
 
 ```bash
-$: alb brk1_mRNA_psc.gb -ga clustalomega
+$: alb brk1_mRNA_psc.gb -ga clustalomega > brk1_aln.gb
 
 >> Using 24 threads
 >> Read 151 sequences (type: Protein) from /Volumes/Zippy/.sysTemp/tmpneqazna1/tmp.fa
@@ -322,7 +323,145 @@ $: alb brk1_mRNA_psc.gb -ga clustalomega
 ...
 >> Alignment written to .sysTemp/tmpneqazna1/result
 >> Returning to AlignBuddy...
+
+$: sb brk1_aln.gb -pr 'NM_001200626.1'
 ```
 
 ```genbank
+LOCUS       NM_001200626.1          1465 aa                     UNK 01-JAN-1980
+DEFINITION  Ictalurus punctatus BRICK1, SCAR/WAVE actin nucleating complex
+            subunit (brk1), mRNA.
+ACCESSION   NM_001200626
+VERSION     NM_001200626.1
+KEYWORDS    .
+SOURCE
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     CDS             82..161
+                     /codon_start=1
+                     /db_xref="GeneID:100528356"
+                     /gene="brk1"
+                     /note="probable protein brick1"
+                     /product="protein BRICK1"
+                     /protein_id="NP_001187555.1"
+                     /translation="MAGQEDPVQREIHQDWANREYIEVITSSIKKIADFLNSFDMSCRS
+                     RLATLNEKLTALERRIEYIEARVTKGETLT"
+     PKC_PHOSPHO_SIT 112..113
+     PKC_PHOSPHO_SIT 127..128
+     CK2_PHOSPHO_SIT 134..136
+     CK2_PHOSPHO_SIT 141..143
+     CK2_PHOSPHO_SIT 155..157
+ORIGIN
+        1 ---------- ---------- ---------- ---------- ---------- ----------
+       61 ---------- ---------- -magqedpvq reih--qdwa nreyievits sikkiadfln
+      121 sfdms-crsr latlneklt- alerrieyie arvtkgetlt *--------- ----------
+      181 ---------- ---------- ---------- ---------- ---------- ----------
+      241 ---------- ---------- ---------- ---------- ---------- ----------
+      301 ---------- ---------- ---------- ---------- ---------- ----------
+      361 ---------- ---------- ---------- ---------- ---------- ----------
+      421 ---------- ---------- ---------- ---------- ---------- ----------
+      481 ---------- ---------- ---------- ---------- ---------- ----------
+      541 ---------- ---------- ---------- ---------- ---------- ----------
+      601 ---------- ---------- ---------- ---------- ---------- ----------
+      661 ---------- ---------- ---------- ---------- ---------- ----------
+      721 ---------- ---------- ---------- ---------- ---------- ----------
+      781 ---------- ---------- ---------- ---------- ---------- ----------
+      841 ---------- ---------- ---------- ---------- ---------- ----------
+      901 ---------- ---------- ---------- ---------- ---------- ----------
+      961 ---------- ---------- ---------- ---------- ---------- ----------
+     1021 ---------- ---------- ---------- ---------- ---------- ----------
+     1081 ---------- ---------- ---------- ---------- ---------- ----------
+     1141 ---------- ---------- ---------- ---------- ---------- ----------
+     1201 ---------- ---------- ---------- ---------- ---------- ----------
+     1261 ---------- ---------- ---------- ---------- ---------- ----------
+     1321 ---------- ---------- ---------- ---------- ---------- ----------
+     1381 ---------- ---------- ---------- ---------- ---------- ----------
+     1441 ---------- ---------- -----
+//
+```
+
+So there are a few things to look at here. First, notice that the annotations have all been adjusted to account for the gaps; we'll be using this property to further assess the quality of our alignment in a little bit. Of course we can immediately see that something is not quite right with our alignment, even from this single record, because most of it is gaps. It will be easier to assess what's going on if we use [`--screw_formats`](AB-Screw-formats) to switch to a more conventional alignment format like clustal.
+
+```bash
+$: alb brk1_aln.gb -sf 
+
+```
+
+It looks like record NM_129400.3 might be causing the problem. Let's take a quick look at that record to see what's going on:
+
+```bash
+$: alb brk1_aln.gb -pr 'NM_129400.3'
+
+>> LOCUS       NM_129400.3             1416 aa                     UNK 01-JAN-1980
+>> DEFINITION  Arabidopsis thaliana SCAR homolog 2 (SCAR2), mRNA.
+>> ACCESSION   NM_129400
+>> VERSION     NM_129400.3
+>> KEYWORDS    .
+>> SOURCE      .
+>>   ORGANISM  .
+>>             .
+>> FEATURES             Location/Qualifiers
+>>      CDS             1..1416
+>>                      /codon_start=1
+>>                      /db_xref="Araport:AT2G38440"
+>>                      /db_xref="GeneID:818425"
+>>                      /db_xref="TAIR:AT2G38440"
+>>                      /gene="SCAR2"
+>>                      /gene_synonym="ATSCAR2; DIS3; IRREGULAR TRICHOME  BRANCH1;
+>>                      IRREGULAR TRICHOME BRANCH1; ITB1; SCAR homolog 2; SCAR
+>>                      HOMOLOG 2; T19C21.7; T19C21_7; WAVE4"
+...
+```
+
+Ah ha! It's not a BRK1 gene. It's actually SCAR2, which is a BRK1 interacting protein. It must have been pulled into our DatabaseBuddy search because it's mentioned somewhere in its comments... It would have been better if we had of searched for 'brk1[Gene Name]', instead of 'brk1', but what's done is done. Let's just remove the problem record with AlignBuddy's version of [`--delete_records`](AB-Delete-Records) (which will adjust gaps and features for us):
+
+```bash
+$: alb brk1_aln.gb -dr 'NM_129400.3' -i
+
+>> # ####################### Deleted records ######################## #
+>> # Alignment 1
+>> NM_129400.3
+>> # ################################################################ #
+>> File over-written at:
+>> ~/BuddySuite/brk1_aln.gb
+```
+
+And look at our example record again:
+
+```
+$: sb brk1_aln.gb -pr 'NM_001200626.1'
+```
+
+```genbank
+LOCUS       NM_001200626.1           200 aa                     UNK 01-JAN-1980
+DEFINITION  Ictalurus punctatus BRICK1, SCAR/WAVE actin nucleating complex
+            subunit (brk1), mRNA.
+ACCESSION   NM_001200626
+VERSION     NM_001200626.1
+KEYWORDS    .
+SOURCE
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     CDS             82..161
+                     /codon_start=1
+                     /db_xref="GeneID:100528356"
+                     /gene="brk1"
+                     /note="probable protein brick1"
+                     /product="protein BRICK1"
+                     /protein_id="NP_001187555.1"
+                     /translation="MAGQEDPVQREIHQDWANREYIEVITSSIKKIADFLNSFDMSCRS
+                     RLATLNEKLTALERRIEYIEARVTKGETLT"
+     PKC_PHOSPHO_SIT 112..113
+     PKC_PHOSPHO_SIT 127..128
+     CK2_PHOSPHO_SIT 134..136
+     CK2_PHOSPHO_SIT 141..143
+     CK2_PHOSPHO_SIT 155..157
+ORIGIN
+        1 ---------- ---------- ---------- ---------- ---------- ----------
+       61 ---------- ---------- -magqedpvq reih--qdwa nreyievits sikkiadfln
+      121 sfdms-crsr latlneklt- alerrieyie arvtkgetlt *--------- ----------
+      181 ---------- ----------
+//
 ```

@@ -6,7 +6,7 @@ Generate a phylogenetic tree using third party inference tools. Basic default pa
 As the job runs, any output the tool normally generates will be streamed to stderr for your reference (suppressible with the '-q' flag). If the program generates files as part of its normal operation, these are sent to a temporary directory and deleted once PhyloBuddy finishes the job. To save these files, specify a directory with the '-k' flag ([example 3](PB-Generate-tree#usage-example-3)).
  
 ### Inference tools currently supported 
-The alignment programs listed below are currently supported by PhyloBuddy. The default binary names that PhyloBuddy will search for in your PATH are the exact names listed below, except all in lower case (e.g., 'raxml', instead of 'RAxML'). If your version of the software has a different name or is not in your system PATH, explicitly set the name or path as the [first positional argument](PB-Generate-tree#inference-tool--str-).
+The alignment programs listed below are currently supported by PhyloBuddy. The default binary names that PhyloBuddy will search for in your [PATH](http://www.linfo.org/path_env_var.html) are the exact names listed below, except all in lower case (e.g., 'raxml', instead of 'RAxML'). If your version of the software has a different name or is not in your system [PATH](http://www.linfo.org/path_env_var.html), explicitly set the name or path as the [first positional argument](PB-Generate-tree#inference-tool--str-).
 
 * [FastTree](http://www.microbesonline.org/fasttree/#Install)
 * [PHYML](http://www.atgc-montpellier.fr/phyml/versions.php)
@@ -16,7 +16,7 @@ Note that the binaries for these programs are not included with the BuddySuite, 
 
 ### Arguments
 #### Inference tool ( _str_ )
-**Optional**. If not set, PhyloBuddy will try to find an inference program on your system and will execute the first one it detects. Otherwise, specify the name of a tree building tool in your PATH or the path to the binary on your system; the actual name of the program is not important, as PhyloBuddy will determine which program you are calling automatically.
+**Optional**. If not set, PhyloBuddy will try to find an inference program on your system and will execute the first one it detects. Otherwise, specify the name of a tree building tool in your [PATH](http://www.linfo.org/path_env_var.html) or the path to the binary on your system; the actual name of the program is not important, as PhyloBuddy will determine which program you are calling automatically.
 
 #### Program specific parameters ( _str_ )
 **Optional**. There are many optional parameters that each inference tool may accept (see their documentation for details). This argument injects further commands into the final call that PhyloBuddy makes to the wrapped program. It can only be used if an inference tool is specified as the first argument, and make sure to enclose all additional tool specific arguments in double quotes (so PhyloBuddy doesn't try to interpret them itself). See [example 3](PB-Generate-tree#usage-example-3) for a demonstration of the proper syntax.  
@@ -54,7 +54,7 @@ Returning to PhyloBuddy...
 ```
 
 #### Usage example 2
-Specify a specific version of RAxML not in your system PATH
+Specify a specific version of RAxML not in your system [PATH](http://www.linfo.org/path_env_var.html)
 
 `$: pb Mnemiopsis.nex -gt '/path/to/raxml_v8.2.4/raxmlHPC-SSE3`
 

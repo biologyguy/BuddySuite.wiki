@@ -35,25 +35,25 @@ $: sb brk1_mRNA.gb -ns
 
 You may get slightly different results because GenBank is being continuously updated, but you shouldn't have a wildly different number than 153. If you wish to work with the exact sequences used to create this tutorial, they can be [found here](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/brk1_mRNA.gb).
 
-Now let's have a look at what was actually downloaded by listing all of the sequence IDs with the [`--list-ids`](SB-List-IDs) command. By passing in the optional argument `5`, the output will be organized into five columns:
+Now let's have a look at what was actually downloaded by listing all of the sequence IDs with the [`--list-ids`](SB-List-IDs) command. By passing a number into the optional `columns` argument, the output will be organized into that many columns (in this case, five):
 
 ```bash
 $: sb brk1_mRNA.gb -li 5
->> XM_015069351.1	XM_002925023.3	XM_014607950.2	XM_003217549.3	XM_012471870.1
->> XM_012441180.1	NM_129400.3	NM_127829.3	XM_007254551.2	XM_014006305.1
+>> XM_015069351.1       XM_002925023.3  XM_014607950.2  XM_003217549.3  XM_012471870.1
+>> XM_012441180.1       NM_129400.3     NM_127829.3     XM_007254551.2  XM_014006305.1
 ...
->> XM_008697894.1	XM_006206815.2	NM_001171700.1	NM_001171693.1	NM_001015994.2
->> XM_018093034.1	XM_005796913.1	NM_001111720.1
+>> XM_008697894.1       XM_006206815.2  NM_001171700.1  NM_001171693.1  NM_001015994.2
+>> XM_018093034.1       XM_005796913.1  NM_001111720.1
 ```
 
-It looks like many of sequences have not been curated (i.e., they are labelled with the XM designation). Let's see exactly how many of the sequences are actually curated by piping the results of the [`--pull_records`](SB-Pull-records) command into the [`--num_seqs`](SB-Number-of-sequences) command:
+It looks like many sequences have not been curated (i.e., they are labelled with the XM designation). Let's see exactly how many of the sequences are actually curated by piping the results of the [`--pull_records`](SB-Pull-records) command into the [`--num_seqs`](SB-Number-of-sequences) command:
 
 ```bash
 $: sb brk1_mRNA.gb -pr "NM_" | sb -ns
 >> 14
 ```
 
-[Piping data](http://ryanstutorials.net/linuxtutorial/piping.php) to and from BuddySuite tools is a core feature of the suite. Whether the piped data comes from a BuddySuite tool or not doesn't matter, so long as the data is sent to [stdout](https://en.wikipedia.org/wiki/Standard_streams#Standard_output_.28stdout.29) in any of the [sequence, alignment, or tree formats supported by the receiving tool](Supported-formats).
+[Piping data](http://ryanstutorials.net/linuxtutorial/piping.php) to and from BuddySuite tools is a core feature of the suite. It doesn't matter whether the piped data comes from a BuddySuite tool or not, so long as the data is sent to [stdout](https://en.wikipedia.org/wiki/Standard_streams#Standard_output_.28stdout.29) in any of the [sequence, alignment, or tree formats supported](Supported-formats) by the receiving tool.
 
 Be careful though! Not all BuddySuite tools actually return sequence, alignment, or tree data. We just saw this in the previous example, because [`--num_seqs`](SB-Number-of-sequences) returns a number. If we tried to pipe this back into [`--list-ids`](SB-List-IDs), it would fail:
 
@@ -65,9 +65,9 @@ $: sb brk1_mRNA.gb -pr "NM_" | sb -ns | sb -li 5
 >> Try explicitly setting with -f flag.
 ```
 
-The term 'file-like' object is a bit cryptic, as it refers to how SeqBuddy is trying to read the data from the terminal, but if you run into an error message like this check to see if the output from one of your steps isn't actually sequence data.
+The term 'file-like' object is a bit cryptic, as it refers to how SeqBuddy is trying to read the data from the terminal, but if you run into an error message like this check to see if the output from one of your steps is non-sequence data.
 
-Fourteen records is a manageable number to visually inspect, so let's have a look at them:
+Fourteen records is a manageable number to visually inspect, so have a quick look at them:
 
 ```bash
 $: sb brk1_mRNA.gb -pr "NM_"
@@ -80,7 +80,7 @@ $: sb brk1_mRNA.gb -pr "NM_"
 >> //
 ```
 
-There is quite a bit of meta data associated with the GenBank records, so for clarity a single record which is more compact than the others is listed below:
+There is quite a bit of meta data associated with these GenBank records, so for clarity we will often pull out a single record (`$: sb brk1_mRNA.gb -pr 'NM_001200626'`) in the following steps as a sanity check:
 
 ```genbank
 LOCUS       NM_001200626             439 bp    DNA     linear   VRT 10-JUL-2016
@@ -123,14 +123,14 @@ ORIGIN
 //
 ```
 
-This is a pretty standard looking messenger RNA, with 3' and 5' untranslated regions and a classic poly-A tail. Notice that the actual coding sequence (CDS) is listed as an annotation, spanning residues 16-243. Every other record in our subset of 14 also has an annotation for CDS, and we will want to focus on the CDS for our forthcoming phylogenetic analysis of BRK1. We can confirm that every sequence has a CDS annotation with the [`--pull_records_with_feature`](SB-Pull-records-with-feature) command:
+This is a pretty standard looking messenger RNA, with 3' and 5' untranslated regions and a classic poly-A tail. Notice that the actual coding sequence (CDS) is listed as an annotation, spanning residues 16-243. Every other record in our subset of 14 curated sequences also has a CDS annotation, which is what we want to focus on for our forthcoming phylogenetic analysis. We should still confirm that all 153 sequences in our dataset have a CDS annotation, however, so let's use the [`--pull_records_with_feature`](SB-Pull-records-with-feature) command:
 
 ```bash
 $: sb brk1_mRNA.gb -prf CDS | sb -ns
 >> 153
 ```
 
-All 153 sequences were returned, so we know they are all appropriately annotated. Now we should pull each CDS out of its record using [`--extract_feature_sequences`](SB-Extract-feature-sequences).
+All 153 sequences were returned, meaning all are appropriately annotated. Now we should pull each CDS out of its record using [`--extract_feature_sequences`](SB-Extract-feature-sequences).
 
 ```bash
 $: sb brk1_mRNA.gb -efs CDS
@@ -141,7 +141,7 @@ $: sb brk1_mRNA.gb -efs CDS
 >> //
 ```
 
-Again, let's just look at NM_001200626 using `| $: sb -pr 'NM_001200626'` (we'll keep doing this for demonstration):
+Again, let's just look at NM_001200626:
 
 ```genbank
 LOCUS       NM_001200626             228 bp    DNA     linear   VRT 10-JUL-2016
@@ -217,6 +217,7 @@ Great! So we can isolate the coding sequences for each of our sequences and tidy
 
 ```bash
 $: sb brk1_mRNA.gb -efs CDS | sb -df 'gene' 'source' | sb -tr
+
 >> Warning: size mismatch between aa and nucl seqs for XM_010176471.1 --> 146, 48
 >> Warning: size mismatch between aa and nucl seqs for XM_005063074.1 --> 199, 66
 >> LOCUS       XM_009569415              38 aa                     UNK 01-JAN-1980
@@ -228,20 +229,69 @@ $: sb brk1_mRNA.gb -efs CDS | sb -df 'gene' 'source' | sb -tr
 >> //
 ```
 
-Uh-oh... Looks like there's something a little weird with records XM_010176471.1 and XM_005063074.1. Use [`--pull_records`](SB-Pull-records) to check them out:
+Uh-oh... There's a warning message telling us that there's something a little weird with records XM_010176471.1 and XM_005063074.1. Use [`--pull_records`](SB-Pull-records) to check them out:
 
 ```bash
 sb brk1_mRNA.gb -pr 'XM_005063074.1' 'XM_010176471.1'
->> LOCUS       XM_010176471             146 bp    DNA     linear   VRT 06-NOV-2014
->>DEFINITION  PREDICTED: Caprimulgus carolinensis BRICK1, SCAR/WAVE
-...
->>      CDS             <1..>146
-...
->>       181 ggggggtggg ccgggccgg
->> //
 ```
 
-It would seem that these are only partial records... Probably best to just delete them from our analysis with the [`--delete_records`](SB-Delete-records) command, combined with the [`--in_place` modifier](SeqBuddy#modifying-flags) to overwrite the file with the appropriate files removed:
+```genbank
+LOCUS       XM_005063074             199 bp    DNA     linear   VRT 20-APR-2016
+DEFINITION  PREDICTED: Ficedula albicollis BRICK1, SCAR/WAVE actin nucleating
+            complex subunit (BRK1), partial mRNA.
+...
+COMMENT     MODEL REFSEQ:  This record is predicted by automated computational
+            analysis. This record is derived from a genomic sequence
+            (NW_004792212.1) annotated using gene prediction method: Gnomon.
+            Also see:
+            Documentation of NCBI's Annotation Process
+            Release 101
+            pipeline
+            COMPLETENESS: incomplete on both ends.
+FEATURES             Location/Qualifiers
+     source          1..199
+                     /chromosome="Unknown"
+                     /collection_date="2009"
+                     /country="Sweden: Oland"
+                     /db_xref="taxon:59894"
+                     /isolate="OC2"
+                     /mol_type="mRNA"
+                     /organism="Ficedula albicollis"
+                     /sex="male"
+     gene            <1..>199
+                     /db_xref="GeneID:101821110"
+                     /gene="BRK1"
+                     /note="Derived by automated computational analysis using
+                     gene prediction method: Gnomon. Supporting evidence
+                     includes similarity to: 11 Proteins, and 84% coverage of
+                     the annotated genomic feature by RNAseq alignments,
+                     including 18 samples with support for all annotated
+                     introns"
+     CDS             <1..>199
+                     /codon_start=1
+                     /db_xref="GeneID:101821110"
+                     /gene="BRK1"
+                     /product="protein BRICK1"
+                     /protein_id="XP_005063131.1"
+                     /translation="EIHQDWANREYIEVITSSIKKIADFLNSFDMSCRSRLATLNEKLT
+                     ALERRIEYIEARVSSGGWAGP"
+ORIGIN
+        1 gagatccacc aggactgggc caaccgcgag tacatcgagg tgatcaccag ctccatcaag
+       61 aagatcgcgg acttcctcaa ctccttcgac atgtcgtgcc ggtcccgact ggccaccctg
+      121 aacgagaagc tgacggcgct ggagcggagg atcgagtaca tcgaggcccg ggtgagcagc
+      181 ggggggtggg ccgggccgg
+//
+```
+
+It would seem that these are both partial records... We should check that there aren't more partials in our set, but just happened to be the proper length for translation. To do so, we can again use [`--pull_records`](SB-Pull-records), but instead of restricting ourselves to the sequence IDs, we'll pass in the optional parameter 'full' to search through the record comments as well.
+
+```bash
+sb brk1_mRNA.gb -pr 'partial' full | sb -ns
+
+>> 2
+```
+
+So it's just those two records; probably best to delete them from our analysis with the [`--delete_records`](SB-Delete-records) command. By combining this command with the [`--in_place` modifier](SeqBuddy#modifying-flags), the file will be overwritten with the appropriate records removed:
 
 ```bash
 sb brk1_mRNA.gb -dr 'XM_005063074.1' 'XM_010176471.1' -i
@@ -249,7 +299,7 @@ sb brk1_mRNA.gb -dr 'XM_005063074.1' 'XM_010176471.1' -i
 >> XM_005063074.1
 >> XM_010176471.1
 >> # ################################################################ #
->> File over-written at:
+>> File overwritten at:
 >> ~/BuddySuite/brk1_mRNA.gb
 ```
 

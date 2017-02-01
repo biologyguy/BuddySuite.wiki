@@ -6,7 +6,7 @@ Generate a multiple sequence alignment using third party alignment tools. Basic 
 As the job runs, any output the tool normally generates will be streamed to stderr for your reference (suppressible with the '-q' flag). If the program generates files as part of its normal operation, these are sent to a temporary directory and deleted once AlignBuddy finishes the job. To save these files, specify a directory with the '-k' flag ([example 4](AB-Generate-alignment#usage-example-4)).
 
 ### Alignment tools currently supported 
-The alignment programs listed below are currently supported by AlignBuddy. The default binary names that AlignBuddy will search for in your PATH are the exact names listed below, except all in lower case (e.g., 'mafft', instead of 'MAFFT'). If your version of the software has a different name or is not in your system PATH, explicitly set the name or path as the [first positional argument](AB-Generate-alignment#alignment-tool--str-).
+The alignment programs listed below are currently supported by AlignBuddy. The default binary names that AlignBuddy will search for in your [PATH](http://www.linfo.org/path_env_var.html) are the exact names listed below, except all in lower case (e.g., 'mafft', instead of 'MAFFT'). If your version of the software has a different name or is not in your system [PATH](http://www.linfo.org/path_env_var.html), explicitly set the name or path as the [first positional argument](AB-Generate-alignment#alignment-tool--str-).
 
 * [ClustalOmega](http://www.clustal.org/omega/#Download)  
 * [ClustalW2](http://www.clustal.org/clustal2/#Download)  
@@ -19,7 +19,7 @@ Note that the binaries for these programs are not included with the BuddySuite, 
 
 ### Arguments
 #### Alignment tool ( _str_ )
-**Optional**. If not set, AlignBuddy will try to find an alignment program on your system and will execute the first one it detects. Otherwise, specify the name of the alignment tool in your PATH or the path to the binary on your system; the actual name of the program is not important, as AlignBuddy will determine which program you are calling automatically.
+**Optional**. If not set, AlignBuddy will try to find an alignment program on your system and will execute the first one it detects. Otherwise, specify the name of the alignment tool in your [PATH](http://www.linfo.org/path_env_var.html) or the path to the binary on your system; the actual name of the program is not important, as AlignBuddy will determine which program you are calling automatically.
 
 #### Program specific parameters ( _str_ )
 **Optional**. There are many optional parameters that each alignment tool may accept (see their documentation for details). This argument injects further commands into the final call that AlignBuddy makes to the wrapped program. It can only be used if an alignment tool is specified as the first argument, and make sure to enclose all additional tool specific arguments in double quotes (so AlignBuddy doesn't try to interpret them itself). See [example 2](AB-Generate-alignment#usage-example-2) for a demonstration of the proper syntax.
@@ -255,7 +255,7 @@ ORIGIN
 ```
 
 #### Usage example 2
-Specify a specific version of PRANK not in your system PATH
+Specify a specific version of PRANK not in your system [PATH](http://www.linfo.org/path_env_var.html)
 
 `$: alb Mnemiopsis_Panxs.gb -ga /path/to/prank_v140603 -o fasta`
 

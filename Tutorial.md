@@ -283,7 +283,7 @@ ORIGIN
 //
 ```
 
-It would seem that these are both partial records... We should check that there aren't more partials in our set, but just happened to be the proper length for translation. To do so, we can again use [`--pull_records`](SB-Pull-records), but instead of restricting ourselves to the sequence IDs, we'll pass in the optional parameter 'full' to search through the record comments as well.
+It would seem that these are both partial records... We should check that more partials are not lurking in our dataset, but didn't throw a warning message because they happened to be the proper length for translation. To do so, we can again use [`--pull_records`](SB-Pull-records) command, but instead of restricting ourselves to the sequence IDs we'll pass in the optional parameter 'full' to search through the record comments as well.
 
 ```bash
 sb brk1_mRNA.gb -pr 'partial' full | sb -ns
@@ -303,7 +303,7 @@ sb brk1_mRNA.gb -dr 'XM_005063074.1' 'XM_010176471.1' -i
 >> ~/BuddySuite/brk1_mRNA.gb
 ```
 
-One other thing that seems to be missing from our records are annotations for phosphorylation sites. As we are all experts in BRK1 (\*wink\*), we know that it contains highly conserved binding motifs for both Protein kinase C and Casein Kinase II. We can fetch this information using the [`--prosite_scan`](SB-Prosite-scan) command, which will send our sequences off to [EMBL-EBI's implementation of PROSITE scan](http://www.ebi.ac.uk/interpro/search/sequence-search) and automatically process the results into GenBank annotations. Let's also redirect the final output into a new file, because the Prosite Scan tool can take a few minutes to run:
+One other thing that seems to be missing from our records are annotations for phosphorylation sites. As we are all experts in BRK1 (\*wink\*), we know that it contains highly conserved binding motifs for both Protein Kinase C and Casein Kinase II. We can fetch this information using the [`--prosite_scan`](SB-Prosite-scan) command, which will send our sequences off to [EMBL-EBI's implementation of PROSITE scan](http://www.ebi.ac.uk/interpro/search/sequence-search) and automatically process the results into GenBank annotations. Let's also redirect the final output into a new file, because the Prosite Scan tool can take a few minutes to run:
 
 ```bash
 $: sb brk1_mRNA.gb -efs CDS | sb -df 'gene' 'source' | sb -tr | sb -psc > brk1_mRNA_psc.gb
@@ -344,7 +344,17 @@ ORIGIN
 ```
 
 ### Interacting with a multiple sequence alignment using [AlignBuddy](AlignBuddy)
-Now it's time to bring [AlignBuddy](AlignBuddy) into the example to help us create a multiple sequence alignment. Very smart people have spent a good deal of time creating alignment tools, so AlignBuddy does not create alignments on its own. Instead, its [`--generate_alignment`](AB-Generate-alignment) tool handles all the pre-processing required to pass your sequences into third-party software like [Clustal Omega](http://www.clustal.org/omega/) or [MAFFT](http://mafft.cbrc.jp/alignment/software/), and then any post-processing to retain sequence annotations.
+Now it's time to bring [AlignBuddy](AlignBuddy) into the example to help us create a multiple sequence alignment. Very smart people have spent a good deal of time creating alignment tools, so AlignBuddy does not calculate alignments on its own. Instead, its [`--generate_alignment`](AB-Generate-alignment) tool handles all the pre-processing required to pass your sequences into third-party software like [Clustal Omega](http://www.clustal.org/omega/) or [MAFFT](http://mafft.cbrc.jp/alignment/software/), then it post-processes the results to retain sequence annotations.
+
+```bash
+$: alb brk1_mRNA_psc.gb -ga clustalomega
+
+>> AttributeError: clustalomega is not a recognized alignment tool. Please check your spelling (case sensitive)
+```
+
+Whoops. Clustal Omega hasn't been installed on our computer! Go to the [Clustal website](http://www.clustal.org/omega/) to get the software, then make sure that 'clustalomega' is [visible in your PATH](Installation-Guide#optional-dependencies).
+
+Once you get the [`--generate_alignment`](AB-Generate-alignment) command working, redirect the output into a new alignment file. The use SeqBuddy to pull out our example record again. 
 
 ```bash
 $: alb brk1_mRNA_psc.gb -ga clustalomega > brk1_aln.gb
@@ -412,13 +422,13 @@ ORIGIN
 //
 ```
 
-So there are a few things to look at here. First, notice that the annotations have all been adjusted to account for the gaps; we'll be using this property to further assess the quality of our alignment in a little bit. We can also see that something is not quite right with our alignment, because BRK1 is a highly conserved protein around 100 amino acids long, while our alignment is almost 1500 amino acids in length (most of which is gaps in this record). It might be easier to assess what's going on if we use [`--screw_formats`](AB-Screw-formats) to switch to a more conventional alignment format like CLUSTAL.
+So there are a few things to look at here. First, notice that the GenBank annotations have all been adjusted to account for the gaps; we'll be using this property to further assess our alignment in a little bit. We can also see that something is not quite right, because BRK1 is a highly conserved protein around 100 amino acids long, yet our alignment is almost 1500 amino acids long (most of which is gaps in this record). It might be easier to assess the situation if we use [`--screw_formats`](AB-Screw-formats) to switch to a more conventional alignment format like CLUSTAL.
 
 ```bash
 $: alb brk1_aln.gb -sf clustal
 ```
 
-[The output can be viewed here.]() It looks like record NM_129400.3 might be causing the problem, so let's take a quick peak at that record to see what's going on:
+[The output can be viewed here.]() It looks like record NM_129400.3 might be causing the problem, so let's take a quick peak at that record to see what's up:
 
 ```bash
 $: alb brk1_aln.gb -pr 'NM_129400.3'
@@ -433,7 +443,7 @@ $: alb brk1_aln.gb -pr 'NM_129400.3'
 >> //
 ```
 
-Ah ha! It's not a BRK1 gene. It's actually SCAR2, which is a BRK1 interacting protein. It must have been pulled into our DatabaseBuddy search because it's mentioned somewhere in its comments... It would have been better if we had of used the search term 'brk1[Gene Name]' (NCBI-specific syntax), instead of just 'brk1', but what's done is done. Let's go ahead and remove the problem record with AlignBuddy's version of [`--delete_records`](AB-Delete-Records), which will adjust gaps and features for us:
+Ah ha! It's not a BRK1 gene. It's actually SCAR2, which is a BRK1 interacting protein. It must have been pulled into our DatabaseBuddy search because it's mentioned somewhere in its comments... It would have been better if we had of used the search term 'brk1[Gene Name]' (NCBI-specific syntax) instead of just 'brk1' when we searched GenBank, but no big deal. Let's go ahead and remove the problem record with AlignBuddy's version of [`--delete_records`](AB-Delete-Records); which, unlike the [SeqBuddy version](SB-Delete-Records), will remove any columns that are 100% gaps after deleting records:
 
 ```bash
 $: alb brk1_aln.gb -dr 'NM_129400.3' -i
@@ -484,7 +494,7 @@ ORIGIN
 //
 ```
 
-This seems more reasonable. Let's pretend that we believe BRK1 requires at least one PKC binding site between residues 25 and 45, which corresponds to aligned positions 109 through 129 in our example sequence. We can confirm that all 150 of our sequences have this crucial motif by extracting the target range with [`--extract_regions`](AB-Extract-regions), and then using [`--pull_records_with_feature`](SB-Pull-records-with-feature) to confirm a PKC site:
+This seems much more reasonable. Let's say that BRK1 requires at least one PKC binding site between residues 25 and 45, which corresponds to aligned positions 109 through 129 in our example sequence. We can confirm that all 150 of our remaining sequences have this crucial motif by extracting the target range with [`--extract_regions`](AB-Extract-regions), and then using [`--pull_records_with_feature`](SB-Pull-records-with-feature) to confirm a PKC site:
 
 ```bash
 $: alb brk1_aln.gb -er '109:129' | sb -prf 'PKC_PHOSPHO_SIT' | alb -ns
@@ -508,5 +518,14 @@ $: alb brk1_aln.gb -trm gappyout -o clustal
 >> XM_019824977.1                      NEKLTALERRIEYIEARVTKLPDSL
 >> XM_019881410.1                      NEKLTALERRIEYIEARVTKETLT*
 >> XM_019984799.1                      NEKLTALERRIEYIEARVTKETLT*
+```
+
+Doing a visual inspection of this alignment in CLUSTAL format convinces us we're in good shape to move forward with phylogenetic inference, so let's save the 'gappyout' version in GenBank format before moving on.
+
+```bash
+$: alb brk1_aln.gb -trm gappyout -i
+
+>> File over-written at:
+>> ~/BuddySuite/brk1_aln.gb
 ```
 

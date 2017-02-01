@@ -9,4 +9,5 @@ Main Toolkit Pages
 Further Reading
 ===============
 - [[Beginners Guide]]
+- [[Tutorial]]
 - [[Developers]]

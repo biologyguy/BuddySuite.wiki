@@ -20,9 +20,9 @@ DbBuddy> help database
 
 The output will be green in your terminal window, and explains what the `database` command does. You can also type the word `help` on it's own to get a full list of available commands.
 
-[<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/db_brk1_download.png" />](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/db_brk1_download.png)
+[<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/db_brk1_download.png" />](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/db_brk1_download.png)
 
-([Click to enlarge](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/db_brk1_download.png))
+([Click to enlarge](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/db_brk1_download.png))
 
 One common 'gotcha' with DatabaseBuddy happens during the final `write` step. You MUST first specify the format you want to write your fetched sequences in (in this case, we selected GenBank format), otherwise you will create a summary file with no actual sequence data.
 
@@ -35,7 +35,7 @@ $: sb brk1_mRNA.gb -ns
 >> 153
 ```
 
-You may get slightly different results because GenBank is being continuously updated, but you shouldn't have a wildly different number than 153. If you wish to work with the exact sequences used to create this tutorial, they can be [found here](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/brk1_mRNA.gb).
+You may get slightly different results because GenBank is being continuously updated, but you shouldn't have a wildly different number than 153. If you wish to work with the exact sequences used to create this tutorial, they can be [found here](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/brk1_mRNA.gb).
 
 Now let's have a look at what was actually downloaded by listing all of the sequence IDs with the [`--list-ids`](SB-List-IDs) command. By passing a number into the optional `columns` argument, the output will be organized into that many columns (in this case, five):
 

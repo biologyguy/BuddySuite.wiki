@@ -77,7 +77,7 @@ DatabaseBuddy | db
 PhyloBuddy | pb
 SeqBuddy | sb
 
-Check that these commands are not currently used in your system path:
+Check that these commands are not currently used in your system [PATH](http://www.linfo.org/path_env_var.html):
 
 `$: which sb alb pb db`
 
@@ -93,12 +93,12 @@ alias db="databasebuddy"
 If there is a conflict, just select something else that makes sense to you.
 
 ## Optional dependencies
-Some of the BuddySuite modules rely on optional third-party packages and tools to unlock all of their functionality. You do NOT need to install these unless you actually have use for them! The BuddySuite tools will let you know if/when they should be installed. Note that any third-party dependencies MUST be placed somewhere in your PATH, such as `/usr/local/bin` on UNIX machines ([see here for a great blog post on how to manage your PATH](https://quickleft.com/blog/command-line-tutorials-path/)).
+Some of the BuddySuite modules rely on optional third-party packages and tools to unlock all of their functionality. You do NOT need to install these unless you actually have use for them! The BuddySuite tools will let you know if/when they should be installed. Note that any third-party dependencies MUST be placed somewhere in your [PATH](http://www.linfo.org/path_env_var.html), such as `/usr/local/bin` on UNIX machines ([see here for a good blog post on how to manage your PATH](https://quickleft.com/blog/command-line-tutorials-path/)).
 
 Below is a full listing of these extra programs.
 
 #### SeqBuddy
-Four BLAST binaries (makeblastdb, blastcmd, blastp, and blastn) from the [NCBI C++ tool kit](http://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/). The names of these programs in your PATH must be exact for SeqBuddy to recognize them.
+Four BLAST binaries (makeblastdb, blastcmd, blastp, and blastn) from the [NCBI C++ tool kit](http://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/). The names of these programs in your [PATH](http://www.linfo.org/path_env_var.html) must be exact for SeqBuddy to recognize them.
 
 #### AlignBuddy
 The AlignBuddy [generate_alignment](https://github.com/biologyguy/BuddySuite/wiki/AB-Generate-alignment) function wraps the following third party alignment programs: 

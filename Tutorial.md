@@ -1,14 +1,14 @@
 # Getting to know BuddySuite
 So you've heard that the BuddySuite toolkits can [make your life easier](http://biorxiv.org/content/early/2016/12/15/040675) and you've [installed it on your machine](Installation-Guide), but now what? There are over 100 tools spread across four separate programs ([SeqBuddy](SeqBuddy), [AlignBuddy](AlignBuddy), [PhyloBuddy](PhyloBuddy), and [DatabaseBuddy](DatabaseBuddy)), which is a bit much to just dive right into. 
 
-To get you started, the following tutorial will walk you through a full workflow that begins by downloading a collection of RefSeq mRNAs and ends with a phylogenetic tree describing the relationship among those sequences. This should give you a nice sampling of the BuddySuite commands, familiarize you with the general syntax and scope of the tools available, and hopefully whet your appetite for exploring the other functionality not covered here.
+To get you started, the following tutorial is a walk-through of a full workflow that begins by downloading a collection of RefSeq mRNAs and ends with a phylogenetic tree. This should give you a nice sampling of the BuddySuite commands, familiarize you with the general syntax and scope of the tools available, and hopefully whet your appetite for exploring the rest of the suite.
 
-Note that we will be using the [short-form aliases](Installation-Guide#creating-aliases-on-unix-systems) of each toolkit throughout the tutorial (alb=AlignBuddy, db=DatabaseBuddy, pb=PhyloBuddy, sb=SeqBuddy), while all tool flags will be given in long-form in the description and short-form in the actual example (e.g., --pull_records, -pr).
+Note that we will be using [short-form aliases](Installation-Guide#creating-aliases-on-unix-systems) of each toolkit throughout the tutorial (alb=AlignBuddy, db=DatabaseBuddy, pb=PhyloBuddy, sb=SeqBuddy), while tool flags will be given in long-form in the description and short-form in the actual example (e.g., --pull_records, -pr).
 
 So let's begin...
 
 ### Download mRNAs for the BRICK1 gene (BRK1) from GenBank using [DatabaseBuddy](DatabaseBuddy)
-Below is a screen capture of a DatabaseBuddy session where [RefSeq mRNAs](https://www.ncbi.nlm.nih.gov/books/NBK50679/#RefSeqFAQ.what_is_the_difference_between) are pulled from GenBank for the cytoskeleton protein BRK1. Instead of describing each step here in the tutorial, you are referred to the `help` command inside DatabaseBuddy; simply type `help` and then the keyword before you run the actual example commands. For instance, before running the first command `database ncbi_nuc`, do the following:
+Below is a screen capture of a DatabaseBuddy session where [RefSeq mRNAs](https://www.ncbi.nlm.nih.gov/books/NBK50679/#RefSeqFAQ.what_is_the_difference_between) are retrieved from GenBank for the cytoskeleton protein BRK1. As you replicate each step yourself, take a moment to familiarize yourself with the commands being used by typing `help` and then the keyword before you run the actual example command. For instance, before running the first command `database ncbi_nuc`, do the following:
 
 ```
 DbBuddy> help database
@@ -25,15 +25,15 @@ The output will be green in your terminal window, and explains what the `databas
 
 One common 'gotcha' with DatabaseBuddy happens during the final `write` step. You MUST first specify the format you want to write your fetched sequences in (in this case, we selected GenBank format), otherwise you will create a summary file with no actual sequence data.
 
-### Analyze and tidy up the BRK1 sequences you have downloaded with [SeqBuddy](SeqBuddy)
-We downloaded well over 100 mRNAs. To get an exact count, use the [`--num_seqs`](SB-Number-of-sequences) command:
+### Analyze and tidy up BRK1 sequences using [SeqBuddy](SeqBuddy)
+Approximately 150 mRNAs should have been retrieved during the DatabaseBuddy session. To get an exact count, use the [`--num_seqs`](SB-Number-of-sequences) command:
 
 ```bash
 $: sb brk1_mRNA.gb -ns
 >> 153
 ```
 
-You may get slightly different results because GenBank is being continuously updated, but you shouldn't have a wildly different number than 153.
+You may get slightly different results because GenBank is being continuously updated, but you shouldn't have a wildly different number than 153. If you wish to work with the exact sequences used to create this tutorial, they can be [found here](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/brk1_mRNA.gb).
 
 Now let's have a look at what was actually downloaded by listing all of the sequence IDs with the [`--list-ids`](SB-List-IDs) command. By passing in the optional argument `5`, the output will be organized into five columns:
 

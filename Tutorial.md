@@ -12,6 +12,7 @@ Below is a screen capture of a DatabaseBuddy session where [RefSeq mRNAs](https:
 
 ```
 DbBuddy> help database
+
 >> Reset the database(s) to be searched. Separate multiple databases with spaces.
 >> Currently set to: ncbi_nuc, ncbi_prot, uniprot, ensembl
 >> Valid choices: all, ncbi_nuc, ncbi_prot, uniprot, ensembl
@@ -30,6 +31,7 @@ Approximately 150 mRNAs should have been retrieved during the DatabaseBuddy sess
 
 ```bash
 $: sb brk1_mRNA.gb -ns
+
 >> 153
 ```
 
@@ -39,6 +41,7 @@ Now let's have a look at what was actually downloaded by listing all of the sequ
 
 ```bash
 $: sb brk1_mRNA.gb -li 5
+
 >> XM_015069351.1       XM_002925023.3  XM_014607950.2  XM_003217549.3  XM_012471870.1
 >> XM_012441180.1       NM_129400.3     NM_127829.3     XM_007254551.2  XM_014006305.1
 ...
@@ -50,6 +53,7 @@ It looks like many sequences have not been curated (i.e., they are labelled with
 
 ```bash
 $: sb brk1_mRNA.gb -pr "NM_" | sb -ns
+
 >> 14
 ```
 
@@ -59,6 +63,7 @@ Be careful though! Not all BuddySuite tools actually return sequence, alignment,
 
 ```bash
 $: sb brk1_mRNA.gb -pr "NM_" | sb -ns | sb -li 5
+
 >> GuessError: Could not determine format from input file-like object
 >>  --> 14
 >>  ...
@@ -71,6 +76,7 @@ Fourteen records is a manageable number to visually inspect, so have a quick loo
 
 ```bash
 $: sb brk1_mRNA.gb -pr "NM_"
+
 >> LOCUS       NM_166648                349 bp    DNA     linear   INV 13-DEC-2016
 >> DEFINITION  Drosophila melanogaster haematopoietic stem/progenitor cell protein
 >>             300, transcript variant A (HSPC300), mRNA.
@@ -127,6 +133,7 @@ This is a pretty standard looking messenger RNA, with 3' and 5' untranslated reg
 
 ```bash
 $: sb brk1_mRNA.gb -prf CDS | sb -ns
+
 >> 153
 ```
 
@@ -134,6 +141,7 @@ All 153 sequences were returned, meaning all are appropriately annotated. Now we
 
 ```bash
 $: sb brk1_mRNA.gb -efs CDS
+
 >> LOCUS       XM_009569415             114 bp    DNA              UNK 01-JAN-1980
 >> DEFINITION  PREDICTED: Cuculus canorus BRICK1, SCAR/WAVE actin-nucleating
 ...
@@ -295,6 +303,7 @@ So it's just those two records; probably best to delete them from our analysis w
 
 ```bash
 sb brk1_mRNA.gb -dr 'XM_005063074.1' 'XM_010176471.1' -i
+
 >> # ####################### Deleted records ######################## #
 >> XM_005063074.1
 >> XM_010176471.1
@@ -307,6 +316,7 @@ One other thing that seems to be missing from our records are annotations for ph
 
 ```bash
 $: sb brk1_mRNA.gb -efs CDS | sb -df 'gene' 'source' | sb -tr | sb -psc > brk1_mRNA_psc.gb
+
 >> Running function _mc_run_prosite() on 21 cores
 >>     DONE: 151 jobs in 4 min, 15 sec
 
@@ -494,11 +504,12 @@ ORIGIN
 //
 ```
 
-This seems much more reasonable. Let's say that BRK1 requires at least one PKC binding site between residues 25 and 45, which corresponds to aligned positions 109 through 129 in our example sequence. We can confirm that all 149 of our aligned sequences have this crucial motif by extracting the target range with [`--extract_regions`](AB-Extract-regions), and then using [`--pull_records_with_feature`](SB-Pull-records-with-feature) to confirm a PKC site:
+This seems much more reasonable. Let's say that BRK1 requires at least one PKC binding site between residues 25 and 45, which corresponds to aligned positions 109 through 129 in our example sequence. We can confirm that all 150 of our aligned sequences have this crucial motif by extracting the target range with [`--extract_regions`](AB-Extract-regions), and then using [`--pull_records_with_feature`](SB-Pull-records-with-feature) to confirm a PKC site:
 
 ```bash
 $: alb brk1_aln.gb -er '109:129' | sb -prf 'PKC_PHOSPHO_SIT' | alb -ns
->> 149
+
+>> 150
 ```
 
 Looks good.
@@ -545,7 +556,7 @@ $: pb brk1_aln.gb -gt fasttree "-wag"
 >> ML Model: Whelan-And-Goldman, CAT approximation with 20 rate categories
 >> Initial topology in 0.01 seconds
 ...
->> Total time: 2.23 seconds Unique: 41/149 Bad splits: 5/38 Worst delta-LogLk 1.085
+>> Total time: 2.23 seconds Unique: 41/150 Bad splits: 5/38 Worst delta-LogLk 1.085
 >> Returning to PhyloBuddy...
 
 >> (((('XM_005870077.2':0.015843995,(((('XM_003464080.3':0.0,... 'XM_008982139.2':0.01950925)0.204:0.000280801);
@@ -559,7 +570,7 @@ $: pb brk1_aln.gb -gt fasttree "-wag" -o nexus -q
 >> #NEXUS
 >> 
 >> BEGIN TAXA;
->>     DIMENSIONS NTAX=149;
+>>     DIMENSIONS NTAX=150;
 >>     TAXLABELS
 >>         'XM_005870077.2'
 ...
@@ -576,7 +587,7 @@ $: pb brk1_aln.gb -gt fasttree "-wag" -q | pb -dt
 >>
 ```
 
-[<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/tree.png" />](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/tree.png)
+[<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/tree.png" />](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/tree.png)
 
 Let's finish by rooting the tree on the three plant sequences in our dataset (_Zea mays_ "NM_001111720.1", _Arabidopsis_ "NM_127829.3", and _Physcomitrella_ "XM_001758951.1") with the [`--root`](PB-Root) command:
 
@@ -586,7 +597,7 @@ $: pb brk1_aln.gb -gt fasttree "-wag" -q | pb -rt "NM_001111720.1" "NM_127829.3"
 >>
 ```
 
-[<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/rooted_tree.png" />](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/rooted_tree.png)
+[<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/rooted_tree.png" />](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/rooted_tree.png)
 
 And that's that! Most of what we've done here could be cobbled together with little bash scripts, 3rd party software, and web tools, but hopefully you can appreciate the power of having all of this functionality available from the same place. Once the sequences were retrieved from GenBank, the entire workflow could be executed as a single line:
 
@@ -635,4 +646,4 @@ $: sb brk1_mRNA.gb -dr 'XM_005063074.1' 'XM_010176471.1' 'NM_129400.3' | sb -efs
 >> 
 ```
 
-[<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/rooted_tree.png" />](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/rooted_tree.png)
+[<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/rooted_tree.png" />](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/rooted_tree.png)

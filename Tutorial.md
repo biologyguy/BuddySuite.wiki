@@ -587,9 +587,9 @@ $: pb brk1_aln.gb -gt fasttree "-wag" -q | pb -dt
 >>
 ```
 
-<p align="center">[<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/tree.png" width=30%/>](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/tree.png)</p>
+<p align="center"><a href="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/tree.png"><img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/tree.png" width=30% /></a></p>
 
-([Click to enlarge](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/tree.png))
+<p align="center">(<a href="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/tree.png">Click to enlarge</a>)
 
 Let's finish by rooting the tree on the three plant sequences in our dataset (_Zea mays_ "NM_001111720.1", _Arabidopsis_ "NM_127829.3", and _Physcomitrella_ "XM_001758951.1") with the [`--root`](PB-Root) command:
 
@@ -599,9 +599,9 @@ $: pb brk1_aln.gb -gt fasttree "-wag" -q | pb -rt "NM_001111720.1" "NM_127829.3"
 >>
 ```
 
-<p align="center">[<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/rooted_tree.png" width=30%/>](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/rooted_tree.png)</p>
+<p align="center"><a href="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/rooted_tree.png"><img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/rooted_tree.png" width=30% /></a></p>
 
-([Click to enlarge](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/rooted_tree.png))
+<p align="center">(<a href="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/rooted_tree.png">Click to enlarge</a>)
 
 And that's that! Most of what we've done here could be cobbled together with little bash scripts, 3rd party software, and web tools, but hopefully you can appreciate the power of having all of this functionality available from the same place. Once the sequences were retrieved from GenBank, the entire workflow could be executed as a single line:
 
@@ -650,6 +650,6 @@ $: sb brk1_mRNA.gb -dr 'XM_005063074.1' 'XM_010176471.1' 'NM_129400.3' | sb -efs
 >> 
 ```
 
-<p align="center">[<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/rooted_tree.png" width=30% />](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/rooted_tree.png)</p>
+<p align="center"><a href="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/rooted_tree.png"><img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/rooted_tree.png" width=30% /></a></p>
 
-([Click to enlarge](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/rooted_tree.png))
+<p align="center">(<a href="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/rooted_tree.png">Click to enlarge</a>)</p>

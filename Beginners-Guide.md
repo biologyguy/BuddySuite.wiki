@@ -50,4 +50,4 @@ Please note, you __cannot__ combine commands without the pipe character:
 
 would only do the alignment, and not the trimming.
 
-For a complete listing of all the available BuddySuite functions, please refer to the appropriate [wiki pages](https://github.com/biologyguy/BuddySuite/wiki).
+Please see the [Tutorial](Tutorial) for a detailed workflow example, and complete listings of all available BuddySuite functions can be found on their respective [wiki pages](https://github.com/biologyguy/BuddySuite/wiki).

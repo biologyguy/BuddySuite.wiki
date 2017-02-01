@@ -14,4 +14,4 @@ DatabaseBuddy is a command line program for searching the NCBI, UniProt, and Ens
 *Flag* | *Brief Description*
 ------ | ----------
 -d --database | Select a specific database to search (ncbi_nuc, ncbi_prot, uniprot, ensembl). Default is all of them.
--o --out_format | Specify the format you want records returned in.
+-o --out_format | Specify the [supported format](Supported-formats) you want records returned in.

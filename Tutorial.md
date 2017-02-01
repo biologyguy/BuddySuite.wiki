@@ -343,7 +343,7 @@ ORIGIN
 //
 ```
 
-### Interacting with a multiple sequence alignment using [AlignBuddy](AlignBuddy)
+### Creating and manipulating multiple sequence alignment with [AlignBuddy](AlignBuddy)
 Now it's time to bring [AlignBuddy](AlignBuddy) into the example to help us create a multiple sequence alignment. Very smart people have spent a good deal of time creating alignment tools, so AlignBuddy does not calculate alignments on its own. Instead, its [`--generate_alignment`](AB-Generate-alignment) tool handles all the pre-processing required to pass your sequences into third-party software like [Clustal Omega](http://www.clustal.org/omega/) or [MAFFT](http://mafft.cbrc.jp/alignment/software/), then it post-processes the results to retain sequence annotations.
 
 ```bash
@@ -494,11 +494,11 @@ ORIGIN
 //
 ```
 
-This seems much more reasonable. Let's say that BRK1 requires at least one PKC binding site between residues 25 and 45, which corresponds to aligned positions 109 through 129 in our example sequence. We can confirm that all 150 of our remaining sequences have this crucial motif by extracting the target range with [`--extract_regions`](AB-Extract-regions), and then using [`--pull_records_with_feature`](SB-Pull-records-with-feature) to confirm a PKC site:
+This seems much more reasonable. Let's say that BRK1 requires at least one PKC binding site between residues 25 and 45, which corresponds to aligned positions 109 through 129 in our example sequence. We can confirm that all 149 of our aligned sequences have this crucial motif by extracting the target range with [`--extract_regions`](AB-Extract-regions), and then using [`--pull_records_with_feature`](SB-Pull-records-with-feature) to confirm a PKC site:
 
 ```bash
 $: alb brk1_aln.gb -er '109:129' | sb -prf 'PKC_PHOSPHO_SIT' | alb -ns
->> 150
+>> 149
 ```
 
 Looks good.
@@ -520,7 +520,7 @@ $: alb brk1_aln.gb -trm gappyout -o clustal
 >> XM_019984799.1                      NEKLTALERRIEYIEARVTKETLT*
 ```
 
-Doing a visual inspection of this alignment in CLUSTAL format convinces us we're in good shape to move forward with phylogenetic inference, so let's save the 'gappyout' version in GenBank format before moving on.
+Doing a visual inspection of this alignment in CLUSTAL format convinces us we're in good shape to proceed with phylogenetic inference, so let's save the 'gappyout' version in GenBank format before moving on.
 
 ```bash
 $: alb brk1_aln.gb -trm gappyout -i
@@ -529,3 +529,110 @@ $: alb brk1_aln.gb -trm gappyout -i
 >> ~/BuddySuite/brk1_aln.gb
 ```
 
+### Creating and manipulating phylogenetic trees with [PhyloBuddy](PhyloBuddy)
+As was discussed for AlignBuddy, PhyloBuddy does not reinvent the wheel when it comes to inferring phylogenetic trees. Instead, its [`--generate_tree`](PB-Generate-tree) command wraps third-party software like [FastTree](http://www.microbesonline.org/fasttree/#Install) and [RAxML](http://sco.h-its.org/exelixis/web/software/raxml/index.html). And just like AlignBuddy, all of the necessary format conversion will happen behind the scenes so you don't have to worry about it.
+
+By default, FastTree uses the Jones-Taylor-Thorton model for amino acid alignments. For our example we'll override this and set the Whelan-And-Goldman model with the FastTree specific `-wag` flag. Note that this parameter is enclosed by quotes, so PhyloBuddy knows to treat it as a FastTree flag and not try to interpret it itself. Also, remember that the `fasttree` must be [visible in your PATH](Installation-Guide#optional-dependencies) (your executable may be called `FastTree`; case matters).
+
+```bash
+$: pb brk1_aln.gb -gt fasttree "-wag"
+
+>> FastTree Version 2.1.9 Double precision (No SSE3)
+>> Alignment: /Volumes/Zippy/.sysTemp/tmp8iytnecj/pb_input.aln
+>> Amino acid distances: BLOSUM45 Joins: balanced Support: SH-like 1000
+>> Search: Normal +NNI +SPR (2 rounds range 10) +ML-NNI opt-each=1
+>> TopHits: 1.00*sqrtN close=default refresh=0.80
+>> ML Model: Whelan-And-Goldman, CAT approximation with 20 rate categories
+>> Initial topology in 0.01 seconds
+...
+>> Total time: 2.23 seconds Unique: 41/149 Bad splits: 5/38 Worst delta-LogLk 1.085
+>> Returning to PhyloBuddy...
+
+>> (((('XM_005870077.2':0.015843995,(((('XM_003464080.3':0.0,... 'XM_008982139.2':0.01950925)0.204:0.000280801);
+```
+
+The result has been returned in Newick format, but you can change this to Nexus or NeXML if desired with the [`--output` modifier](PhyloBuddy#modifying-flags) (we'll also suppress the output from FastTree using the [`--quiet`](PhyloBuddy#modifying-flags) flag):
+
+```bash
+$: pb brk1_aln.gb -gt fasttree "-wag" -o nexus -q
+
+>> #NEXUS
+>> 
+>> BEGIN TAXA;
+>>     DIMENSIONS NTAX=149;
+>>     TAXLABELS
+>>         'XM_005870077.2'
+...
+>> BEGIN TREES;
+>>     TREE 1 = (((('XM_005870077.2':0.015843995 ... 'XM_008982139.2':0.01950925)0.204:0.000280801);
+>> END;
+```
+
+Or perhaps you'd like to see the tree represented graphically? Pipe the results into the [`--display_trees`](PB-Display-trees) command:
+
+```bash
+$: pb brk1_aln.gb -gt fasttree "-wag" -q | pb -dt
+
+>>
+```
+
+[<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/tree.png" />](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/tree.png)
+
+Let's finish by rooting the tree on the three plant sequences in our dataset (_Zea mays_ "NM_001111720.1", _Arabidopsis_ "NM_127829.3", and _Physcomitrella_ "XM_001758951.1") with the [`--root`](PB-Root) command:
+
+```bash
+$: pb brk1_aln.gb -gt fasttree "-wag" -q | pb -rt "NM_001111720.1" "NM_127829.3" "XM_001758951.1" | pb -dt
+
+>>
+```
+
+[<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/rooted_tree.png" />](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/rooted_tree.png)
+
+And that's that! Most of what we've done here could be cobbled together with little bash scripts, 3rd party software, and web tools, but hopefully you can appreciate the power of having all of this functionality available from the same place. Once the sequences were retrieved from GenBank, the entire workflow could be executed as a single line:
+
+```bash
+$: sb brk1_mRNA.gb -dr 'XM_005063074.1' 'XM_010176471.1' 'NM_129400.3' | sb -efs CDS | sb -tr | alb -ga clustalomega | pb -gt fasttree "-wag" | pb -rt "NM_001111720.1" "NM_127829.3" "XM_001758951.1" | pb -dt
+
+>> # ####################### Deleted records ######################## #
+>> XM_005063074.1
+>> XM_010176471.1
+>> NM_129400.3
+>> # ################################################################ #
+>> Using 24 threads
+>> Read 150 sequences (type: Protein) from /Volumes/Zippy/.sysTemp/tmpk3rh4pe2/tmp.fa
+>> Using 52 seeds (chosen with constant stride from length sorted seqs) for mBed (from a total of 150 sequences)
+>> Calculating pairwise ktuple-distances...
+>> Ktuple-distance calculation progress done. CPU time: 0.16u 0.07s 00:00:00.23 Elapsed: 00:00:00
+>> mBed created 5 cluster/s (with a minimum of 1 and a soft maximum of 100 sequences each)
+>> Distance calculation within sub-clusters done. CPU time: 0.12u 0.07s 00:00:00.19 Elapsed: 00:00:00
+>> Guide-tree computation (mBed) done.
+>> Progressive alignment progress done. CPU time: 0.35u 0.02s 00:00:00.37 Elapsed: 00:00:01
+>> Alignment written to /Volumes/Zippy/.sysTemp/tmpk3rh4pe2/result
+>> Returning to AlignBuddy...
+>> 
+>> FastTree Version 2.1.9 Double precision (No SSE3)
+>> Alignment: /Volumes/Zippy/.sysTemp/tmpcc5qwumv/pb_input.aln
+>> Amino acid distances: BLOSUM45 Joins: balanced Support: SH-like 1000
+>> Search: Normal +NNI +SPR (2 rounds range 10) +ML-NNI opt-each=1
+>> TopHits: 1.00*sqrtN close=default refresh=0.80
+>> ML Model: Whelan-And-Goldman, CAT approximation with 20 rate categories
+>> Initial topology in 0.01 seconds
+>> Refining topology: 21 rounds ME-NNIs, 2 rounds ME-SPRs, 11 rounds ML-NNIs
+>> Total branch-length 3.157 after 0.11 sec1, 1 of 39 splits
+>> ML-NNI round 1: LogLk = -2387.099 NNIs 15 max delta 5.07 Time 0.53
+>> Switched to using 20 rate categories (CAT approximation)19 of 20
+>> Rate categories were divided by 0.803 so that average rate = 1.0
+>> CAT-based log-likelihoods may not be comparable across runs
+>> Use -gamma for approximate but comparable Gamma(20) log-likelihoods
+>> ML-NNI round 2: LogLk = -2259.258 NNIs 8 max delta 1.94 Time 1.03
+>> ML-NNI round 3: LogLk = -2256.921 NNIs 7 max delta 0.11 Time 1.29
+>> ML-NNI round 4: LogLk = -2256.886 NNIs 6 max delta 0.01 Time 1.57
+>> Turning off heuristics for final round of ML NNIs (converged)
+>> ML-NNI round 5: LogLk = -2256.343 NNIs 6 max delta 0.00 Time 1.97 (final)
+>> Optimize all lengths: LogLk = -2256.338 Time 2.06
+>> Total time: 2.37 seconds Unique: 41/150 Bad splits: 0/38
+>> Returning to PhyloBuddy...
+>> 
+```
+
+[<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/rooted_tree.png" />](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/examples/download_mRNAs/rooted_tree.png)

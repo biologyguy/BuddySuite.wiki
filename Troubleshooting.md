@@ -62,3 +62,10 @@ $: python3 setup.py install clean
 ```
 
 Try running it a second time.
+
+# ImportError: No module named 'PyQt4'
+This is an unfortunate issue with the ETE3 toolkit, which handles the rendering of phylogenetic trees in PhyloBuddy. There has been a long standing issue open with that project to remove dependence on the (now deprecated) PyQt4 package, but it's not a trivial task. If you have Conda installed, you can run:
+
+`$: conda install pyqt=4`
+
+This will likely downgrade a number of packages on you, which may or may not be an issue. Just be aware of it.

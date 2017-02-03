@@ -357,12 +357,12 @@ ORIGIN
 Now it's time to bring [AlignBuddy](AlignBuddy) into the example to help us create a multiple sequence alignment. Very smart people have spent a good deal of time creating alignment tools, so AlignBuddy does not calculate alignments on its own. Instead, its [`--generate_alignment`](AB-Generate-alignment) tool handles all the pre-processing required to pass your sequences into third-party software like [Clustal Omega](http://www.clustal.org/omega/) or [MAFFT](http://mafft.cbrc.jp/alignment/software/), then it post-processes the results to retain sequence annotations.
 
 ```bash
-$: alb brk1_mRNA_psc.gb -ga clustalomega
+$: alb brk1_mRNA_psc.gb -ga clustalo
 
->> AttributeError: clustalomega is not a recognized alignment tool. Please check your spelling (case sensitive)
+>> AttributeError: clustalo is not a recognized alignment tool. Please check your spelling (case sensitive)
 ```
 
-Whoops. Clustal Omega hasn't been installed on our computer! Go to the [Clustal website](http://www.clustal.org/omega/) to get the software, then make sure that 'clustalomega' is [visible in your PATH](Installation-Guide#optional-dependencies).
+Whoops. Clustal Omega hasn't been installed on our computer! Go to the [Clustal website](http://www.clustal.org/omega/) to get the software, then make sure that 'clustalo' is [visible in your PATH](Installation-Guide#optional-dependencies). If you have named your binary something else, like 'clustal_omega', or 'super_duper_aligner', simply pass in that name; AlignBuddy will figure out what it's supposed to do from there (you can also pass in the full path to the executable if you can't put it directly in your PATH).
 
 Once you get the [`--generate_alignment`](AB-Generate-alignment) command working, redirect the output into a new alignment file. The use SeqBuddy to pull out our example record again. 
 

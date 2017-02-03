@@ -11,3 +11,4 @@ Further Reading
 - [[Beginners Guide]]
 - [[Tutorial]]
 - [[Developers]]
+- [[troubleshooting]

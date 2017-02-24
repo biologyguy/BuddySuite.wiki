@@ -26,6 +26,7 @@ PhyloBuddy is intended to assist in the management and manipulation of phylogene
 [distance](PB-Distance) | -dis | [{'wrf'\|'uwrf'\|'ed'}] | Calculates tree distance using weighted/unweighted Robinson-Foulds, or euclidean distance (default wrf)
 [generate_tree](PB-Generate-tree) | -gt | [{'raxml' \| 'phyml' \| 'fasttree'}, \<tool specific parameters\>] | Accept alignment file as input, and perform phylogenetic inference with a third party program
 [hash_ids](PB-Hash-IDs) | -hi | [hash length (int)] | Rename all identifiers to random hashes
+[ladderize](PB-Ladderize) | -ld | [{'ascending' \| 'descending'}] | sort subtrees in order of the number of their children in either ascending or decending order.
 [list_ids](PB-List-IDs) | -li | [num columns (int)] | Output all taxa/leaf identifiers in columns (default 1 column)
 [num_tips](PB-Num-tips) | -nt | None | Display the number of tips in each tree
 [print_trees](PB-Print-trees) | -ptr | None | Prints an ASCII representation of each tree.

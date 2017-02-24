@@ -17,7 +17,7 @@ Will reorder the branches of the tree based on the number of child nodes for eve
 ((A,(B,(C,(D,E)))),(F,(G,H)));
 ```
 #### usage example 1
-`$: pb test.tree -ld`
+`$: pb test.tree -ld ascending`
 
 #### output
 ```

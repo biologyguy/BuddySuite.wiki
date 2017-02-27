@@ -1,33 +1,90 @@
 ## --ladderize, -ld
 
+#### Implemented in version 1.3
+
 ### Description
-Will reorder the branches of the tree based on the number of child nodes for every given subtree.  
+Reorder the branches of the tree based on the number of child nodes for every given subtree. Note that this does not change the actual structure of the tree, only the way it is drawn. 
 
-### Arguments
-#### Sorting ( {ascending | descending } )
-**Optional**. Choose the way to sort the subtrees
+### Argument
+#### Reverse order ( _str_ )
+**Optional**. Passing in the word 'rev' will reverse the sort into descending order.
 
-* ascending = subtrees with a smaller number of child nodes will be ordered first
-* descending = subtrees with a larger number of child nodes will be ordered first
+* ascending (default) = subtrees with a smaller number of child nodes will be listed first
+* descending = subtrees with a larger number of child nodes will be listed first
 
 ### Examples
 
-#### input file: test.tree
-```
+#### Input file: test.tree
+```newick
 ((A,(B,(C,(D,E)))),(F,(G,H)));
 ```
-#### usage example 1
-`$: pb test.tree -ld ascending`
 
-#### output
-```
-((F,(G,H)),(A,(B,(C,(D,E)))));
+```tree
+           /------------------------------------------- A
+/----------+
+|          |          /-------------------------------- B
+|          \----------+
+|                     |          /--------------------- C
+|                     \----------+
++                                |          /---------- D
+|                                \----------+
+|                                           \---------- E
+|
+|                                /--------------------- F
+\--------------------------------+
+                                 |          /---------- G
+                                 \----------+
+                                            \---------- H
 ```
 
-#### usage example 2
-`$: pb test.tree -ld descending`
+#### Usage example 1
+`$: pb test.tree -ld`
 
-#### output
+#### Output
+```newick
+((F:1.0,(G:1.0,H:1.0):1.0):1.0,(A:1.0,(B:1.0,(C:1.0,(D:1.0,E:1.0):1.0):1.0):1.0):1.0):1.0;
 ```
-(((((D,E),C),B),A),((G,H),F));
+
+```tree
+
+                                 /--------------------- F
+/--------------------------------+
+|                                |          /---------- G
+|                                \----------+
++                                           \---------- H
+|
+|          /------------------------------------------- A
+\----------+
+           |          /-------------------------------- B
+           \----------+
+                      |          /--------------------- C
+                      \----------+
+                                 |          /---------- D
+                                 \----------+
+                                            \---------- E
+```
+#### Usage example 2
+`$: pb test.tree -ld rev`
+
+#### Output
+```newick
+(((((D:1.0,E:1.0):1.0,C:1.0):1.0,B:1.0):1.0,A:1.0):1.0,((G:1.0,H:1.0):1.0,F:1.0):1.0):1.0;
+```
+
+```tree
+                                            /---------- D
+                                 /----------+
+                      /----------+          \---------- E
+                      |          |
+           /----------+          \--------------------- C
+           |          |
+/----------+          \-------------------------------- B
+|          |
+|          \------------------------------------------- A
++
+|                                           /---------- G
+|                                /----------+
+\--------------------------------+          \---------- H
+                                 |
+                                 \--------------------- F
 ```

@@ -49,6 +49,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [guess_format](SB-Guess-format) | -gf | None | Guess the flatfile format of the input file
 [hash_seq_ids](SB-Hash-sequence-IDs) | -hsi | [hash length (int)] | Rename all identifiers to random hashes
 [insert_seq](SB-Insert-sequence) | -is | \<sequence\> \<location {front, rear, index (int)}\> | Insert a sequence at the desired location
+[in_silico_digest](SB-In-silico-digest) | -isd | [enzymes {\<name\>} ...] | Cut DNA with specific restriction enzymes
 [isoelectric_point](SB-Isoelectric-point) | -ip | None | Calculate isoelectric points
 [list_features](SB-List-feature) | -lf | None | Print a pretty list of sequence annotations
 [list_ids](SB-List-IDs) | -li | [columns (int)] | Output list of sequence identifiers in one (default) or more columns

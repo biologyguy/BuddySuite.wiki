@@ -1,4 +1,5 @@
 <p align="center"><img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/buddysuite/images/SeqBuddy-logo.gif" width=40%/></p>
+
 ___
 
 ## A friend to take care of your sequence files 

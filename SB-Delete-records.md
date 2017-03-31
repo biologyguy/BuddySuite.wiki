@@ -7,7 +7,7 @@ Delete all sequences with IDs matching regular expression patterns. The remainin
 #### Pattern \[pattern ...\] ( _regex_ )
 One or more strings or [regular expressions](https://docs.python.org/3.4/library/re.html#regular-expression-syntax). To avoid issues with special characters, make a habit of adding 'single quotes' around the search term.
 
-#### File path ( _path_ ) (Available in V 1.2)
+#### File path ( _path_ ) (Available in V 1.2) [See example 4](SB-Delete-records#usage-example-4)
 **Optional**. If searching for many different records, it can be easier to put the search terms in a separate file. Put each term on it's own line, but remember that SeqBuddy is searching for regular expressions! If you are looking for exact ID matches, it is good practice to include the '^' and '$' operator on each term (e.g., ^id_1234$).
 
 #### 'full' ( _exact string_ ) (Available in V 1.3) [See example 5](SB-Delete-records#usage-example-5)

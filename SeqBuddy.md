@@ -59,9 +59,9 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [make_ids_unique](SB-Make-ids-unique) | -miu | [separator (string)] [padding (int)] | Add a number at the end of replicate ids to make them unique
 [map_features_nucl2prot](SB-Map-features-nucl2prot) | -fn2p | None | Transfer annotations from cDNA/mRNA sequences onto protein sequences
 [map_features_prot2nucl](SB-Map-features-prot2nucl) | -fp2n | None | Transfer annotations from protein sequences onto cDNA/mRNA sequences
-[max_recs](SB-Max-recs) | -max | None | Find the longest record(s)
+[max_recs](SB-Max-recs) | -max | [number (int)] | Find the longest record(s)
 [merge](SB-Merge) | -mrg | None | Combine records with the same ID
-[min_recs](SB-Min-recs) | -min | None | Find the shortest record(s)
+[min_recs](SB-Min-recs) | -min | [number (int)] | Find the shortest record(s)
 [molecular_weight](SB-Molecular-weight) | -mw | None | Computes the molecular weight of each sequence
 [num_seqs](SB-Number-of-sequences) | -ns | None | Counts how many sequences are present
 [order_features_alphabetically](SB-Order-features-alphabetically) | -ofa | ['rev'] | Change the output order of sequence features, based on sequence position

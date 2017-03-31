@@ -35,7 +35,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [delete_features](SB-Delete-features) | -df | \<regex\> [regex ...] | Remove specified features from all records
 [delete_large](SB-Delete-large) | -dlg | \<threshold (int)\> | Delete sequences with length above threshold
 [delete_metadata](SB-Delete-metadata) | -dm | None | Remove meta-data from file (only IDs are retained)
-[delete_records](SB-Delete-records) | -dr | \<regex\> [regex ...] [path] [cols (int)] | Remove records from a file (deleted IDs are sent to stderr)
+[delete_records](SB-Delete-records) | -dr | \<regex\> [regex ...] ['full'] [path] [cols (int)] | Remove records from a file (deleted IDs are sent to stderr)
 [delete_repeats](SB-Delete-repeats) | -drp | [scope {'all', 'ids', 'seqs'}] [columns (int)] | Strip out repeat records (ids and/or identical sequences)
 [delete_small](SB-Delete-small) | -dsm | \<threshold (int)\> | Delete sequences with length below threshold
 [extract_feature_sequences](SB-Extract-feature-sequences) | -efs | \<regex\> [regex ...] | Pull out specific features from annotated sequences
@@ -70,7 +70,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [order_ids_randomly](SB-Order-IDs-randomly) | -oir | None | Randomly reorder the position of records in the file
 [prosite_scan](SB-Prosite-scan)| -psc | None | Annotate a DNA, RNA or protein sequence using ExPASy PROSITE website
 [pull_random_record](SB-Pull-random-record) | -prr | [number (int)] | Extract random sequence(s)
-[pull_records](SB-Pull-records) | -pr | \<regex\> [regex ...]['full'][path] | Get all the records with ids containing a given string
+[pull_records](SB-Pull-records) | -pr | \<regex\> [regex ...] ['full'] [path] | Get all the records with ids containing a given string
 [pull_record_ends](SB-Pull-record-ends) | -pre | \<amount (int)\> | Get the ends of all sequences
 [pull_records_with_feature](SB-Pull-records-with-feature) | -prf | \<regex\> [regex ...] | Get all the records with feature names/IDs containing a given string
 [purge](SB-Purge) | -prg | \<Max BLAST bit-score (int)\> | Delete sequences with high similarity

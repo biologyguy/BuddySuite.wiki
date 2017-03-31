@@ -5,7 +5,9 @@
 ### Description
 Return the shortest sequence(s)
 
-NOTE: More than one sequence can be returned if multiple sequences have the same minimum length.
+### Argument
+#### Number ( _int_ )
+**Optional**. Specify an integer value for the number of records to return (default=1)
 
 ### Example
 #### Input file: Mnemiopsis_pep.fa

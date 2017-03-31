@@ -5,7 +5,9 @@
 ### Description
 Return the longest sequence(s)
 
-NOTE: More than one sequence can be returned if multiple sequences have the same maximum length.
+### Argument
+#### Number ( _int_ )
+**Optional**. Specify an integer value for the number of records to return (default=1)
 
 ### Example
 #### Input file: Mnemiopsis_pep.fa

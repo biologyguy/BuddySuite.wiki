@@ -13,7 +13,7 @@ $: buddysuite -h
 
 This will list all of the available functions and some basic usage instructions. For a more detailed descriptions of any particular function, please refer to the appropriate [wiki page](https://github.com/biologyguy/BuddySuite/wiki).
 
-##Usage Examples
+## Usage Examples
 #### Short form aliases are used for the BuddySuite tools in the following usage examples, as explained in the [Installation Guide](Installation-Guide#creating-aliases-on-unix-systems).
 
 The BuddySuite modules are used in the following fashion:

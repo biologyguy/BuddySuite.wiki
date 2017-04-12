@@ -438,7 +438,7 @@ So there are a few things to look at here. First, notice that the GenBank annota
 $: alb brk1_aln.gb -sf clustal
 ```
 
-[The output can be viewed here.]() It looks like record NM_129400.3 might be causing the problem, so let's take a quick peak at that record to see what's up:
+[The output can be viewed here.](https://raw.githubusercontent.com/biologyguy/BuddySuite/master/tutorial/brk1_aln.clus) It looks like record NM_129400.3 might be causing the problem, so let's take a quick peak at that record to see what's up:
 
 ```bash
 $: alb brk1_aln.gb -pr 'NM_129400.3'

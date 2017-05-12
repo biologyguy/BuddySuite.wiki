@@ -1,7 +1,7 @@
-##Git convention
+## Git convention
 The branching model that has been adopted for core BuddySuite developers includes the 'master' branch, a primary 'develop' branch, and 'user-dev' branches. The code in the master branch is essentially the code from the most recent official release, which will have a discrete version number and be included in PyPI. The 'develop' branch is where new code lives, and the user-dev branches are where new code is written. Once a new feature is written and all tests are passing, the user-dev branch can be merged into develop. For non-core contributors pull requests should be made from your fork to the develop branch.
 
-##The anatomy of a BuddySuite tool
+## The anatomy of a BuddySuite tool
 BuddySuite is structured so that its tools can be used from the command line or imported into other python programs. If you wish to contribute to the project (and we'd love the help!), new features require five distinct components:
 
 1. A self contained function in the '[MAIN API FUNCTIONS](https://github.com/biologyguy/BuddySuite/wiki/API-functions)' section that accepts a buddy object as input and (usually) returns a new/modified buddy object as output.
@@ -31,13 +31,13 @@ With the exception of DatabaseBuddy, all BuddySuite modules are sub-divided into
     - Internal functions
     - Command line logic
 
-##Unit tests
+## Unit tests
 [py.test](http://pytest.org/latest/) has been chosen as the testing suite, and an output hashing paradigm has been implemented to compare test runs against expected results. Hashes were chosen instead of full string comparisons to keep the amount of test data to manageable levels; the other options were many hundreds of individual files or many thousands of lines within the actual test scripts (although, we may move to a SQLite solution in the future). The unfortunate trade-off with our hashing system is a less informative error message when tests fail, but there are workarounds. See the [Unit Test page](https://github.com/biologyguy/BuddySuite/wiki/Unit-tests) for details.
 
-##Dependencies
+## Dependencies
 There are a number of extra third-party programs you will need installed if you wish to run the entire test suite. These include things like RAxML for estimating phylogenetic trees and MAFFT for creating multiple sequence alignments. The list of these dependencies can be found in the [installation guide](https://github.com/biologyguy/BuddySuite/wiki/Installation-Guide#dependencies).
 
-##Release checklist
+## Release checklist
 1. Version should have been incremented in all four Buddy modules and setup.py following previous release, but check
 2. Update release date in four Buddy modules 
 3. Update contributor list in buddy_resources

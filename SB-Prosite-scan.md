@@ -3,13 +3,13 @@
 #### Implemented in version 1.2
 
 ### Description
-Annotate a DNA, RNA or protein sequence using [EMBL-EBI's implementation of InterPro](http://www.ebi.ac.uk/interpro/search/sequence-search) (previously PROSITE Scan).
+Annotate a DNA, RNA or protein sequence using [EMBL-EBI's implementation of PROSITE](http://www.ebi.ac.uk/interpro/search/sequence-search).
 
 *NOTE*: Internet connection required
 
 ### Argument
 #### Strict ( _exact string_ )
-By default, SeqBuddy will return all matches in the InterPro database, including common post-translational modifications. If you only want uncommon motifs, include the word 'strict' after the flag ([see example 3](https://github.com/biologyguy/BuddySuite/wiki/SB-Prosite-scan#usage-example-3)] 
+By default, SeqBuddy will return all matches in the PROSITE database, including common post-translational modifications. If you only want uncommon motifs, include the word 'strict' after the flag ([see example 3](https://github.com/biologyguy/BuddySuite/wiki/SB-Prosite-scan#usage-example-3)] 
 
 ### Examples
 

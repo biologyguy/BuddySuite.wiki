@@ -41,7 +41,7 @@ There are a number of extra third-party programs you will need installed if you 
 1. Version should have been incremented in all four Buddy modules and setup.py following previous release, but check
 2. Update release date in four Buddy modules 
 3. Update contributor list in buddy_resources
-4. Merge with master branch
+4. Commit and merge with master branch
 5. Run all unit tests locally
 6. Push to GitHub
 7. Wait until TravisCI completes without errors

@@ -1,4 +1,4 @@
-## --num_seqs, -ns
+## --percent_id, -pi
 
 ### Description
 Generate an all-by-all matrix of percent IDs among all the sequences in each alignment (if multiple alignments are present, then separate matrices will calculated for each one). The values are calculated by dividing the number of residues with a perfect match by the length of the alignment; note that gaps are considered mismatches, and are included in the overall value.

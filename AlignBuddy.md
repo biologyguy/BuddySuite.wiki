@@ -26,6 +26,7 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 [clean_seq](AB-Clean-sequence) | -cs | ['strict'][replacement char] | Strip out ambiguous and/or non-sequence characters
 [concat_alignments](AB-Concatenate-Alignments) | -cta | \<regex\> | Concatenates two or more alignments by splitting and matching the sequence identifiers
 [consensus](AB-Consensus) | -con | None | Condense alignments into simple majority-rule consensus sequences
+[delete_invariant_sites](AB-Delete-Invariant-Sites) | -dinv | ['ambig'] | Remove columns where all residues are identical
 [delete_records](AB-Delete-Records) | -dr | \<regex\> [regex] [columns (int)] | Remove selected rows from alignments
 [enforce_triplets](AB-Enforce-Triplets) | -et | None | Shift all gaps so that all sequences are organized by triplet 
 [extract_feature_sequences](AB-Extract-feature-sequences) | -efs | \<regex\> [regex ...] | Pull out specific features from annotated alignment

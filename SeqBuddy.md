@@ -38,6 +38,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [delete_records](SB-Delete-records) | -dr | \<regex\> [regex ...] ['full'] [path] [cols (int)] | Remove records from a file (deleted IDs are sent to stderr)
 [delete_repeats](SB-Delete-repeats) | -drp | [scope {'all', 'ids', 'seqs'}] [columns (int)] | Strip out repeat records (ids and/or identical sequences)
 [delete_small](SB-Delete-small) | -dsm | \<threshold (int)\> | Delete sequences with length below threshold
+[delete_taxa](SB-Delete-taxa) | -dt | \<taxon\> [taxon ...] | Remove records from a given set of taxa
 [extract_feature_sequences](SB-Extract-feature-sequences) | -efs | \<regex\> [regex ...] | Pull out specific features from annotated sequences
 [extract_regions](SB-Extract-regions) | -er | \<positions (str)\> [positions] ... | Pull out sub-sequences
 [find_CpG](SB-Find-CpG) | -fcpg | None | Predict regions under strong purifying selection based on high CpG content

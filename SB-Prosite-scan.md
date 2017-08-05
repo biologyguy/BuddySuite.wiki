@@ -9,7 +9,7 @@ Annotate a DNA, RNA or protein sequence using [EMBL-EBI's implementation of PROS
 
 ### Argument
 #### Strict ( _exact string_ )
-By default, SeqBuddy will return all matches in the PROSITE database, including common post-translational modifications. If you only want uncommon motifs, include the word 'strict' after the flag ([see example 3](https://github.com/biologyguy/BuddySuite/wiki/SB-Prosite-scan#usage-example-3)] 
+By default, SeqBuddy will return all matches in the PROSITE database, including common post-translational modifications. If you only want uncommon motifs, include the word 'strict' after the flag ([see example 2](https://github.com/biologyguy/BuddySuite/wiki/SB-Prosite-scan#Usage-example-2)] 
 
 ### Examples
 

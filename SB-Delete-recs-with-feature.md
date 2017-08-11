@@ -1,5 +1,7 @@
 ## --delete_recs_with_feature, -drf
 
+#### Implemented in version 1.3
+
 ### Description
 Remove all sequences with feature names/types containing a regular expression pattern match. 
 

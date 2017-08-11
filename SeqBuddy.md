@@ -36,6 +36,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [delete_large](SB-Delete-large) | -dlg | \<threshold (int)\> | Delete sequences with length above threshold
 [delete_metadata](SB-Delete-metadata) | -dm | None | Remove meta-data from file (only IDs are retained)
 [delete_records](SB-Delete-records) | -dr | \<regex\> [regex ...] ['full'] [path] [cols (int)] | Remove records from a file (deleted IDs are sent to stderr)
+[delete_recs_with_feature](SB-Delete-recs-with-feature) | -drf | \<regex\> [regex ...] | Remove all the records with feature names/IDs containing a given string
 [delete_repeats](SB-Delete-repeats) | -drp | [scope {'all', 'ids', 'seqs'}] [columns (int)] | Strip out repeat records (ids and/or identical sequences)
 [delete_small](SB-Delete-small) | -dsm | \<threshold (int)\> | Delete sequences with length below threshold
 [delete_taxa](SB-Delete-taxa) | -dt | \<taxon\> [taxon ...] | Remove records from a given set of taxa

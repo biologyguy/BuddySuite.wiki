@@ -20,7 +20,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 
 ### Tools
 *Tool* | *Flag* | *Parameters* | *Brief Description*
----------- | -------- | ---------- | ----------
+------ | ------ | ------------ | -------------------
 [annotate](SB-Annotate) | -ano | \<name\> \<location\> [strand] [qualifiers] [regex_pattern] | Add a feature (annotation) to selected sequences.
 [ave_seq_length](SB-Average-sequence-length) | -asl | ['clean'] | Find the average length of all sequences in an input file
 [back_translate](SB-Back-translate) | -btr | None | Convert amino acid sequences into codons. Select mode/species with -p flag [{'random', 'optimized'}] [{'human', 'mouse', 'yeast', 'ecoli'}]

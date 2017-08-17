@@ -252,3 +252,37 @@ ORIGIN
       241 aqseplpstd tqggmeeeer qkptas
 //
 ```
+
+##### Usage example 4
+Sometimes you may want to constrain a search to matching ALL taxonomic designations (e.g, if there are multiple distinct species with the same species name, you may want to match genus AND species). To do so, pipe together multiple calls to `--keep_taxa`. 
+
+`$: sb Caspase.gb -kt Galloanserae | sb -kt gallus`
+
+##### Output
+```genbank
+LOCUS       XP_015128433             266 aa            linear   VRT 04-JAN-2016
+DEFINITION  PREDICTED: uncharacterized protein LOC776274 isoform X1 [Gallus
+            gallus].
+ACCESSION   XP_015128433
+VERSION     XP_015128433.1
+DBLINK      BioProject: PRJNA10808
+KEYWORDS    RefSeq.
+SOURCE      Gallus gallus (chicken)
+  ORGANISM  Gallus gallus
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Archelosauria; Archosauria; Dinosauria; Saurischia; Theropoda;
+            Coelurosauria; Aves; Neognathae; Galloanserae; Galliformes;
+            Phasianidae; Phasianinae; Gallus.
+COMMENT     COMPLETENESS: full length.
+FEATURES             Location/Qualifiers
+     Protein         1..266
+                     /product="uncharacterized protein LOC776274 isoform X1"
+                     /calculated_mol_wt="29124"
+ORIGIN
+        1 msrprqsral iivntdfcss dgdvglrprr garreaekls rvlaqlsyrv kllhnrtake
+       61 medlyqqecs rehgdyfvsv isshgeegav lgcdcrplrl trifhivsaq ncpalaerpk
+      121 vffiqacrga aldqgvfvet dsgqpepasf seylhippnt avmfacspgy gaflnpagsm
+      181 flqallamla geerclalsr matrlnaava lgcqargtye gckqmpcfvt nlprdifpfs
+      241 aqseplpstd tqggmeeeer qkptas
+//
+```

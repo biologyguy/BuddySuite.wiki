@@ -1,6 +1,6 @@
 The goal is to cover over 90% of the BuddySuite code base. We have selected [pytest](http://pytest.org/latest/) as our testing suite, and have implemented an output hashing paradigm to compare test runs against expected results. Hashes were chosen instead of full string comparisons to keep the amount of test data to manageable levels; other options included many hundreds of individual files or many thousands of lines within the actual test scripts. The unfortunate tradeoff with our hashing system is a less informative error message when tests fail, but there are workarounds ([see below](https://github.com/biologyguy/BuddySuite/wiki/Unit-tests#dealing-with-test-failures)). 
 
-##Installing pytest
+## Installing pytest
 If you installed the Anaconda version of Python3, you likely already have pytest. Try updating it, and install if need be.
 
 `conda update pytest`
@@ -17,7 +17,7 @@ There are also a number of add-ons that make life better. I recommend installing
 
 `pip install pytest-xdist; pip install pytest-cov; pip install pytest-colordots`
 
-##General structure of test scripts
+## General structure of test scripts
 - Headers: Hashbang, encoding lines, and any notes 
 - Imports
 - Non-test functions: A hashing function, file path generator to the unit test resource directory, and a Resource class are standard
@@ -30,29 +30,29 @@ There are also a number of add-ons that make life better. I recommend installing
 
 Tests are arranged in alphabetical order where appropriate.
 
-##Getting the full file path of a unit test resource file with `resource()`
+## Getting the full file path of a unit test resource file with `resource()`
 Every developer will clone the BuddySuite repo in a different location on their system, so a small function has been written to get the appropriate file paths of resource files.
 
 ```python
 seqbuddy_obj = Sb.SeqBuddy(resource('Mnemiopsis_cds.fa'))
 ```
 
-##Resource classes
+## Resource classes
 These classes are used to organize resources (file paths and buddy objects), and to retrieve them easily using [letter codes](https://github.com/biologyguy/BuddySuite/wiki/Unit-tests#letter-codes). Interact with the objects created in each test module (sb_resources, alb_resources, pb_resources) with the following four methods:
 
-####get(code="", mode="objs)
+#### get(code="", mode="objs)
 Returns an ordered dictionary of buddy objects or paths.
 
-####get_list(code="", mode="objs")
+#### get_list(code="", mode="objs")
 Return all objects/paths as a list
 
-####get_one(code, mode="objs")
+#### get_one(code, mode="objs")
 Return a single object/path
 
-####deets(code)
+#### deets(code)
 Return a dictionary with the full num/type/format of the code provided. May also include other useful facts, for example the number of trees in resource.
 
-####Letter codes
+#### Letter codes
 Where a method can take an empty code, it will return all results for a given code class (number, type, format) unless values are specified. For example, the code "p c" restricts AlignBuddy resources to protein (p) alignments in CLUSTAL (c) format, but will return both single alignments and multiple alignments because neither 'o' or 'm' was specified.
 
 Number of alignments/trees in a resource
@@ -88,10 +88,10 @@ s | Stockholm
 
 
 
-####Mode
+#### Mode
 If you want buddy objects returned, then just leave the `mode` argument as its default (i.e., `'objs'`). To return paths to the resource files instead, set `mode='paths'`.  
 
-##Writing a single unit test
+## Writing a single unit test
 Pytest looks for and executes all functions prepended with 'test_', depending on `assert` statements as the basis of testing.
 
 ```python
@@ -99,7 +99,7 @@ def test_instantiate_alignbuddy_from_file():
     assert type(Alb.AlignBuddy(alb_resources.get_one("o d f", mode="paths")) == Alb.AlignBuddy 
 ```
 
-##Creating hashes
+## Creating hashes
 If the output of a BuddySuite tool is a new/modified buddy object, then the contents of that object must be converted to an md5 hash before doing an assert comparison. Each test script has its own 'to_hash()' function (e.g., `seqs_to_hash()` in SeqBuddy, and `alignment_to_hash()` in AlignBuddy) which will converting the output of a printed buddy object to an md5 hash string. 
 
 ```python
@@ -117,7 +117,7 @@ $: sb Mnemiopsis_cds.fa --my_new_tool | md5
 
 This ensures that the actual output of your tool jives with what's in the buddy object. Getting the proper hash can be a bit more involved depending on the expected output of your tool; if you run into any trouble let the core developers know so they can help you out.
 
-##Writing parametrized unit tests (i.e., looping)
+## Writing parametrized unit tests (i.e., looping)
 It is often useful to run the same test on some (or all) of the shared buddy objects. Pytest has a special mark `@pytest.mark.parametrize()` that will allow you to iterate a test over a list.
 
 ```python
@@ -133,7 +133,7 @@ def test_complement(seqbuddy, next_hash):
 
 Note that the first argument into @pytest.mark.parametrize() is a comma-separated list (in string format) of the parameters expected by the actual test function (e.g., "seqbuddy,next_hash"), while the second argument is the list to be looped over. 
 
-##Testing for expected exceptions 
+## Testing for expected exceptions 
 If your function raises exceptions, this code also needs to be covered by a test! Fortunately, pytest has a handy [context manager](https://pytest.org/latest/assert.html#assertions-about-expected-exceptions) for this:
 
 ```python
@@ -143,7 +143,7 @@ def test_complement_pep_exception():
         Sb.complement(protein_sb_obj)
 ```
 
-##Dealing with test failures
+## Dealing with test failures
 The reason for a failure may not be immediately clear from the pytest traceback because of the hashing paradigm (it just says the hashes don't match up!). This can be particularly troublesome when parametrizing your test. To sort out the problem you will need to check the difference between the command line output you used to generate the original hash and the state of the object being passed into the to_hash() function in the test script. 
 
 1) Run the tool from the command line and look at the output for obvious clues. Is there a new warning being printed to stdout? Is something clearly broken?
@@ -179,7 +179,7 @@ def test_complement(seqbuddy, next_hash):
 ```
 4) Copy the contents of that file to Diff Checker and see what's different
 
-##Testing code in the command line UI
+## Testing code in the command line UI
 Command line tests are structured a bit differently because we need to emulate a command line call and capture the output. Pytest includes an object called '[capsys](https://pytest.org/latest/capture.html#accessing-captured-output-from-a-test-function)' that does the heavy lifting for us if we pass it into the test function as an argument:
 
 ```python

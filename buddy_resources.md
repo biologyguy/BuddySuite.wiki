@@ -1,7 +1,7 @@
 The buddy_resources.py module is home to classes and functions that are shared among all the main BuddySuite modules, as well as the flags dictionaries used to populate argparse.
 
-##Classes
-#####class Contributor
+## Classes
+##### class Contributor
 `__init__(first, last, commits=None, github=None)`
 
 *Attribute* | *Description*
@@ -15,7 +15,7 @@ github (str) | URL to GitHub profile page
 -------- | -------------
 \__str\__() | Recast to a string: Prints name, number of commits, and GitHub URL
 
-#####class CustomHelpFormatter(argparse.RawDescriptionHelpFormatter)
+##### class CustomHelpFormatter(argparse.RawDescriptionHelpFormatter)
 This is an extension of the RawDescriptionHelpFormatter class that tidies up the argparse help output. The following code snippet illustrates how to use it:
 
 ```python
@@ -40,7 +40,7 @@ br.flags(parser, ("trees", "Supply file path(s) or raw tree string, If piping tr
 
 ```
 
-#####class Usage
+##### class Usage
 This class keeps track of usage statistics and sends reports when the user is participating in the [software improvement program](https://github.com/biologyguy/BuddySuite/wiki/SIP)
 
 `__init__()`
@@ -58,7 +58,7 @@ increment(buddy, version, tool) | Record a buddy tool usage to self.stats
 save(send_report=True) | Either upload usage stats to the server or save back to usage log file
 send_report() | Compile a usage report and upload to the server via ftp
 
-#####class Version
+##### class Version
 Stores version information about a given tool with some pretty-print functionality
 
 `__init__(name, major, minor, _contributors, release_date=None)`
@@ -78,11 +78,11 @@ short() | Returns a string with the version number (e.g., 2.1)
 \__str\__() | Return a full version blurb, including license and contributors 
 
 
-##Functions
-#####def config_values()
+## Functions
+##### def config_values()
 Reads in the .buddysuite/config.ini and returns key parameters (install_path, email, diagnostics, and user_hash)
 
-#####def error_report(error_msg)
+##### def error_report(error_msg)
 Sends an error report to the server via FTP. The message itself must be fed in as an argument, and it should be informative. The send_traceback() function calls error_report(), and should be used when possible.
 
 ```python
@@ -90,17 +90,17 @@ error_msg = "Program crashed due to ValueError..."
 send_error(error_msg)
 ```
 
-#####def flags(parser, \_positional=None, \_flags=None, \_modifier=None, version=None)
+##### def flags(parser, \_positional=None, \_flags=None, \_modifier=None, version=None)
 Directly modifies an argparse parser by converting dictionaries of attributes (positional, flags, and modifiers) into [argument groups](https://docs.python.org/3.5/library/argparse.html#argument-groups). The 'version' parameter accepts a Version object.
 
 See CustomHelpFormatter for a usage example.
 
-#####def send_traceback(tool, e)
+##### def send_traceback(tool, e)
 Prepares a clean traceback, stripped of personally identifiable information, to be uploaded to the server using error_report() if the user agrees.
 tool: A string, indicating which BuddySuite tool caused the crash
 e: The error object caught
 
-##Flags dictionaries
+## Flags dictionaries
 All new tools added to the BuddySuite must have a record added to the appropriate flags dictionary. The full tool name is used as the key, and another dictionary of argparse options is provided as the value.
 
 Example:

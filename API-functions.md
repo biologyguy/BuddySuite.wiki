@@ -6,7 +6,7 @@ Function names should be informative, and variable names within the function sho
 
 Function output falls into two categories: 1) A new/modified buddy object, 2) something else. If the output is not a buddy object, choose a data structure that is easy to parse by others. For example, if calculating a numerical property for each sequence in a seqbuddy object DO NOT create a table and return it as a string. A better option is to return a list or dictionary, or even append the new properties to the seqbuddy records directly. Make it clear in the meta data what the output should look like.
 
-####Example function
+#### Example function
 
 ```python
 def pull_random_recs(seqbuddy, count=1):

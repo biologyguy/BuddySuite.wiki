@@ -22,7 +22,7 @@ A key consideration for your code in the command line section is to catch all co
 
 At the end of your command line code, block further execution with the _exit() helper function. This does some house keeping before ending the program. 
 
-####Example
+#### Example
 ```python
 # Insert Seq
 if in_args.insert_seq:

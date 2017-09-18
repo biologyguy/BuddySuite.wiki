@@ -5,7 +5,11 @@
 ### Description
 Glean organism names from richly annotated formats, like GenBank or EMBL, and create a four character prefix that is attached to the gene id.
 
-If there is a conflict in naming, an error message will be displayed and all conflicts will be listed. There isn't currently a mechanism to change the length or order of the prefix, but it would be easy enough to implement if there is need. Just add a note in the issue tracker.
+If there is a conflict in naming, an error message will be displayed and all conflicts will be listed. Just make the name longer if this is an issue.
+
+### Argument
+#### Prefix length ( _int_ )
+**Optional**. Specify the length of the new prefix prepended to each IDs (default = 4). This is the max length, but some may be smaller if the species name is not long enough.  
 
 ### Examples
 #### Input file: fish_caspase.gb
@@ -56,7 +60,7 @@ ORIGIN
       181 vnrkvalhfe sssnlpgysg kkqipcivsm ltkdfyfpkk i
 //
 ```
-### Usage example
+### Usage example 1
 Prefix organism identifiers to the accessions in the following BenBank records. Note that they are being converted to FASTA with the -o flag for clarity (not necessary, although the GenBank specification for accn length may be broken if trying to write the result back to GenBank)
 
 `$: sb fish_caspase.gb -ppo -o fasta`
@@ -79,6 +83,35 @@ GKIKLFFIQACRGGELDDGVTVETDSAGSDIIEDTLSQYLSIPMDTAVMYATAPGYGAFM
 HPLGAVFLQTFCILLEEEGGGALELTRLLTRLSHRVAFCFEAKGRLLGGKKEMPCFLSRL
 TREVFPFAVPGRRAWPMDFLPQHSSTQSTTDLTNII
 >Ncor-XP_010785938.1 XP_010785938.1
+MTARNGTDLDAAAAMKTFSEMGYKVQFANDQTVKEMKQLLCNASKTDHSQNASFACVLLS
+HGDDGVIYGIDGCEQLEELIKHFKGDRCRGLVGKPKLFFIQACRGSGLDEGSCIEADSVD
+AQSSSSERIPVEADFLYAYSTAPGYYSWRNQSNGSWFMQSLCEMLQRFSGELELMQIMTR
+VNRKVALHFESSSNLPGYSGKKQIPCIVSMLTKDFYFPKKI
+```
+
+### Usage example 2
+Make the prefix longer. This can be useful if you have naming conflicts.
+
+`$: sb fish_caspase.gb -ppo 10 -o fasta`
+
+#### Output
+```fasta
+# ######################## Prefix Mapping ######################## #
+Ncoriiceps: Notothenia coriiceps
+Ssalar: Salmo salar
+# ################################################################ #
+
+>Ssalar-XP_014043849.1 XP_014043849.1
+MLCIKKDHKGADGNLVIMKKLFTDYGFLYEIEINPTIEGMKKTVSDFRDSINRSEENISC
+VFVVTTSHGNRDVIVGADNKRLLVKDIIEPFGDELCPKMKGKPKFFIINACRGQNTDFGV
+PLDSAAEPPAEDEDIRTYRSSRVPPCINDMLVAYSAMTDYVSLMSKLGSHMIVNIGEVFG
+SAKEEEHVYDLLVKVQFSYE
+>Ssalar-XP_013983809.1 XP_013983809.1
+MDLNAQDVYTLFKTESEQPVKECFLAVLSSHGEEGCVFGADGMPVRLSHIFSCFNNTHME
+GKIKLFFIQACRGGELDDGVTVETDSAGSDIIEDTLSQYLSIPMDTAVMYATAPGYGAFM
+HPLGAVFLQTFCILLEEEGGGALELTRLLTRLSHRVAFCFEAKGRLLGGKKEMPCFLSRL
+TREVFPFAVPGRRAWPMDFLPQHSSTQSTTDLTNII
+>Ncoriiceps-XP_010785938.1 XP_010785938.1
 MTARNGTDLDAAAAMKTFSEMGYKVQFANDQTVKEMKQLLCNASKTDHSQNASFACVLLS
 HGDDGVIYGIDGCEQLEELIKHFKGDRCRGLVGKPKLFFIQACRGSGLDEGSCIEADSVD
 AQSSSSERIPVEADFLYAYSTAPGYYSWRNQSNGSWFMQSLCEMLQRFSGELELMQIMTR

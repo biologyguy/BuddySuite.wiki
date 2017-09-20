@@ -71,6 +71,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [order_features_by_position](SB-Order-features-by-position) | -ofp | ['rev'] | Change the output order of sequence features, based on sequence position
 [order_ids](SB-Order-IDs) | -oi | ['rev'] | Sort all sequences by id in alpha-numeric order (reverse with 'rev')
 [order_ids_randomly](SB-Order-IDs-randomly) | -oir | None | Randomly reorder the position of records in the file
+[order_recs_by_len](SB-Order-recs-by-len) | -obl | ['rev'] | Sort records by sequence length
 [prepend_organism](SB-Prepend-organism)| -ppo | [length (int)] | Prefix all IDs with unique organism identifier
 [prosite_scan](SB-Prosite-scan)| -psc | ['strict'] | Annotate a DNA, RNA or protein sequence using ExPASy PROSITE website
 [pull_random_record](SB-Pull-random-record) | -prr | [number (int)] | Extract random sequence(s)

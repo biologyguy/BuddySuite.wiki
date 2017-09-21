@@ -4,7 +4,14 @@
 Condense alignments down to a single majority-rule consensus sequence (takes the most common residue in each column), or to a weighted consensus sequence (in which residues that belong to more divergent sequences are given more weight). If two or more residues are tied at a given column (equal frequencies or equal cumulative weights for this column), then an ambiguous 'X' (protein) or 'N' (nucleotide) is used at that position.
 
 ### Arguments
-#### 'simple'
+#### Mode(mode_str)
+
+The consensus function contains two modes: 'simple' and 'weighted'. The default mode is 'weighted'.
+
+**simple:** Majority-rule consensus.
+
+**weighted:** Weighted consensus. Residues that belong to more divergent sequences are given more weight, as described in Henikoff & Henikoff, J. Mol. Biol., 1994.
+
 
 ### Example(s)
 #### Input file: Panx_C-terms.stklm
@@ -24,7 +31,7 @@ Mle-Panxα4  mviellagy--kglspfkdatvddswdqinrcyvfiamvvmgavttmr-qysgtliacdgftkfh--
 ```
 #### Usage example
 
-`$: alignbuddy Panx_C-terms.stklm -con`
+`$: alignbuddy Panx_C-terms.stklm -con simple`
 
 #### Output
 ```stockholm

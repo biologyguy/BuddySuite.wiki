@@ -4,7 +4,7 @@
 Condense alignments down to a single majority-rule consensus sequence (takes the most common residue in each column), or to a weighted consensus sequence (in which residues that belong to more divergent sequences are given more weight). If two or more residues are tied at a given column (equal frequencies or equal cumulative weights for this column), then an ambiguous 'X' (protein) or 'N' (nucleotide) is used at that position.
 
 ### Arguments
-#### Mode(mode_str)
+#### Mode (_mode\_str_)
 
 The consensus function contains two modes: 'simple' and 'weighted'. The default mode is 'weighted'.
 

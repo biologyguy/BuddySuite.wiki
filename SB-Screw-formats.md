@@ -16,6 +16,7 @@ The desired [output format](http://biopython.org/wiki/SeqIO#File_Formats). The f
 - NEXUS
 - Stockholm
 - CLUSTAL
+- FASTQ
 - SwissProt (read only)
 
 ### Modifier

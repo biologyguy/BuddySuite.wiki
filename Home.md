@@ -15,6 +15,6 @@ The BuddySuite is a Python3 project that provides easy-to-use command line funct
 * [PhyloBuddy](https://github.com/biologyguy/BuddySuite/wiki/PhyloBuddy)
 * [DatabaseBuddy](https://github.com/biologyguy/BuddySuite/wiki/DatabaseBuddy). 
 
-If you are interested in contributing to the BuddySuite, please visit the [developer page](https://github.com/biologyguy/BuddySuite/wiki/Developers).
+If you are interested in contributing to BuddySuite, please visit the [developer page](https://github.com/biologyguy/BuddySuite/wiki/Developers).
 
 You can also subscribe to the BuddySuite mailing list at http://www.freelists.org/list/buddysuite.

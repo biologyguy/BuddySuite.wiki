@@ -50,4 +50,12 @@ Please note, you __cannot__ combine commands without the pipe character:
 
 would only do the alignment, and not the trimming.
 
+## Quick note on large memory jobs
+BuddySuite is a memory hog. If you feed it a file, it reads that entire file into memory, along with extra overhead for each record. Depending on the function you are using, it may make a couple full copies of all those records. So ya, a memory hog; things will get hairy if you try to pass it 15 giga bases of sequencing data. If you are working with FASTQ format, however, there's a handy GNU tool that can help you out called [Parallel](https://www.gnu.org/software/parallel/). Because each record in a FASTQ file is exactly 4 lines, it can be split up into more manageable chunks.
+
+```
+$: cat hiseq_reads.fq | parallel -j 1 -k --pipe -N 4000 seqbuddy --in_silico_digest SphI MluCI > res_dig.fq
+```
+
+## Learning more
 Please see the [Tutorial](Tutorial) for a detailed workflow example, and complete listings of all available BuddySuite functions can be found on their respective [wiki pages](https://github.com/biologyguy/BuddySuite/wiki).

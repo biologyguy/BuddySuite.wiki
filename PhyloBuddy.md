@@ -20,7 +20,7 @@ PhyloBuddy is intended to assist in the management and manipulation of phylogene
 
 
 ### Tools
-*Tool* | *Flag* | *Parameters* | *Brief Description*
+*Tool* | &nbsp;&nbsp;*Flag*&nbsp;&nbsp; | *Parameters* | *Brief Description*
 ---------- | -------- | ---------- | ----------
 [collapse_polytomies](PB-Collapse-polytomies) | -cpt | [threshold (float)] [{'bootstrap' \| 'length'}] | Remove nodes if their support value or branch length are below a threshold
 [consensus_tree](PB-Consensus-tree) | -ct | [min frequency (float)] | Generate a consensus tree (default 0.5)
@@ -41,7 +41,7 @@ PhyloBuddy is intended to assist in the management and manipulation of phylogene
 [unroot](PB-Unroot) | -ur | None | Make trees unrooted
 
 ### Modifying flags
-*Flag* | *Brief Description*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Flag*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | *Brief Description*
 ------ | ----------
 -f --format | Force read a specific tree format (very rarely necessary)
 -i --in_place | Rewrites the FIRST input file with the final output. Be careful!

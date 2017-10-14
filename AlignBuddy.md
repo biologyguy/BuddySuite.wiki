@@ -19,7 +19,7 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 **modifier(s)**: These are additional flags that may be passed into AlignBuddy to modify general behavior, irrespective of the tool being called. All modifiers are listed in the [table below](AlignBuddy#modifying-flags).
 
 ### Tools
-*Function* | *Flag* | *Parameters* | *Brief Description*
+*Function* | &nbsp;&nbsp;*Flag*&nbsp;&nbsp; | *Parameters* | *Brief Description*
 ---------- | -------- | ---------- | ----------
 [alignment_lengths](AB-Alignment-Lengths) | -al | None | Returns a list of alignment lengths.
 [bootstrap](AB-Bootstrap) | -bts | [number bootstraps (int)] | Create bootstrap alignment(s)
@@ -52,7 +52,7 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 [uppercase](AB-Uppercase) | -uc | None | Convert all sequences to uppercase
 
 ### Modifying flags
-*Flag* | *Brief Description*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Flag*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | *Brief Description*
 ------ | ----------
 -f --format | Force read a [specific BioPython format](http://biopython.org/wiki/AlignIO#File_Formats). This may allow you to use some of the tools on some formats not auto-read by AlignBuddy, but no promises.
 -i --in_place | Rewrites the FIRST input file with the final output. Be careful!

@@ -21,7 +21,8 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 ### Tools
 *Tool* | *Flag* | *Parameters* | *Brief Description*
 ------ | ------ | ------------ | -------------------
-[annotate](SB-Annotate) | -ano | \<name\> \<location\> [strand] [qualifiers] [regex_pattern] | Add a feature (annotation) to selected sequences.
+[amend_metadata](SB-Amend-metadata) | -amd | \<attribute\> \<regex_pattern\> [substitution] | Delete/modify/add record metadata
+[annotate](SB-Annotate) | -ano | \<name\> \<location\> [strand] [qualifiers] [regex_pattern] | Add a feature (annotation) to selected sequences
 [ave_seq_length](SB-Average-sequence-length) | -asl | ['clean'] | Find the average length of all sequences in an input file
 [back_translate](SB-Back-translate) | -btr | None | Convert amino acid sequences into codons. Select mode/species with -p flag [{'random', 'optimized'}] [{'human', 'mouse', 'yeast', 'ecoli'}]
 [bl2seq](SB-Blast-2-seqs) | -bl2s | None | All-by-all blast among sequences using bl2seq. Only Returns top hit from each search
@@ -29,8 +30,8 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [clean_seq](SB-Clean-sequence) | -cs | ['strict'] [replacement character] | Strip out non-sequence characters, such as stops (*) and gaps (-)
 [complement](SB-Complement) | -cmp | None | Return complement of nucleotide sequence
 [concat_seqs](SB-Concatenate-sequences) | -cts | ['clean'] | Concatenate a bunch of sequences into a single solid string
-[count_codons](SB-Count-codons) | -cc | ['concatenate'] | Return codon frequency statistics.
-[count_residues](SB-Count-residues) | -cr | None | Generate a table of sequence compositions.
+[count_codons](SB-Count-codons) | -cc | ['concatenate'] | Return codon frequency statistics
+[count_residues](SB-Count-residues) | -cr | None | Generate a table of sequence compositions
 [degenerate_sequence](SB-Degenerate-sequence) | -dgn | \<table (int)\> | Convert unambiguous codons to ambiguous degenerate codons
 [delete_features](SB-Delete-features) | -df | \<regex\> [regex ...] | Remove specified features from all records
 [delete_large](SB-Delete-large) | -dlg | \<threshold (int)\> | Delete sequences with length above threshold
@@ -43,8 +44,8 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [extract_feature_sequences](SB-Extract-feature-sequences) | -efs | \<regex\> [regex ...] | Pull out specific features from annotated sequences
 [extract_regions](SB-Extract-regions) | -er | \<positions (str)\> [positions] ... | Pull out sub-sequences
 [find_CpG](SB-Find-CpG) | -fcpg | None | Predict regions under strong purifying selection based on high CpG content
-[find_orfs](SB-Find-orfs) | -orf | [Min size (int)] [RevComp (false)] | Finds all the open reading frames in the sequences and their reverse complements.
-[find_pattern](SB-Find-pattern) | -fp | \<regex\> [regex ...] ['ambig'] | Search for sub-sequences, returning match start positions. 
+[find_orfs](SB-Find-orfs) | -orf | [Min size (int)] [RevComp (false)] | Finds all the open reading frames in the sequences and their reverse complements
+[find_pattern](SB-Find-pattern) | -fp | \<regex\> [regex ...] ['ambig'] | Search for sub-sequences, returning match start positions
 [find_repeats](SB-Find-repeats) | -frp | [columns (int)] | Identify whether a file contains repeat sequences and/or sequence ids
 [find_restriction_sites](SB-Find-restriction-sites) | -frs | [enzymes {'commercial', 'all', \<specific\>} ...] [min cuts (int)] [max cuts (int)] [order {'position', 'alpha'}]| Returns a dictionary of all of the restriction sites and their indices for each sequence in the file
 [group_by_prefix](SB-Group-by-prefix) | -gbp | [Split Pattern [Split pattern ...]] [length (int)] [out dir] | Sort sequences into separate files based on prefix

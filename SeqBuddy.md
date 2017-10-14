@@ -19,7 +19,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 **modifier(s)**: These are additional flags that may be passed into SeqBuddy to modify general behavior, irrespective of the tool being called. All modifiers are listed in the [table below](SeqBuddy#modifying-flags).
 
 ### Tools
-*Tool* | *Flag* | *Parameters* | *Brief Description*
+*Tool* | &nbsp;&nbsp;*Flag*&nbsp;&nbsp; | *Parameters* | *Brief Description*
 ------ | ------ | ------------ | -------------------
 [amend_metadata](SB-Amend-metadata) | -amd | \<attribute\> \<regex_pattern\> [substitution] | Delete/modify/add record metadata
 [annotate](SB-Annotate) | -ano | \<name\> \<location\> [strand] [qualifiers] [regex_pattern] | Add a feature (annotation) to selected sequences
@@ -95,10 +95,10 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [uppercase](SB-Uppercase) | -uc | None | Convert sequences to uppercase
 
 ### Modifying flags
-*Flag* | *Brief Description*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Flag*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | *Brief Description*
 ------ | ----------
 -a --alpha      | Force read as dna, rna, or protein
--f --format     | Force read a [specific BioPython format](http://biopython.org/wiki/SeqIO#File_Formats). This _may_ allow you to use some <br>of the tools on some formats not auto-read by SeqBuddy (no promises)
+-f --format     | Force read a [specific BioPython format](http://biopython.org/wiki/SeqIO#File_Formats). This _may_ allow you to use some of the tools on some formats not auto-read by SeqBuddy (no promises)
 -i --in_place   | Rewrites the FIRST input file with the final output. Be careful!
 -k --keep_temp  | Specify a directory to store any temporary files produced during execution
 -o --out_format | Specify the [supported format](Supported-formats) you want the output returned in

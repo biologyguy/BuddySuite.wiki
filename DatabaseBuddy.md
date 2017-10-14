@@ -7,13 +7,13 @@ DatabaseBuddy is a command line program for searching the NCBI, UniProt, and Ens
 
 ## Command line sequence manipulation tools
 ### Functions
-*Function* | *Flag* | *Parameters* | *Brief Description*
+*Function* | &nbsp;&nbsp;*Flag*&nbsp;&nbsp; | *Parameters* | *Brief Description*
 ---------- | -------- | ---------- | ----------
 [guess_database](DB-Guess-database) | -gd | \<accn1,accn2,etc...\> | Outputs the database each provided accession is most likely coming from.
 [live_shell](DB-Live-shell) | -ls | \<accn1,accn2,search term,etc...\>(optional) | Launch the live shell. Search terms and accessions can be provided here or from within the session once launched.
 
 ### Modifying flags
-*Flag* | *Brief Description*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Flag*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | *Brief Description*
 ------ | ----------
 -d --database | Select a specific database to search (ncbi_nuc, ncbi_prot, uniprot, ensembl). Default is all of them.
 -o --out_format | Specify the [supported format](Supported-formats) you want records returned in.

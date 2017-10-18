@@ -69,3 +69,23 @@ This is an unfortunate issue with the ETE3 toolkit, which handles the rendering 
 `$: conda install pyqt=4`
 
 This will likely downgrade a number of packages on you, which may or may not be an issue. Just be aware of it.
+
+# Conda not found on Mac OSX
+
+```bash
+$: conda
+
+-sh: conda: command not found
+```
+
+You probably need to reset the path environment in the .profile file in your home directory. Anaconda may have asked you if you wanted to do this when you installed it but it probably modified your .bashrc file, which isn't being sourced when you launch a new terminal. To fix this, open up `.profile` with your favorite text editor:
+
+```bash
+$: nano ~/.profile
+```
+
+And update your PATH variable by adding the following line to the bottom of the file (modifying the path to match the location of your anaconda/bin/):
+
+```vim
+export PATH="/the/path/to/anaconda3/bin:$PATH"
+```

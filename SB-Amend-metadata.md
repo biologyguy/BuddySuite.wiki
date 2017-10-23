@@ -14,7 +14,7 @@ Only the first argument is required. If passing in more than one argument, be aw
 Any of the following known attribute types are officially supported and described in the examples below. 
 
 ```text
-source       date         description
+source       date         description/definition
 comment      origin       references
 dbxrefs      topology     data_file_division
 organism
@@ -32,6 +32,8 @@ Specifying an attribute without any further parameters will delete that attribut
 
 
 ### Examples
+The first three examples will all modify the definition line, illustrating how the three arguments are used together.
+
 #### Input file: Perp1.gb
 ```genbank
 LOCUS       NP_057543                189 aa            linear   PRI 02-OCT-2017
@@ -54,21 +56,13 @@ REFERENCE   1  (residues 1 to 189)
   JOURNAL   Int. J. Cancer 139 (10), 2290-2298 (2016)
    PUBMED   27459504
   REMARK    GeneRIF: Low MZB1 expression was an independent prognostic factor
-            for recurrence after curative gastrectomy and was associated
-            significantly with increased hematogenous recurrence. MZB1 acts as a
-            suppressor of GC. Low MZB1 expression in the primary GC tissue is
-            predictive of recurrence after curative resection.
+            for recurrence after curative gastrectomy.
 COMMENT     ##Evidence-Data-START##
             Transcript exon combination :: SRR1163658.383927.1,
             RNAseq introns              :: single sample supports all introns
             ##Evidence-Data-END##
-            VALIDATED REFSEQ: This record has undergone validation or
-            preliminary review. The reference sequence was derived from
-            BU601458.1 and BC021275.2.
             On Nov 13, 2006 this sequence version replaced gi:7706003.
-            Publication Note:  This RefSeq record includes a subset of the
-            publications that are available for this gene. Please see the Gene
-            record to access additional publications.
+            Publication Note:  Additional publications available.
             SRR1163657.99142.1 [ECO:0000332]
             SAMEA1968540, SAMEA2155628
             [ECO:0000348]
@@ -89,29 +83,195 @@ ORIGIN
 //
 ```
 
-#### Usage example 1
-Modify 'source'
 
-`$: sb Perp1.gb -amd `
+#### Usage example 1
+Delete an attribute value by only passing in a single argument
+
+`$: sb Perp1.gb -amd definition`
 
 #### Output
 ```genbank
+LOCUS       NP_057543                189 aa            linear   PRI 02-OCT-2017
+DEFINITION  .
+ACCESSION   NP_057543
+VERSION     NP_057543.2
+KEYWORDS    RefSeq.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+...
+       61 wqnlakaetk lhtsnsggrr elselvytdv ldrscsrnwq dygvrevdqv krltgpglse
+      121 gpepsisvmv tggpwptrls rtclhylgef gedqiyeahq qgrgaleall cggpqgacse
+      181 kvsatreel
+//
 
 ```
 
 #### Usage example 2
+Replace an attribute by passing in a replacement argument
 
-`$: sb Perp1.gb -amd `
+`$: sb Perp1.gb -amd definition "Dummy text passed into definition line"`
     
 #### Output
-```
-
+```genbank
+LOCUS       NP_057543                189 aa            linear   PRI 02-OCT-2017
+DEFINITION  Dummy text passed into definition line.
+ACCESSION   NP_057543
+VERSION     NP_057543.2
+KEYWORDS    RefSeq.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+...
+       61 wqnlakaetk lhtsnsggrr elselvytdv ldrscsrnwq dygvrevdqv krltgpglse
+      121 gpepsisvmv tggpwptrls rtclhylgef gedqiyeahq qgrgaleall cggpqgacse
+      181 kvsatreel
+//
 ```
 
 #### Usage example 3
-`$: sb Perp1.gb -amd `
+Specify a regular expression to only replace part of an attribute. *NOTE* that the regex is the *FINAL* (third) argument, which may feel awkward and will probably trip you up at some point... Apologies for this, but implementing it this way allows the three arguments to work together in a more logical and fluid fashion than the alternatives.
+ 
+`$: sb Perp1.gb -amd definition "antibody recognition" "B\-.*specific"`
 
 #### Output
 ```genbank
+LOCUS       NP_057543                189 aa            linear   PRI 02-OCT-2017
+DEFINITION  marginal zone antibody recognition protein precursor [Homo sapiens].
+ACCESSION   NP_057543
+VERSION     NP_057543.2
+KEYWORDS    RefSeq.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+...
+       61 wqnlakaetk lhtsnsggrr elselvytdv ldrscsrnwq dygvrevdqv krltgpglse
+      121 gpepsisvmv tggpwptrls rtclhylgef gedqiyeahq qgrgaleall cggpqgacse
+      181 kvsatreel
+//
+```
 
+#### Usage example 4
+Modify 'source'
+
+`$: sb Perp1.gb -amd source "Japanese male" "human"`
+
+#### Output
+```genbank
+LOCUS       NP_057543                189 aa            linear   PRI 02-OCT-2017
+DEFINITION  marginal zone B- and B1-cell-specific protein precursor [Homo
+            sapiens].
+ACCESSION   NP_057543
+VERSION     NP_057543.2
+KEYWORDS    RefSeq.
+SOURCE      Homo sapiens (Japanese male)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+...
+       61 wqnlakaetk lhtsnsggrr elselvytdv ldrscsrnwq dygvrevdqv krltgpglse
+      121 gpepsisvmv tggpwptrls rtclhylgef gedqiyeahq qgrgaleall cggpqgacse
+      181 kvsatreel
+//
+```
+
+#### Usage example 5
+Modify 'date'. Values are restricted to dates in the form 'DD-MMM-YYYY' (all caps); passing in a value that does not meet this constraint will result in a date of '01-JAN-1980'.
+
+`$: sb Perp1.gb -amd date "MAR" "[A-Z]{3}"`
+
+#### Output
+```genbank
+LOCUS       NP_057543                189 aa            linear   PRI 02-MAR-2017
+DEFINITION  marginal zone B- and B1-cell-specific protein precursor [Homo
+            sapiens].
+ACCESSION   NP_057543
+VERSION     NP_057543.2
+KEYWORDS    RefSeq.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+...
+       61 wqnlakaetk lhtsnsggrr elselvytdv ldrscsrnwq dygvrevdqv krltgpglse
+      121 gpepsisvmv tggpwptrls rtclhylgef gedqiyeahq qgrgaleall cggpqgacse
+      181 kvsatreel
+//
+```
+
+#### Usage example 6
+Modify 'comment'.
+
+`$: sb Perp1.gb -amd comment "Oct 23, 2017 this sequence was updated." "[A-Z][a-z]{2} [0-9]{2}, [0-9]{4}.*?\."`
+
+```genbank
+LOCUS       NP_057543                189 aa            linear   PRI 02-OCT-2017
+DEFINITION  marginal zone B- and B1-cell-specific protein precursor [Homo
+            sapiens].
+ACCESSION   NP_057543
+...
+  REMARK    GeneRIF: Low MZB1 expression was an independent prognostic factor
+            for recurrence after curative gastrectomy.
+COMMENT     ##Evidence-Data-START##
+            Transcript exon combination :: SRR1163658.383927.1,
+            RNAseq introns              :: single sample supports all introns
+            ##Evidence-Data-END##
+            On Oct 23, 2017 this sequence was updated.
+            Publication Note:  Additional publications available.
+            SRR1163657.99142.1 [ECO:0000332]
+            SAMEA1968540, SAMEA2155628
+            [ECO:0000348]
+FEATURES             Location/Qualifiers
+...
+       61 wqnlakaetk lhtsnsggrr elselvytdv ldrscsrnwq dygvrevdqv krltgpglse
+      121 gpepsisvmv tggpwptrls rtclhylgef gedqiyeahq qgrgaleall cggpqgacse
+      181 kvsatreel
+//
+```
+
+#### Usage example 7
+Modify 'structured comments' (still accessed using the word 'comment'). Structured comments are rather finicky under the hood, so SeqBuddy does not currently provide a mechanism for adding new ones to records. You can delete or amend those that already exist though. A structured comment looks something like this:
+
+```text
+##Evidence-Data-START##
+Transcript exon combination :: SRR1163658.383927.1,
+RNAseq introns              :: single sample supports all introns
+##Evidence-Data-END##
+```
+Be aware that the hash marks (#) and '-START' '-END' are added automatically, and cannot be modified except by deleting the entire structured comment.
+
+`$: sb Perp1.gb -amd comment "Expression Output" ".*Evidence-Data.*"`
+
+#### Output
+```genbank
+LOCUS       NP_057543                189 aa            linear   PRI 02-OCT-2017
+DEFINITION  marginal zone B- and B1-cell-specific protein precursor [Homo
+            sapiens].
+ACCESSION   NP_057543
+...
+  REMARK    GeneRIF: Low MZB1 expression was an independent prognostic factor
+            for recurrence after curative gastrectomy.
+COMMENT     ##Expression Output-START##
+            Transcript exon combination :: SRR1163658.383927.1,
+            RNAseq introns              :: single sample supports all introns
+            ##Expression Output-END##
+            On Nov 13, 2006 this sequence version replaced gi:7706003.
+            Publication Note:  Additional publications available.
+            SRR1163657.99142.1 [ECO:0000332]
+            SAMEA1968540, SAMEA2155628
+            [ECO:0000348]
+FEATURES             Location/Qualifiers
+...
+       61 wqnlakaetk lhtsnsggrr elselvytdv ldrscsrnwq dygvrevdqv krltgpglse
+      121 gpepsisvmv tggpwptrls rtclhylgef gedqiyeahq qgrgaleall cggpqgacse
+      181 kvsatreel
+//
 ```

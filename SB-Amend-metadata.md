@@ -15,9 +15,9 @@ Any of the following known attribute types are officially supported and describe
 
 ```text
 source       date         description/definition
-comment      origin       references
-dbxrefs      topology     data_file_division
-organism
+comment      organism     taxonomy
+keywords     accessions   data_file_division
+topology     references  
 ```
 
 Arbitrary attributes can also be specified, but will have no visible effect from the command line. If using the API, however, then this function allows you to add/modify custom attributes.
@@ -212,6 +212,7 @@ Modify 'comment'.
 
 `$: sb Perp1.gb -amd comment "Oct 23, 2017 this sequence was updated." "[A-Z][a-z]{2} [0-9]{2}, [0-9]{4}.*?\."`
 
+#### Output
 ```genbank
 LOCUS       NP_057543                189 aa            linear   PRI 02-OCT-2017
 DEFINITION  marginal zone B- and B1-cell-specific protein precursor [Homo
@@ -269,6 +270,56 @@ COMMENT     ##Expression Output-START##
             SAMEA1968540, SAMEA2155628
             [ECO:0000348]
 FEATURES             Location/Qualifiers
+...
+       61 wqnlakaetk lhtsnsggrr elselvytdv ldrscsrnwq dygvrevdqv krltgpglse
+      121 gpepsisvmv tggpwptrls rtclhylgef gedqiyeahq qgrgaleall cggpqgacse
+      181 kvsatreel
+//
+```
+#### Usage example 8
+Modify 'organism'. *NOTE* that this does not change the long-form 'taxonomy' attribute, only the 'organism' attribute. See the next example to modify 'taxonomy'.
+
+`$: sb Perp1.gb -amd organism "Homo sapiens sapiens"`
+
+#### Output
+```genbank
+LOCUS       NP_057543                189 aa            linear   PRI 02-OCT-2017
+DEFINITION  marginal zone B- and B1-cell-specific protein precursor [Homo
+            sapiens].
+ACCESSION   NP_057543
+VERSION     NP_057543.2
+KEYWORDS    RefSeq.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+...
+       61 wqnlakaetk lhtsnsggrr elselvytdv ldrscsrnwq dygvrevdqv krltgpglse
+      121 gpepsisvmv tggpwptrls rtclhylgef gedqiyeahq qgrgaleall cggpqgacse
+      181 kvsatreel
+//
+```
+
+#### Usage example XX
+Modify 'data_file_division'. The data_file_division is a three letter upper case code from the following list of values:
+
+```
+'BCT' 'CON' 'ENV' 'EST' 'GSS' 'HTC' 'HTG' 
+'INV' 'MAM' 'PAT' 'PHG' 'PLN' 'PRI' 'ROD' 
+'STS' 'SYN' 'UNA' 'UNK' 'VRL' 'VRT'
+```
+If any other values are encountered, the output will usually be changed to 'UNK'.
+
+`$: sb Perp1.gb -amd data_file_division "PAT"`
+
+#### Output
+```genbank
+LOCUS       NP_057543                189 aa            linear   PAT 02-OCT-2017
+DEFINITION  marginal zone B- and B1-cell-specific protein precursor [Homo
+            sapiens].
+ACCESSION   NP_057543
+VERSION     NP_057543.2
 ...
        61 wqnlakaetk lhtsnsggrr elselvytdv ldrscsrnwq dygvrevdqv krltgpglse
       121 gpepsisvmv tggpwptrls rtclhylgef gedqiyeahq qgrgaleall cggpqgacse

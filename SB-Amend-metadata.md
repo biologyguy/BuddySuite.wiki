@@ -22,13 +22,6 @@ Any of the following known attribute types are officially supported and describe
 [keywords](SB-Amend-metadata#usage-example-10) | [topology](SB-Amend-metadata#usage-example-11) | [data_file_division](SB-Amend-metadata#usage-example-12)
 [references](SB-Amend-metadata#usage-example-13) | [comment](SB-Amend-metadata#usage-example-14) | [dblink/dbxrefs](SB-Amend-metadata#usage-example-16)
  
-```text
-source       date         description/definition
-organism     taxonomy     version/sequence_version
-keywords     topology     data_file_division     
-references   comment      dblink/dbxrefs
-```
-
 Arbitrary attributes can also be specified, but will have no visible effect from the command line. If using the API,
  however, then this function allows you to add/modify custom attributes.
 

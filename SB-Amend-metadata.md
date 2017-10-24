@@ -15,9 +15,9 @@ Any of the following known attribute types are officially supported and describe
 
 ```text
 source       date         description/definition
-comment      organism     taxonomy
-keywords     accessions   data_file_division
-topology     references  
+organism     taxonomy     sequence_version
+keywords     topology     data_file_division     
+references   comment      dblink/dbxrefs
 ```
 
 Arbitrary attributes can also be specified, but will have no visible effect from the command line. If using the API, however, then this function allows you to add/modify custom attributes.

@@ -95,7 +95,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [uppercase](SB-Uppercase) | -uc | None | Convert sequences to uppercase
 
 ### Modifying flags
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Flag*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | *Brief Description*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Flag*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | *Brief Description*
 ------ | ----------
 -a --alpha      | Force read as dna, rna, or protein
 -f --format     | Force read a [specific BioPython format](http://biopython.org/wiki/SeqIO#File_Formats). This _may_ allow you to use some of the tools on some formats not auto-read by SeqBuddy (no promises)
@@ -104,4 +104,5 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 -o --out_format | Specify the [supported format](Supported-formats) you want the output returned in
 -q --quiet      | Suppress stderr messages (not fully implemented yet)
 -r --restrict   | Specify which records are modified (regular expressions are understood)
+-s --random_seed | Specify a random seed
 -t --test       | Run the function and return any stderr/stdout other than the alignment.

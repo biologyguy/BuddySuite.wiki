@@ -1,9 +1,7 @@
 ## --display_trees, -dt
 
 ### Description
-Output trees one-by-one to the graphical ETE tree browser. This function draws on the ETE3 toolkit, so it _must_ be installed for this to work.
-
-Close each window to progress to the next tree (if multiple trees are in your file).
+Output trees one-by-one to a web browser (or whatever your system is set to open [SVG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics) files with).
 
 ### Example
 #### Input file: tree.nwk
@@ -15,5 +13,4 @@ Close each window to progress to the next tree (if multiple trees are in your fi
 `$: pb tree.nwk -dt`
 
 #### Output
-
-<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/buddysuite/images/ETE_tree_browser.png" width=75% />
+<img src="https://rawgit.com/biologyguy/BuddySuite/display/buddysuite/images/display_tree.svg" width=75% >

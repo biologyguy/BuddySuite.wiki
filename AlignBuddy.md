@@ -52,11 +52,12 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 [uppercase](AB-Uppercase) | -uc | None | Convert all sequences to uppercase
 
 ### Modifying flags
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Flag*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | *Brief Description*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Flag*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | *Brief Description*
 ------ | ----------
 -f --format | Force read a [specific BioPython format](http://biopython.org/wiki/AlignIO#File_Formats). This may allow you to use some of the tools on some formats not auto-read by AlignBuddy, but no promises.
 -i --in_place | Rewrites the FIRST input file with the final output. Be careful!
 -k --keep_temp | Specify a directory to store any temporary files produced during execution.
 -o --out_format | Specify the [supported format](Supported-formats) you want the output returned in.
 -q --quiet | Suppress stderr messages.
+-s --random_seed | Specify a random seed
 -t --test | Run the function and return any stderr/stdout other than the alignment.

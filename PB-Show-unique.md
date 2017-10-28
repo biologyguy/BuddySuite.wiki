@@ -27,5 +27,5 @@ Note that this tool does **NOT** take into account the _shape_ of the tree, only
 `$: pb alpha_tree.nwk -su | pb -dt`
 
 #### Output
-<img src="https://rawgit.com/biologyguy/BuddySuite/display/buddysuite/images/show_unique1.svg" width=40% >
-<img src="https://rawgit.com/biologyguy/BuddySuite/display/buddysuite/images/show_unique2.svg" width=40% >
+<img src="https://rawgit.com/biologyguy/BuddySuite/develop/buddysuite/images/show_unique1.svg" width=40% >
+<img src="https://rawgit.com/biologyguy/BuddySuite/develop/buddysuite/images/show_unique2.svg" width=40% >

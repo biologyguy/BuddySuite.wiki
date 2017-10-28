@@ -1,4 +1,4 @@
-## --hash_seq_ids, -hsi
+## --hash_ids, -hi
 
 ### Description
 Rename all sequence IDs to a hash string selected randomly from the [ascii_letters](https://docs.python.org/3.4/library/string.html#string.ascii_letters) set. 
@@ -32,7 +32,7 @@ end;
 ```
 
 #### Usage example 1
-`$: sb Drosophila.nex -hsi`
+`$: sb Drosophila.nex -hi`
 
 #### Output     
 ```nexus
@@ -66,7 +66,7 @@ end;
 #### Usage example 2
 Here we are pulling in the input file three times (i.e., triplicate of each sequence) for a total of 24 sequences, and then trying to apply a hash length of '1'. SeqBuddy will complain that this hash length is too short for the dataset size, and will automatically increase the hash length to a valid minimum (in this case, '2').
 
-`$: sb Drosophila.nex Drosophila.nex Drosophila.nex -hsi 1`
+`$: sb Drosophila.nex Drosophila.nex Drosophila.nex -hi 1`
 
 #### Output
 ```nexus

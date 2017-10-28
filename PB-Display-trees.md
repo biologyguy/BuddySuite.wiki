@@ -13,4 +13,4 @@ Output trees one-by-one to a web browser (or whatever your system is set to open
 `$: pb tree.nwk -dt`
 
 #### Output
-<img src="https://rawgit.com/biologyguy/BuddySuite/display/buddysuite/images/display_tree.svg" width=75% >
+<img src="https://rawgit.com/biologyguy/BuddySuite/develop/buddysuite/images/display_tree.svg" width=75% >

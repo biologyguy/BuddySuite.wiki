@@ -18,8 +18,8 @@ Note that this tool does **NOT** take into account the _shape_ of the tree, only
 #### Output
 
 ```newick
-((A:1.0[&!color=#00ff00,dist=1.0,name=A,support=1.0],(B:1.0[&!color=#00ff00,dist=1.0,name=B,support=1.0],C:1.0[&!color=#00ff00,dist=1.0,name=C,support=1.0])1:1.0[&dist=1.0,support=1.0])1:1.0[&dist=1.0,support=1.0],(D:1.0[&!color=#00ff00,dist=1.0,name=D,support=1.0],E:1.0[&!color=#00ff00,dist=1.0,name=E,support=1.0])1:1.0[&dist=1.0,support=1.0]);
-(((A:1.0[&!color=#00ff00,dist=1.0,name=A,support=1.0],B:1.0[&!color=#00ff00,dist=1.0,name=B,support=1.0])1:1.0[&dist=1.0,support=1.0],C:1.0[&!color=#00ff00,dist=1.0,name=C,support=1.0])1:1.0[&dist=1.0,support=1.0],(D:1.0[&!color=#00ff00,dist=1.0,name=D,support=1.0],E:1.0[&!color=#00ff00,dist=1.0,name=E,support=1.0],F:1.0[&!color=#ff0000,dist=1.0,name=F,support=1.0])1:1.0[&dist=1.0,support=1.0]);
+((A:1.0[&!color=#00ff00],(B:1.0[&!color=#00ff00],C:1.0[&!color=#00ff00]):1.0):1.0,(D:1.0[&!color=#00ff00],E:1.0[&!color=#00ff00]):1.0):1.0;
+(((A:1.0[&!color=#00ff00],B:1.0[&!color=#00ff00]):1.0,C:1.0[&!color=#00ff00]):1.0,(D:1.0[&!color=#00ff00],E:1.0[&!color=#00ff00],F:1.0[&!color=#ff0000]):1.0):1.0;
 ```
 
 #### If piped into display_tree
@@ -27,5 +27,5 @@ Note that this tool does **NOT** take into account the _shape_ of the tree, only
 `$: pb alpha_tree.nwk -su | pb -dt`
 
 #### Output
-<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/buddysuite/images/show_unique1.png" width=40% />
-<img src="https://raw.githubusercontent.com/biologyguy/BuddySuite/master/buddysuite/images/show_unique2.png" width=40% />
+<img src="https://rawgit.com/biologyguy/BuddySuite/display/buddysuite/images/show_unique1.svg" width=40% >
+<img src="https://rawgit.com/biologyguy/BuddySuite/display/buddysuite/images/show_unique2.svg" width=40% >

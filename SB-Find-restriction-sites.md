@@ -10,6 +10,9 @@ Generate a list of restriction enzyme cut sites. Note that that cut sites will a
 #### Number of cuts ( _int_ )
 **Optional**. Specifying a single number will restrict enzyme matches to only those which cut your sequence that number of times. If two numbers are provided they create a min-max range (inclusive). By default all enzymes that cut one or more times will be returned.
 
+#### Topology ( _{circular, linear}_ )
+**Optional**. Default is linear unless sequence is annotated as circular.
+
 #### Order ( _{alpha, position}_ )
 **Optional**. The list of enzymes output can be ordered either alphabetically or by sequence position (default).  
 

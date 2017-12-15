@@ -11,6 +11,9 @@ Specify each individual enzyme you wish to be used in the digest. All sequences 
 
 Note that enzyme names are case-sensitive, so `EcoRI` is not the same as `ecori` (which will not work).
 
+#### Topology ( _{circular, linear}_ )
+Specify whether the sequence is linear or circular. Default is linear unless the sequence is annotated as circular. User-specified topology overrides annotation (a sequence annotated as circular will be digested as a linear sequence if argument 'linear' is provided). Output sequences that have been cut are annotated as linear. 
+
 ### Examples
 #### Input file: Mnemiopsis_cds.gb
 ```genbank

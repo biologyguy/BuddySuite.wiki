@@ -41,6 +41,7 @@ AlignBuddy is a command line program and Python3 API for quickly and easily read
 [num_seqs](AB-Number-of-sequences) | -ns | None | Count sequences in each alignment
 [order_ids](AB-Order-IDs) | -oi | ['rev'] | Sort sequences by ID in alpha-numeric order (specify 'rev' to reverse order)
 [percent_id](AB-Percent-ID) | -pi | None | Print a matrix of percent ids among sequences
+[pos_freq_mat](AB-Position-Frequency-Matrix) | -pfm | None | Print a position frequency matrix
 [pull_records](AB-Pull-Records) | -pr | \<regex\> [regex] ['full'] | Extract selected rows from alignments
 [rename_ids](AB-Rename-IDs) | -ri | \<regex\> \<subst string\>  [num] | Replace some pattern in IDs with something else
 [reverse_transcribe](AB-Reverse-transcribe) | -r2d | None | Convert RNA sequences to DNA

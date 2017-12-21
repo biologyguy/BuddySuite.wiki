@@ -39,12 +39,13 @@ There are a number of extra third-party programs you will need installed if you 
 
 ## Release checklist
 1. Version should have been incremented in all four Buddy modules and setup.py following previous release, but check
-2. Update release date in four Buddy modules 
-3. Update contributor list in buddy_resources
-4. Commit and merge with master branch
-5. Run all unit tests locally
-6. Push to GitHub
-7. Wait until TravisCI completes without errors
-8. Run `./setup.py sdist; twine upload dist/*`
-9. Create a new release on GitHub
-10. Increment version in all four Buddy modules and setup.py in develop or maintenance branch and push
+1. Update release date in four Buddy modules 
+1. Update contributor list in buddy_resources
+1. Commit and merge with master branch
+1. Run all unit tests locally
+1. Confirm PyPI README.rst renders correctly with `$: restview README.rst --pypi-strict`
+1. Push to GitHub
+1. Wait until TravisCI completes without errors
+1. Run `./setup.py sdist; twine upload dist/*`
+1. Create a new release on GitHub
+1. Increment version in all four Buddy modules and setup.py in develop or maintenance branch and push

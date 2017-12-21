@@ -45,6 +45,6 @@ There are a number of extra third-party programs you will need installed if you 
 5. Run all unit tests locally
 6. Push to GitHub
 7. Wait until TravisCI completes without errors
-8. Run `./setup.py sdist upload -r https://pypi.python.org/pypi`
+8. Run `./setup.py sdist; twine upload dist/*`
 9. Create a new release on GitHub
 10. Increment version in all four Buddy modules and setup.py in develop or maintenance branch and push

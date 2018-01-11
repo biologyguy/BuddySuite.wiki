@@ -11,6 +11,7 @@ The alignment programs listed below are currently supported by PhyloBuddy. The d
 * [FastTree](http://www.microbesonline.org/fasttree/#Install)
 * [PHYML](http://www.atgc-montpellier.fr/phyml/versions.php)
 * [RAxML](http://sco.h-its.org/exelixis/web/software/raxml/index.html)
+* [IQ-TREE](http://www.iqtree.org/)
 
 Note that the binaries for these programs are not included with the BuddySuite, so they must be installed separately. Let us know if you are regularly using a non-supported tool, because we can probably start supporting you!
 

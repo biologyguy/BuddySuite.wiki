@@ -31,7 +31,7 @@ MLDILSKFKGVTPFKGITIDDGWDQLNRSFMFVLLVVMGTTVTVRQYTGS
 
 #### Usage example
 
-`$: sb C-terms.fa -sxf 3
+$: sb C-terms.fa -sxf 3
 
 #### Output
 ```text

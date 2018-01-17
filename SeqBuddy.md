@@ -87,6 +87,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [screw_formats](SB-Screw-formats) | -sf | \<new format\> | Change the file format to something else
 [select_frame](SB-Select-frame) | -sfr | \<frame {1, 2, 3}\> | Change the reading frame of sequences by deleting characters from the front
 [shuffle_seqs](SB-Shuffle-sequences) | -ss | None | Randomly reorder primary sequence
+[split_by_file_number] (SB-Split-by-file-number) | -sfn | <number of output files (int)> | Split file in set number of output files
 [taxonomic_breakdown](SB-Taxonomic-breakdown)| -tb | [depth (int)] | Show taxonomic spread of sequences
 [translate](SB-Translate) | -tr | None | Convert coding sequences into amino acid sequences
 [translate6frames](SB-Translate-6-frames) | -tr6 | None | Translate nucleotide sequences into all six reading frames

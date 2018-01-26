@@ -95,7 +95,9 @@ If there is a conflict, just select something else that makes sense to you.
 ## Optional dependencies
 Some of the BuddySuite modules rely on optional third-party packages and tools to unlock all of their functionality. You do NOT need to install these unless you actually have use for them! The BuddySuite tools will let you know if/when they should be installed. Note that any third-party dependencies MUST be placed somewhere in your [PATH](http://www.linfo.org/path_env_var.html), such as `/usr/local/bin` on UNIX machines ([see here for a good blog post on how to manage your PATH](https://quickleft.com/blog/command-line-tutorials-path/)).
 
-Below is a full listing of these extra programs.
+If you intend on helping with development, it is a good idea to install all dependencies so you can properly run all unit tests. There is a script in the main repository called `install_dependencies.sh` that _should_ get everything installed, as long as conda is already on your system.
+
+Below is a full listing of the extra programs and the BuddySuite module that uses them.
 
 #### SeqBuddy
 Four BLAST binaries (makeblastdb, blastcmd, blastp, and blastn) from the [NCBI C++ tool kit](http://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/). The names of these programs in your [PATH](http://www.linfo.org/path_env_var.html) must be exact for SeqBuddy to recognize them.
@@ -116,5 +118,6 @@ The PhyloBuddy [generate_tree](https://github.com/biologyguy/BuddySuite/wiki/PB-
 - [FastTree](http://www.microbesonline.org/fasttree/)
 - [PhyML](http://www.atgc-montpellier.fr/phyml/binaries.php)
 - [RAxML](http://sco.h-its.org/exelixis/web/software/raxml/index.html)
+- [IQ-TREE](http://www.iqtree.org/)
 
 NOTE: The program names for alignment and tree inference is flexible. While AlignBuddy and PhyloBuddy will search your system for a set list of common names, you are free to explicitly pass in an arbitrary program name to the generate_alignment and generate_tree functions, which will then automatically detect what program it actually being called.

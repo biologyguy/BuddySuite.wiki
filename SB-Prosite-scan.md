@@ -1,15 +1,11 @@
 ## --prosite_scan, -psc
 
-#### Implemented in version 1.2
+#### Implemented in version 1.2 (deprecated server), updated in version 1.3
 
 ### Description
-Annotate a DNA, RNA or protein sequence using [EMBL-EBI's implementation of PROSITE](http://www.ebi.ac.uk/interpro/search/sequence-search).
+Annotate a DNA, RNA or protein sequence using [EMBL-EBI's implementation of PROSITE](http://www.ebi.ac.uk/interpro/search/sequence-search) (i.e., searching against the [PROSITE-profiles database](https://www.ebi.ac.uk/interpro/member-database/PROSITE-profiles)).
 
 *NOTE*: Internet connection required
-
-### Argument
-#### Strict ( _exact string_ )
-By default, SeqBuddy will return all matches in the PROSITE database, including common post-translational modifications. If you only want uncommon motifs, include the word 'strict' after the flag ([see example 2](https://github.com/biologyguy/BuddySuite/wiki/SB-Prosite-scan#usage-example-2)] 
 
 ### Examples
 
@@ -35,7 +31,7 @@ kdsi*
 #### Output
 ```genbank
 LOCUS       Mle-Panxα4               425 aa                     UNK 01-JAN-1980
-DEFINITION  cDNA and genomic - ML129317a.
+DEFINITION  cDNA and genomic - ML129317a..
 ACCESSION   Mle-Panxα4
 VERSION     Mle-Panxα4
 KEYWORDS    .
@@ -43,29 +39,8 @@ SOURCE      .
   ORGANISM  .
             .
 FEATURES             Location/Qualifiers
-     PANNEXIN        17..401
-     CK2_PHOSPHO_SIT 20..22
-     MYRISTYL        41..45
-     PKC_PHOSPHO_SIT 45..46
-     MYRISTYL        51..55
-     PKC_PHOSPHO_SIT 78..79
-     CK2_PHOSPHO_SIT 78..80
-     ASN_GLYCOSYLATI 110..112
-     PKC_PHOSPHO_SIT 118..119
-     CK2_PHOSPHO_SIT 118..120
-     PKC_PHOSPHO_SIT 125..126
-     CAMP_PHOSPHO_SI 209..211
-     MYRISTYL        255..259
-     CK2_PHOSPHO_SIT 260..262
-     ASN_GLYCOSYLATI 265..267
-     CK2_PHOSPHO_SIT 290..292
-     ASN_GLYCOSYLATI 340..342
-     PKC_PHOSPHO_SIT 357..358
-     PKC_PHOSPHO_SIT 399..400
-     ASN_GLYCOSYLATI 408..410
-     CK2_PHOSPHO_SIT 410..412
-     CK2_PHOSPHO_SIT 415..417
-     MYRISTYL        420..424
+     Region          16..401
+                     /note="Innexin"
 ORIGIN
         1 mviellagyk glspfkdatv ddswdqinrc yvfiamvvmg avttmrqysg tliacdgftk
        61 fhpqfaedyc wsigmytvre aydlpssmva ypgvipwdmp acvprllkng trtkcgsekd
@@ -79,7 +54,7 @@ ORIGIN
 ```
 
 #### Usage example 2
-DNA sequence with 'strict' command.
+DNA sequence.
 
 #### Input file: Mle-Panxα2.gb
 
@@ -130,10 +105,10 @@ ORIGIN
 ```
 
 #### Usage 
-`$ sb Mle-Panxα2.gb -psc strict`
+`$ sb Mle-Panxα2.gb -psc`
 
 #### Output
-```
+```genbank
 LOCUS       Mle-Panxα2              1314 bp    DNA              UNA 02-JAN-2015
 DEFINITION  cDNA - ML25998a.
 ACCESSION   Mle-Panxα2
@@ -144,16 +119,17 @@ SOURCE
             .
 FEATURES             Location/Qualifiers
      CDS             order(1..144,145..307,308..555,556..688,689..810,811..1314)
+                     /modified_by="User"
                      /created_by="User"
                      /label=""
-                     /modified_by="User"
      splice_donor    298..307
                      /created_by="User"
                      /label="Donor"
      splice_acceptor complement(495..504)
                      /created_by="User"
                      /label="Acceptor"
-     PANNEXIN        52..1221
+     Region          49..1221
+                     /note="Innexin"
 ORIGIN
         1 atggtattgg atctcatttc tggaagcttg aatggctttt taaagatcaa gtcagttagc
        61 atcgacgatc agtgggacca gattaacaga acctatttgg tcatgttttg tattttatct

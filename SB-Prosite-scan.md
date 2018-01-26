@@ -3,7 +3,7 @@
 #### Implemented in version 1.2 (deprecated server), updated in version 1.3
 
 ### Description
-Annotate a DNA, RNA or protein sequence using [EMBL-EBI's implementation of PROSITE](http://www.ebi.ac.uk/interpro/search/sequence-search) (i.e., searching against the [PROSITE-profiles database](https://www.ebi.ac.uk/interpro/member-database/PROSITE-profiles)).
+Annotate a DNA, RNA, or protein sequence using [EMBL-EBI's implementation of PROSITE](http://www.ebi.ac.uk/interpro/search/sequence-search) (i.e., searching against the [PROSITE-profiles database](https://www.ebi.ac.uk/interpro/member-database/PROSITE-profiles)).
 
 *NOTE*: Internet connection required
 

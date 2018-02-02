@@ -22,6 +22,7 @@ PhyloBuddy is intended to assist in the management and manipulation of phylogene
 ### Tools
 *Tool* | &nbsp;&nbsp;*Flag*&nbsp;&nbsp; | *Parameters* | *Brief Description*
 ---------- | -------- | ---------- | ----------
+[add_branch](PB-Add-branch) | -ab | \<branch/subtree\> \<sister, [sister, ...]\> | Add a new branch to an existing tree
 [collapse_polytomies](PB-Collapse-polytomies) | -cpt | [threshold (float)] [{'bootstrap' \| 'length'}] | Remove nodes if their support value or branch length are below a threshold
 [consensus_tree](PB-Consensus-tree) | -ct | [min frequency (float)] | Generate a consensus tree (default 0.5)
 [display_trees](PB-Display-trees) | -dt | None | Visualize trees graphically

@@ -30,7 +30,7 @@ Default settings
 #### Usage example 2
 Branch lengths are used in this example, but be aware that only branched on _internal_ nodes will be modified (i.e., not branched leading to tips).
 
-`pb Mle-Panx.nwk -cpt length 0.1`
+`$: pb Mle-Panx.nwk -cpt length 0.1`
 
 #### output
 ```newick

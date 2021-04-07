@@ -3,7 +3,7 @@
 ### Description
 #### FigTree support implemented in version 1.4
 
-Output trees one-by-one to your system's [SVG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics) viewer (might be your web browser, InkScape, Illustrator, or something else, depending on your system settings), or send directly to [FigTree](http://tree.bio.ed.ac.uk/software/figtree/).
+Output trees one-by-one to your system's [SVG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics) viewer (might be your web browser, InkScape, Illustrator, or something else, depending on your system settings), or send directly to [FigTree](https://github.com/rambaut/figtree/releases).
 
 ### Argument
 #### 'figtree'
@@ -13,7 +13,7 @@ For Mac users it's a bit more complicated. Install the .dmg and then create a li
 
 ```
 #!/usr/bin/env sh
-java -jar /Applications/FigTree\ v1.4.3.app/Contents/Resources/Java/figtree.jar $@
+java -jar /Applications/FigTree\ v1.4.4.app/Contents/Resources/Java/figtree.jar $@
 ```
 
 Note that the path to the FigTree `jar` file, above, includes a version number that might change, so check that the path is actually correct! Make the file executable and place it in your $PATH:

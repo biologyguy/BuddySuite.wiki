@@ -52,6 +52,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [group_by_regex](SB-Group-by-regex) | -gbr | \<regex\> [regex ...] [Out dir (path)] | Group sequences by ID into new files based on some search criteria
 [guess_alphabet](SB-Guess-alphabet) | -ga | None | Return the alphabet type found in the input file
 [guess_format](SB-Guess-format) | -gf | None | Guess the flatfile format of the input file
+[head](SB-Head) | -hd | [number (int)] | Extract record(s) from the top
 [hash_ids](SB-Hash-IDs) | -hi | [hash length (int)] | Rename all identifiers to random hashes
 [insert_seq](SB-Insert-sequence) | -is | \<sequence\> \<location {front, rear, index (int)}\> | Insert a sequence at the desired location
 [in_silico_digest](SB-In-silico-digest) | -isd | [enzymes {\<name\>} ...] | Cut DNA with specific restriction enzymes
@@ -87,6 +88,7 @@ SeqBuddy is a command line program and Python3 API for quickly and easily readin
 [screw_formats](SB-Screw-formats) | -sf | \<new format\> | Change the file format to something else
 [select_frame](SB-Select-frame) | -sfr | \<frame {1, 2, 3}\> | Change the reading frame of sequences by deleting characters from the front
 [shuffle_seqs](SB-Shuffle-sequences) | -ss | None | Randomly reorder primary sequence
+[tail](SB-Tail) | -tl | [number (int)] | Extract record(s) from the bottom
 [taxonomic_breakdown](SB-Taxonomic-breakdown)| -tb | [depth (int)] | Show taxonomic spread of sequences
 [translate](SB-Translate) | -tr | None | Convert coding sequences into amino acid sequences
 [translate6frames](SB-Translate-6-frames) | -tr6 | None | Translate nucleotide sequences into all six reading frames
